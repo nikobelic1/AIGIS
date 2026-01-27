@@ -1,0 +1,1752 @@
+[
+    {
+        "Subtask": "Create a script that checks for the presence of a specific attribute in a layer and terminates the process with a custom error message if it is not found.",
+        "Tool": "Raise exception",
+        "Tool_description": "Raise exception"
+    },
+    {
+        "Subtask": "Ensure proper character encoding conversion when merging Shapefiles from different datasets which contain street names in various languages to create a unified urban map.",
+        "Tool": "Set layer encoding",
+        "Tool_description": "Set layer encoding"
+    },
+    {
+        "Subtask": "Simplify data for urban planning by consolidating demographic data from multiple zones into a single, easier-to-analyze table.",
+        "Tool": "Explode HStore Field",
+        "Tool_description": "Simplify data for urban planning by consolidating demographic data from multiple zones into a single, easier-to-analyze table."
+    },
+    {
+        "Subtask": "Determine the minimum area required to cover a set of protected wildlife areas to ensure effective conservation planning.",
+        "Tool": "Minimum bounding geometry",
+        "Tool_description": "This tool calculates the minimum bounding geometry (envelope) around all input features."
+    },
+    {
+        "Subtask": "Distribute a set of points with equal spacing along a city's main roads to perform traffic flow analysis and planning.",
+        "Tool": "Densify by count",
+        "Tool_description": "Distribute points along lines"
+    },
+    {
+        "Subtask": "Geocode a list of commercial properties for a real estate investment portfolio analysis.",
+        "Tool": "K-nearest neighbor interpolation",
+        "Tool_description": "Geodesic buffer"
+    },
+    {
+        "Subtask": "Convert a set of separate line features into a single multipart line feature for better visualization and analysis in QGIS.",
+        "Tool": "Multipart to singleparts",
+        "Tool_description": "Multipart to singleparts"
+    },
+    {
+        "Subtask": "Merge multiple layers of water body datasets to create a comprehensive water resource map for hydrological studies.",
+        "Tool": "Union",
+        "Tool_description": "Merge"
+    },
+    {
+        "Subtask": "Select and extract only the parcels of land within a specific area to create a new layer for detailed property analysis.",
+        "Tool": "Clip",
+        "Tool_description": "Clip vector by extent"
+    },
+    {
+        "Subtask": "Divide large-scale river networks into smaller segments for detailed hydrological analysis and flood modeling.",
+        "Tool": "Split lines by maximum length",
+        "Tool_description": "Split lines by maximum length"
+    },
+    {
+        "Subtask": "Rotate a set of ecoregions to align with the traditional cartographic orientation for an environmental report.",
+        "Tool": "Rotate",
+        "Tool_description": "Rotate by 90 degrees clockwise"
+    },
+    {
+        "Subtask": "Extract and analyze the land-use changes in a given region over a period of several years by querying historical datasets.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Map the heat island effect in urban areas by calculating the difference between surface temperature and air temperature rasters.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Calculate expression"
+    },
+    {
+        "Subtask": "Design a tessellation pattern of polygons for the purpose of land use planning and allocation within a park.",
+        "Tool": "Create grid",
+        "Tool_description": "Create grid"
+    },
+    {
+        "Subtask": "Identify points where different public transportation lines intersect to plan efficient transit hubs.",
+        "Tool": "Line intersections",
+        "Tool_description": "Find intersection"
+    },
+    {
+        "Subtask": "Smooth jagged coastlines to create a more visually appealing map representation.",
+        "Tool": "Smooth",
+        "Tool_description": "Smooth out irregularities in a line's geometry."
+    },
+    {
+        "Subtask": "Identify the number of traffic intersections with accident rates below a safety threshold for transportation planning.",
+        "Tool": "Less than frequency",
+        "Tool_description": "Count less than frequency"
+    },
+    {
+        "Subtask": "Determine the accessibility of emergency facilities such as hospitals and fire stations within an urban area.",
+        "Tool": "Point on surface",
+        "Tool_description": "Determines if a point is inside a polygon."
+    },
+    {
+        "Subtask": "Generate a point layer to represent the locations of all bus stops in a metropolitan area based on a dataset with longitude and latitude values.",
+        "Tool": "Create points layer from table",
+        "Tool_description": "Create points layer from table"
+    },
+    {
+        "Subtask": "Map the coordinates of a series of urban infrastructure points such as power plants and water treatment facilities from a local municipal coordinate system to a national grid system for resource allocation planning.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Define Shapefile projection"
+    },
+    {
+        "Subtask": "Identify areas within a specific distance from a set of proposed new wind turbine locations to assess potential environmental impact.",
+        "Tool": "Buffer Vectors",
+        "Tool_description": "Create buffer (from point)"
+    },
+    {
+        "Subtask": "Count the number of industries emitting less than a certain amount of greenhouse gases to track environmental compliance.",
+        "Tool": "Less than frequency",
+        "Tool_description": "Less than frequency"
+    },
+    {
+        "Subtask": "Map the midpoints of hiking trails for an outdoor recreation guide to locate potential rest areas or scenic points.",
+        "Tool": "Explode lines",
+        "Tool_description": "This tool generates the midpoints between geometries."
+    },
+    {
+        "Subtask": "Export vector data from QGIS to a PostgreSQL database in GeoJSON format for analysis.",
+        "Tool": "Export to PostgreSQL",
+        "Tool_description": "Export to PostgreSQL (available connections)"
+    },
+    {
+        "Subtask": "Modify the direction of flight paths in an aviation dataset to align with the standard eastbound or westbound routing for better visualization and tracking.",
+        "Tool": "Force right-hand-rule",
+        "Tool_description": "Force right-hand-rule"
+    },
+    {
+        "Subtask": "Determine the minimum and maximum elevation for each watershed to identify potential flood risk areas.",
+        "Tool": "Raster layer zonal statistics",
+        "Tool_description": "Raster layer zonal statistics"
+    },
+    {
+        "Subtask": "Use the 'Reclassify by table' tool in QGIS to change the land use classifications in a raster dataset according to a predefined table.",
+        "Tool": "Reclassify by layer",
+        "Tool_description": "Changes the values in a raster dataset according to a user-defined table."
+    },
+    {
+        "Subtask": "Create a continuous surface model representing elevation from a set of discrete point measurements.",
+        "Tool": "Inverse distance to a power",
+        "Tool_description": "IDW interpolation"
+    },
+    {
+        "Subtask": "Identify the CRS of a parcel data set to ensure accurate boundary alignments with zoning maps for urban planning.",
+        "Tool": "Find projection",
+        "Tool_description": "Find projection"
+    },
+    {
+        "Subtask": "Visualize the distribution area of different species within a wildlife reserve to assist in habitat conservation efforts.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Select and extract only the buildings with a specific construction year to analyze urban development trends over time.",
+        "Tool": "Select by attribute",
+        "Tool_description": "Select by expression"
+    },
+    {
+        "Subtask": "Find the smallest bounding area that encompasses all the points of interest in a city for urban planning purposes.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Consolidate geometries of multiple irrigation channels within an agricultural region to support the planning and management of water distribution systems.",
+        "Tool": "Merge Lines",
+        "Tool_description": "Merging Lines"
+    },
+    {
+        "Subtask": "Map the density of wildlife sightings within protected area boundaries for conservation efforts.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Raster calculator"
+    },
+    {
+        "Subtask": "Construct a reference layer with a constant value of zero to use as a starting point for a land use change simulation model.",
+        "Tool": "Create constant raster layer",
+        "Tool_description": "Construct a raster layer with a constant value."
+    },
+    {
+        "Subtask": "Improve the cartographic quality of a transportation map by smoothing jagged road edges.",
+        "Tool": "Smooth",
+        "Tool_description": "Smooths out the shape of a mesh."
+    },
+    {
+        "Subtask": "Calculate the number of days until the next scheduled maintenance for each piece of equipment in a maintenance tracking system based on the last maintenance date.",
+        "Tool": "Field calculator",
+        "Tool_description": "Creates a new field in the table by applying an expression to it."
+    },
+    {
+        "Subtask": "Remove duplicate road segments from a transportation network dataset to avoid redundancy in further analysis.",
+        "Tool": "Delete duplicate geometries",
+        "Tool_description": "Remove duplicate geometries"
+    },
+    {
+        "Subtask": "Import a historical map with archaic character sets into a contemporary GIS project without losing any legacy information.",
+        "Tool": "Set layer encoding",
+        "Tool_description": "Convert layer encoding"
+    },
+    {
+        "Subtask": "Partition a city's road network by neighborhood for traffic flow analysis",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Simulate noise levels across an urban area for urban planning and noise mitigation strategies.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (normal distribution)"
+    },
+    {
+        "Subtask": "Reorder the spectral bands of a cloud-filtered satellite image to correspond with the band order of an unfiltered image for comparative analysis.",
+        "Tool": "Rearrange Bands",
+        "Tool_description": "Reorders the bands of the raster."
+    },
+    {
+        "Subtask": "Sum the lengths of all bike lanes in a city to evaluate the extent of bicycle-friendly infrastructure and plan for future expansions.",
+        "Tool": "Field calculator",
+        "Tool_description": "Calculate expression"
+    },
+    {
+        "Subtask": "Adjust map scale dynamically based on the zoom level of the user's interaction with the interface.",
+        "Tool": "Set project variable",
+        "Tool_description": "Adjusts a project variable (such as the project scale) based on the current value of another project variable."
+    },
+    {
+        "Subtask": "Establish a buffer zone around a city's central business district for urban planning purposes.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Create a synthetic temperature distribution map to test climate change models.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (normal distribution)"
+    },
+    {
+        "Subtask": "Analyze pedestrian access to the nearest parks or green spaces within a city.",
+        "Tool": "Nearest line segments",
+        "Tool_description": "Identify nearest lineset options"
+    },
+    {
+        "Subtask": "Design a script that checks for specific elevation thresholds and identifies potential areas at risk of flooding within a watershed.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Raster calculator (virtual)"
+    },
+    {
+        "Subtask": "Remove all previous wildlife sightings from a conservation area's attribute table to commence data collection for a new monitoring period.",
+        "Tool": "Truncate table",
+        "Tool_description": "Truncate table"
+    },
+    {
+        "Subtask": "Create a safety zone buffer around schools to analyze areas where traffic calming measures might be needed.",
+        "Tool": "Buffer Vectors",
+        "Tool_description": "Create a buffer (safety zone) around lines."
+    },
+    {
+        "Subtask": "Estimate the degree of habitat fragmentation to assess its impact on wildlife movement and dispersion.",
+        "Tool": "Fragstats",
+        "Tool_description": "Estimate the degree of habitat fragmentation"
+    },
+    {
+        "Subtask": "Adjust the geometry of urban utility lines to fit a standardized road network grid.",
+        "Tool": "Snap geometries to layer",
+        "Tool_description": "Snap geometries to layer"
+    },
+    {
+        "Subtask": "Convert a raster dataset of land cover types into a vector polygon layer to analyze spatial relationships between different land cover types.",
+        "Tool": "Raster pixels to polygons",
+        "Tool_description": "Raster pixels are converted to polygons with each pixel becoming a single face."
+    },
+    {
+        "Subtask": "Generate contour lines at 10-meter intervals along a river in a topographic map.",
+        "Tool": "Contour",
+        "Tool_description": "Generate contours"
+    },
+    {
+        "Subtask": "Analyze the potential solar energy generation capacity of a region by creating a raster layer that combines slope, orientation, and shading information.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Raster calculator (virtual)"
+    },
+    {
+        "Subtask": "Establish a regular grid of lines to identify potential locations for new water pipes in a growing suburban area.",
+        "Tool": "Create grid",
+        "Tool_description": "Create grid"
+    },
+    {
+        "Subtask": "Create a virtual layer using a SQL query to analyze the distribution of parks within a city without storing the data on disk.",
+        "Tool": "Virtual Vector Layer",
+        "Tool_description": "Create virtual layer from project"
+    },
+    {
+        "Subtask": "Simplify the geometry of a farm's field boundaries for inclusion in an agricultural database.",
+        "Tool": "Simplify",
+        "Tool_description": "Reduce the complexity of geometries."
+    },
+    {
+        "Subtask": "Formulate a unique identifier for each hydrological basin by concatenating the river name, basin number, and catchment area code from separate data fields.",
+        "Tool": "String concatenation",
+        "Tool_description": "String concatenation"
+    },
+    {
+        "Subtask": "Improve the clarity of a map depicting irrigation channels in agricultural fields by smoothing out the channel lines.",
+        "Tool": "Smooth",
+        "Tool_description": "Smooth"
+    },
+    {
+        "Subtask": "Export a QGIS atlas layout of city regions as a PNG image for a report.",
+        "Tool": "Export print layout as image",
+        "Tool_description": "Export print layout as image"
+    },
+    {
+        "Subtask": "Sort vector layer features by population size in descending order using 'Order by expression' tool in QGIS.",
+        "Tool": "Set M value",
+        "Tool_description": "Set field value"
+    },
+    {
+        "Subtask": "Organize large-scale forest fire risk assessment data into smaller sections to facilitate rapid response planning and resource allocation.",
+        "Tool": "Retile",
+        "Tool_description": "Split vector layer into smaller chunks"
+    },
+    {
+        "Subtask": "Measure the extent of flood-prone areas along a river system and store these measurements to help with flood risk assessment and planning.",
+        "Tool": "Extract M values",
+        "Tool_description": "Extract M values"
+    },
+    {
+        "Subtask": "Determine the number of agricultural parcels with an area smaller than one hectare to analyze land use efficiency.",
+        "Tool": "Less than frequency",
+        "Tool_description": "Less than frequency"
+    },
+    {
+        "Subtask": "Erase all records from a traffic incident log to prepare the layer for new data entry after a year's worth of records has been archived.",
+        "Tool": "Truncate table",
+        "Tool_description": "Truncate table"
+    },
+    {
+        "Subtask": "Enhance the performance of a vector layer in QGIS by using the 'Create attribute index' tool to create an index for faster data retrieval and sorting.",
+        "Tool": "Create field index",
+        "Tool_description": "Create attribute index"
+    },
+    {
+        "Subtask": "Estimate the length of transmission lines required for a new power grid by calculating the distance between key points.",
+        "Tool": "Points to Path",
+        "Tool_description": "Estimate the length of transmission lines required for a new power grid by calculating the distance between key points."
+    },
+    {
+        "Subtask": "Determine the midpoint of water distribution network lines to facilitate maintenance and service planning for utilities.",
+        "Tool": "Explode lines",
+        "Tool_description": "This tool calculates the middle point of a line."
+    },
+    {
+        "Subtask": "Save a parcel mapping dataset to a suitable format for offline use by field surveyors.",
+        "Tool": "Save vector features to file",
+        "Tool_description": "Save vector features to file"
+    },
+    {
+        "Subtask": "Aggregate multiple datasets on forest cover changes over the years to create a unified dataset for environmental monitoring.",
+        "Tool": "Merge",
+        "Tool_description": "Merge vector layers"
+    },
+    {
+        "Subtask": "Map the potential areas affected by a forest fire, considering the varying intensity of fire spread as it moves from the ignition point.",
+        "Tool": "Tapered buffers",
+        "Tool_description": "Tapered buffers"
+    },
+    {
+        "Subtask": "Crop a raster layer of a city to the extent of its administrative boundary polygon.",
+        "Tool": "Clip raster by mask layer",
+        "Tool_description": "Clip raster by mask layer"
+    },
+    {
+        "Subtask": "Improve the accuracy of a disaster response map by removing duplicate locations of affected areas reported by different sources, to facilitate more targeted relief efforts.",
+        "Tool": "Delete duplicate geometries",
+        "Tool_description": "Remove duplicate geometries"
+    },
+    {
+        "Subtask": "Meld census data with public health data to analyze the correlation between socioeconomic status and health outcomes within a community.",
+        "Tool": "Join attributes by field value",
+        "Tool_description": "Join attributes by field value"
+    },
+    {
+        "Subtask": "Determine the most representative elevation points within a forested area for wildlife habitat analysis.",
+        "Tool": "Generate points (pixel centroids) inside polygons",
+        "Tool_description": "Generate points (pixel centroids) inside polygons"
+    },
+    {
+        "Subtask": "Simplify complex water body polygons within a watershed into linear features for visualization and analysis in hydrological models.",
+        "Tool": "Split lines by maximum length",
+        "Tool_description": "Split lines by maximum length"
+    },
+    {
+        "Subtask": "Convert 3D mesh data of a river system into a raster format for hydrological modeling and river flow analysis.",
+        "Tool": "Rasterize mesh dataset",
+        "Tool_description": "Convert mesh dataset to raster"
+    },
+    {
+        "Subtask": "Develop a raster layer highlighting areas with suitable conditions for agriculture by combining soil type, slope, and precipitation data.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Raster calculator (virtual)"
+    },
+    {
+        "Subtask": "Determine the area that would be affected by a proposed pipeline route by creating a buffer along the line feature.",
+        "Tool": "Create spatial index",
+        "Tool_description": "Create spatial index"
+    },
+    {
+        "Subtask": "Refactor the attribute fields of a geological survey dataset to accommodate new data collected with updated surveying equipment.",
+        "Tool": "Refactor fields",
+        "Tool_description": "Refactor field(s)"
+    },
+    {
+        "Subtask": "Overlay geological survey points with the nearest fault lines for seismic risk assessment.",
+        "Tool": "Nearest neighbour analysis",
+        "Tool_description": "Nearest neighbour analysis"
+    },
+    {
+        "Subtask": "Plot out a rectangular grid for a geographical survey, ensuring that the grid encompasses the entire area of interest.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Map the distance of each commercial establishment to the nearest highway for logistics planning.",
+        "Tool": "Field calculator",
+        "Tool_description": "Map the distance of each commercial establishment to the nearest highway for logistics planning."
+    },
+    {
+        "Subtask": "Plan the placement of solar panels along a rooftop, ensuring they are spaced for maximum sunlight exposure and efficiency.",
+        "Tool": "Densify by interval",
+        "Tool_description": "Densify by interval"
+    },
+    {
+        "Subtask": "Monitor changes in agricultural land use by comparing the current year's crop data with that from previous years.",
+        "Tool": "Detect dataset changes",
+        "Tool_description": "Detect dataset changes"
+    },
+    {
+        "Subtask": "Reorder vertices in a utility network vector layer to facilitate the correct representation of electrical line flow from the substation to the consumers for maintenance purposes.",
+        "Tool": "Reverse line direction",
+        "Tool_description": "Reorder vertices in a utility network vector layer"
+    },
+    {
+        "Subtask": "Extract roads that intersect with river catchment areas",
+        "Tool": "Select by expression",
+        "Tool_description": "Select by expression"
+    },
+    {
+        "Subtask": "Analyze the frequency of different types of land cover within each administrative boundary for urban planning.",
+        "Tool": "Execute SQL",
+        "Tool_description": "Execute SQL"
+    },
+    {
+        "Subtask": "Ensure that the encoding of a Shapefile containing cultural heritage sites is correct to maintain the accuracy of site names and descriptions in a preservation and tourism planning initiative.",
+        "Tool": "Detect layer encoding",
+        "Tool_description": "This tool attempts to detect the encoding of a vector layer."
+    },
+    {
+        "Subtask": "Sample a random number of water bodies from each hydrological basin for ecological monitoring purposes.",
+        "Tool": "Random extract within subsets",
+        "Tool_description": "Random extract within subsets"
+    },
+    {
+        "Subtask": "Select a rectangular region for agricultural land evaluation, focusing on soil quality and slope characteristics within the area.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Isolate vertices along an urban road network that correspond to traffic monitoring locations based on their distance along the road.",
+        "Tool": "Extract vertices along lines",
+        "Tool_description": "Extract specific vertices"
+    },
+    {
+        "Subtask": "Establish random point locations within an archaeological site for excavations.",
+        "Tool": "Create random raster layer (geometric distribution)",
+        "Tool_description": "Creates a new raster layer where each pixel is a random value from a geometric distribution."
+    },
+    {
+        "Subtask": "Establish a standardized framework for wildlife habitat studies by dividing a national park into equal sections for consistent data collection.",
+        "Tool": "Create grid",
+        "Tool_description": "Divide map into grid"
+    },
+    {
+        "Subtask": "Provide a packaged version of a renewable energy potential map to energy developers and regulatory agencies, ensuring that they have access to the same data and analysis without the need to manage the original datasets.",
+        "Tool": "Package layers",
+        "Tool_description": "Create a package from layers"
+    },
+    {
+        "Subtask": "Investigate the link between traffic accident rates and traffic volume at various intersections to assess road safety and propose mitigation measures.",
+        "Tool": "Create field from expression",
+        "Tool_description": "Create relationship from field"
+    },
+    {
+        "Subtask": "Assess the irregularity of urban planning by analyzing the roundness of city blocks to identify areas with more diverse layouts.",
+        "Tool": "Roundness",
+        "Tool_description": "Roundness"
+    },
+    {
+        "Subtask": "Draw out the boundaries of a flood-prone area in a river basin to study its vulnerability and potential risk mitigation measures.",
+        "Tool": "Extract layer(s) extent",
+        "Tool_description": "Extract layer extent"
+    },
+    {
+        "Subtask": "Create a historical record of a city or region by importing old geotagged photos and overlaying them on a modern map to visualize changes over time.",
+        "Tool": "Import geotagged photos",
+        "Tool_description": "Create a historical record of a city or region by importing old geotagged photos and overlaying them on a modern map to visualize changes over time."
+    },
+    {
+        "Subtask": "Rotate a layer of agricultural field boundaries to align with a standard north-south axis for uniformity in a farm management system.",
+        "Tool": "Rotate",
+        "Tool_description": "Aligning layer to north"
+    },
+    {
+        "Subtask": "Floor the pixel values in a raster layer of groundwater levels to determine the minimum depth across a study area for environmental assessments.",
+        "Tool": "Round Raster",
+        "Tool_description": "Round Raster"
+    },
+    {
+        "Subtask": "Create directional buffer zones around point and line features in an environmental study",
+        "Tool": "Add spatial index",
+        "Tool_description": "Create spatial indices"
+    },
+    {
+        "Subtask": "Simplify a fragmented transportation network by merging all intersecting or touching road segments into a unified network.",
+        "Tool": "Merge Lines",
+        "Tool_description": "Merge Lines"
+    },
+    {
+        "Subtask": "Design a map showing different school districts within a city, using distinct colors to help residents understand which schools their children are zoned for.",
+        "Tool": "Create categorized renderer from styles",
+        "Tool_description": "Create categorized renderer from styles"
+    },
+    {
+        "Subtask": "Conduct a field survey in a national park to map the distribution of endangered species habitats and their movement patterns.",
+        "Tool": "Find by expression",
+        "Tool_description": "Determine the tool name from its function"
+    },
+    {
+        "Subtask": "Determine the optimal location for a cell tower to ensure maximum signal coverage within a city.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (uniform distribution)"
+    },
+    {
+        "Subtask": "Examine the correlation between wind speed, direction, and the location of wind turbines in a wind farm site.",
+        "Tool": "Detect relationship",
+        "Tool_description": "Detect relationship type"
+    },
+    {
+        "Subtask": "Determine the optimal locations for emergency response stations within a city by segmenting road networks to ensure quick access within a certain distance.",
+        "Tool": "Line Substring",
+        "Tool_description": "Segmentize by maximum distance"
+    },
+    {
+        "Subtask": "Determine the geographical spread of a chain of supermarkets across a country using a list of store locations.",
+        "Tool": "Extract layer extent",
+        "Tool_description": "Extract layer extent"
+    },
+    {
+        "Subtask": "Determine the dominant color patterns within an urban area to support city planning and design by converting RGB data into percentage values.",
+        "Tool": "RGB to PCT",
+        "Tool_description": "Converts RGB value(s) to PCT (percent)"
+    },
+    {
+        "Subtask": "Determine the coverage area of a proposed transportation network, comparing it with existing urban development to optimize route planning.",
+        "Tool": "Difference",
+        "Tool_description": "Difference"
+    },
+    {
+        "Subtask": "Extract the coordinate reference system of a shapefile and output it in WKT format.",
+        "Tool": "Extract Projection",
+        "Tool_description": "Extract the coordinate reference system of a shapefile and output it in WKT format."
+    },
+    {
+        "Subtask": "Export the edge information of a 3D mesh used in wind farm design to analyze potential turbulence zones.",
+        "Tool": "Export mesh edges",
+        "Tool_description": "Export the edge information of a 3D mesh."
+    },
+    {
+        "Subtask": "Select a random set of 100 trees from each species type within a forestry management zone for a biodiversity study.",
+        "Tool": "Random extract within subsets",
+        "Tool_description": "Random extract within subsets"
+    },
+    {
+        "Subtask": "Build a script that validates the integrity of a geodatabase before performing updates, raising an exception if any inconsistencies are found with the data.",
+        "Tool": "Raise exception",
+        "Tool_description": "Raises an exception."
+    },
+    {
+        "Subtask": "Derive a new raster layer that represents the potential risk of soil erosion by combining slope, soil type, and rainfall intensity raster data using mathematical functions.",
+        "Tool": "Raster calculator (virtual)",
+        "Tool_description": "You need the Raster calculator (virtual) tool."
+    },
+    {
+        "Subtask": "Organize a large set of land parcel data by splitting it into separate layers based on unique parcel ID numbers for easier management and analysis.",
+        "Tool": "Split Vector Layer by attribute",
+        "Tool_description": "Split Vector Layer"
+    },
+    {
+        "Subtask": "Rotate and scale aerial photographs to align with a master map for updating the floodplain boundaries.",
+        "Tool": "Affine transform",
+        "Tool_description": "Align raster"
+    },
+    {
+        "Subtask": "Visualize the surface deformation caused by mining activities to monitor environmental impacts.",
+        "Tool": "Drape",
+        "Tool_description": "Drape (set Z value from raster)"
+    },
+    {
+        "Subtask": "Analyze food safety samples by removing non-informative M/Z values to improve detection of contaminants.",
+        "Tool": "Remove zero value field",
+        "Tool_description": "Analyze food safety samples by removing non-informative M/Z values to improve detection of contaminants."
+    },
+    {
+        "Subtask": "Compare the amount of agricultural land used for different crops in a region.",
+        "Tool": "Zonal Statistics",
+        "Tool_description": "Raster layer zonal statistics"
+    },
+    {
+        "Subtask": "Analyze urban expansion patterns by converting historical satellite data into vector polygons.",
+        "Tool": "Raster type",
+        "Tool_description": "Convert raster type"
+    },
+    {
+        "Subtask": "Refine a transportation network dataset by eliminating any nodes or links that lack geometric data, to ensure the network is accurately represented for planning and maintenance purposes.",
+        "Tool": "Remove_null_geometries",
+        "Tool_description": "Remove null geometries"
+    },
+    {
+        "Subtask": "Enhance the performance of a hydrological data layer by creating an index for fast retrieval of river system data based on stream IDs.",
+        "Tool": "Add unique value index field",
+        "Tool_description": "Create attribute index"
+    },
+    {
+        "Subtask": "Isolate and analyze urban heat island effects within city limits by clipping temperature distribution maps to the extent of the city's vector boundary.",
+        "Tool": "Clip raster by mask layer",
+        "Tool_description": "Clip raster by mask layer"
+    },
+    {
+        "Subtask": "Create a digital elevation model raster from a 3D mesh dataset to support archaeological site planning and visibility analysis.",
+        "Tool": "Rasterize mesh dataset",
+        "Tool_description": "Create a digital surface model (DSM) raster layer from a 3D mesh dataset."
+    },
+    {
+        "Subtask": "Analyze the spatial correlation between agricultural fields and nearby water bodies to optimize irrigation systems.",
+        "Tool": "Select by expression",
+        "Tool_description": "Detect spatial relationships"
+    },
+    {
+        "Subtask": "Evaluate the accessibility of different neighborhoods to public transportation stops to inform urban planning decisions.",
+        "Tool": "Distance Matrix",
+        "Tool_description": "Calculate distances between features"
+    },
+    {
+        "Subtask": "Select a random subset of 20 industrial sites from a national database for an environmental impact study.",
+        "Tool": "Random Extract",
+        "Tool_description": "Random Extract"
+    },
+    {
+        "Subtask": "Create a random distribution of wildlife habitats to simulate the impact of habitat fragmentation on biodiversity.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (normal distribution)"
+    },
+    {
+        "Subtask": "Organize transportation networks by assigning unique identifiers to each type of road to streamline network analysis.",
+        "Tool": "Add unique value index field",
+        "Tool_description": "Create unique value field"
+    },
+    {
+        "Subtask": "Generate a raster layer representing the random distribution of geological faults for a geological hazard assessment.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (geological faults)"
+    },
+    {
+        "Subtask": "Refine a dataset of urban pollution monitoring stations by removing entries that have no location data, ensuring that all stations are accurately represented on a map.",
+        "Tool": "Remove_null_geometries",
+        "Tool_description": "Remove null geometries"
+    },
+    {
+        "Subtask": "Use the PostgreSQL execute and load SQL tool to query a PostgreSQL database, select all columns from a specific table, and load the results into a new layer in QGIS.",
+        "Tool": "PostgreSQL Execute and load SQL",
+        "Tool_description": "Execute SQL"
+    },
+    {
+        "Subtask": "Combine multiple layers representing different land ownership records to streamline the property mapping process.",
+        "Tool": "Union",
+        "Tool_description": "Merge"
+    },
+    {
+        "Subtask": "Extract the list of all residential buildings that were constructed after the year 2000 in a specific urban area.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Create a detailed soil moisture analysis by clipping a large soil moisture dataset to the extent of an agricultural field's perimeter.",
+        "Tool": "Clip raster by mask layer",
+        "Tool_description": "Create a detailed soil moisture analysis by clipping a large soil moisture dataset to the extent of an agricultural field's polygon."
+    },
+    {
+        "Subtask": "Bookmark key points of interest for a tourism map to help visitors navigate and explore historical sites, natural landmarks, and cultural attractions.",
+        "Tool": "Create layer from point",
+        "Tool_description": "Create layer from point"
+    },
+    {
+        "Subtask": "Merge various pollution concentration maps to assess the overall environmental impact on urban areas.",
+        "Tool": "Raster calculator (virtual)",
+        "Tool_description": "Merge"
+    },
+    {
+        "Subtask": "Identify all residential areas within a newly defined pollution risk zone to plan for public health interventions.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Extract all industrial zones that are zoned for heavy manufacturing within a city's land use plan.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Conduct a hydrological study to identify the direction of water flow in a watershed for flood risk assessment.",
+        "Tool": "Extract tool name",
+        "Tool_description": "Determine the appropriate tool name from its function"
+    },
+    {
+        "Subtask": "Aggregate datasets of historic and modern archaeological sites to create a unified layer for cultural heritage preservation planning.",
+        "Tool": "Union",
+        "Tool_description": "Merge vector layers"
+    },
+    {
+        "Subtask": "Remove all polygons that are incorrectly classified as protected areas from a conservation dataset to ensure accuracy in ecological studies.",
+        "Tool": "Eliminate selected polygons",
+        "Tool_description": "Remove selected polygons from layer"
+    },
+    {
+        "Subtask": "Produce a map of a large metropolitan area, displaying all the school names and their addresses, tailored for a 1:25,000 scale map for local education boards.",
+        "Tool": "Extract labels",
+        "Tool_description": "Extract labels"
+    },
+    {
+        "Subtask": "Transform a dataset of river networks, which includes multipart linestrings, into singlepart linestrings for easy visualization in a GIS mapping application.",
+        "Tool": "Nominal to ordinal",
+        "Tool_description": "This tool takes a feature type and a geometry by reference and returns a new feature with the input features' attributes and the referenced geometry."
+    },
+    {
+        "Subtask": "Generate a mean and standard deviation plot for a dataset representing urban green spaces to understand the distribution of their sizes in a city.",
+        "Tool": "Box plot",
+        "Tool_description": "Create histogram"
+    },
+    {
+        "Subtask": "Map the potential spread of a soil-borne disease on a farm, considering different levels of risk based on proximity to infected areas and soil type variability.",
+        "Tool": "Fuzzify rasters",
+        "Tool_description": "Fuzzify raster (large membership)"
+    },
+    {
+        "Subtask": "Identify all points representing urban infrastructure like schools, hospitals, and parks within a city map.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Monitor the execution of a raster to vector conversion to catch any data loss or conversion errors.",
+        "Tool": "Save log to file",
+        "Tool_description": "Save log to file"
+    },
+    {
+        "Subtask": "Disperse a set of points in a coastal area to collect data for marine ecological research.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (geometric distribution)"
+    },
+    {
+        "Subtask": "Define the boundaries of a new urban development area and extract relevant demographic data for planning purposes.",
+        "Tool": "Extract layer(s) extent",
+        "Tool_description": "Define layer(s) extent"
+    },
+    {
+        "Subtask": "Generate a set of random locations within urban areas for conducting a survey on air pollution levels.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (geometric distribution)"
+    },
+    {
+        "Subtask": "Export a hydrological network dataset for use in a mobile application designed to assess flood risks.",
+        "Tool": "Export to SpatiaLite",
+        "Tool_description": "Export to SpatiaLite"
+    },
+    {
+        "Subtask": "Refine road geometries in a dataset by adding vertices every 50 meters to ensure consistent level of detail for network analysis.",
+        "Tool": "Densify",
+        "Tool_description": "Densify by interval"
+    },
+    {
+        "Subtask": "Determine the relative dominance of forest cover in a region by comparing it to other land-use types using a stack of raster datasets.",
+        "Tool": "Build virtual raster",
+        "Tool_description": "This tool creates a stack (multiband) raster from a list of rasters."
+    },
+    {
+        "Subtask": "Determine the spatial distribution of rainfall intensity based on precipitation measurements from various gauges.",
+        "Tool": "Inverse distance to a power",
+        "Tool_description": "IDW interpolation"
+    },
+    {
+        "Subtask": "Create a 3D model of a city's terrain to assist in urban planning for drainage systems.",
+        "Tool": "TIN Mesh Creation",
+        "Tool_description": "Create mesh from contours"
+    },
+    {
+        "Subtask": "Save the style and symbology of a topographic map layer in XML format to apply the same visual representation in a different GIS project.",
+        "Tool": "Export layer(s) information",
+        "Tool_description": "Save layer(s) style(s) to file"
+    },
+    {
+        "Subtask": "Create a single field to represent the full legal name of companies extracted from data fields containing first names, middle names, and last names for business mapping purposes.",
+        "Tool": "String concatenation",
+        "Tool_description": "Combine multiple fields into a single string."
+    },
+    {
+        "Subtask": "Choose a random sample of 75 points from a geological survey dataset to assess mineral deposits.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (text file)"
+    },
+    {
+        "Subtask": "Create a tiled map of a national park's topographical data to be integrated into a hiking app that requires quick rendering and minimal data usage.",
+        "Tool": "Generate XYZ tiles (MBTiles)",
+        "Tool_description": "Generate XYZ tiles (MBTiles)"
+    },
+    {
+        "Subtask": "Analyze the correlation between traffic congestion and land use by joining traffic flow data with land use category layers.",
+        "Tool": "Join attributes by field value",
+        "Tool_description": "Join attributes by field value"
+    },
+    {
+        "Subtask": "Create a synthetic dataset representing the distribution of waiting times for urban transportation services to assess the efficiency of public transit systems.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (gamma distribution)"
+    },
+    {
+        "Subtask": "Transform the geometries of proposed construction sites into convex hulls to determine the total area impacted by the construction project.",
+        "Tool": "Create spatial index",
+        "Tool_description": "Create spatial index"
+    },
+    {
+        "Subtask": "Simplify a complex GIS data structure with parent-child relationships into a single table for easier analysis and visualization.",
+        "Tool": "Explode Hierarchy",
+        "Tool_description": "Explode Hierarchy"
+    },
+    {
+        "Subtask": "Map the shortest distance to public transportation stops for urban planning and development purposes.",
+        "Tool": "Nearest neighbour analysis",
+        "Tool_description": "Nearest neighbour analysis"
+    },
+    {
+        "Subtask": "Ensure the accuracy of a dataset of water resource locations by removing any features that lack valid geometries, for use in water management and conservation planning.",
+        "Tool": "Remove null geometries",
+        "Tool_description": "Remove_null_geometries"
+    },
+    {
+        "Subtask": "Create a PDF document that compiles maps and plans for a national park's visitor center, including trails, facilities, and natural landmarks.",
+        "Tool": "Export atlas layout as PDF (single file)",
+        "Tool_description": "Export atlas layout as PDF (single file)"
+    },
+    {
+        "Subtask": "Analyze the types of land cover present in a satellite image to determine the biodiversity of a region.",
+        "Tool": "Raster information",
+        "Tool_description": "Determine Raster layer(s) type"
+    },
+    {
+        "Subtask": "Analyze a stack of elevation raster layers for a specific area and identify the maximum elevation point by combining all layers into a single raster output.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Rasters calculator (multiple)"
+    },
+    {
+        "Subtask": "Keep a log of automated GIS workflows to ensure each step has executed as expected and to adjust the workflow for future runs.",
+        "Tool": "Save log to file",
+        "Tool_description": "Keep a log of automated GIS workflows"
+    },
+    {
+        "Subtask": "Transform a detailed agricultural plot map into a raster image for inclusion in a farm management report.",
+        "Tool": "Rasterize (overwrite with attribute)",
+        "Tool_description": "Convert layer to raster"
+    },
+    {
+        "Subtask": "Create smaller, manageable segments of a city's water distribution network to analyze pressure and flow more accurately.",
+        "Tool": "Segmentize",
+        "Tool_description": "Segmentize"
+    },
+    {
+        "Subtask": "Visualize and map the locations of schools within a city based on a database containing longitude and latitude coordinates.",
+        "Tool": "Create points layer from table",
+        "Tool_description": "Create points layer from table"
+    },
+    {
+        "Subtask": "Clear attribute data from a layer tracking urban pollution levels to start recording clean data for a new study without interference from old records.",
+        "Tool": "Truncate table",
+        "Tool_description": "Truncate table"
+    },
+    {
+        "Subtask": "Design a map that includes hiking trails with different levels of difficulty, represented by varying symbol styles or colors.",
+        "Tool": "Create categorized renderer from styles",
+        "Tool_description": "Create categorized renderer from styles"
+    },
+    {
+        "Subtask": "Map out the shortest possible paths for runners in a marathon by connecting the start line to various checkpoints.",
+        "Tool": "Shortest Line Between Features",
+        "Tool_description": "Shortest line between features"
+    },
+    {
+        "Subtask": "Determine the number of households in each postal code area for targeted marketing campaigns.",
+        "Tool": "Count points in polygons",
+        "Tool_description": "Count points in polygon"
+    },
+    {
+        "Subtask": "Analyze the spatial pattern of retail stores in a city and identify areas with high competition or market gaps.",
+        "Tool": "DBSCAN clustering",
+        "Tool_description": "Detecting clusters (hotspots) in point data"
+    },
+    {
+        "Subtask": "Map the distribution of elevation zones for agricultural land suitability analysis.",
+        "Tool": "Zonal Statistics",
+        "Tool_description": "Raster layer zonal statistics"
+    },
+    {
+        "Subtask": "Identify the vegetation index (NDVI) values at several wildlife observation points within a protected natural area by overlaying the points with an NDVI raster.",
+        "Tool": "Set M value from raster",
+        "Tool_description": "Raster calculator"
+    },
+    {
+        "Subtask": "Calculate the volume of a 3D surface using a raster dataset for a construction project.",
+        "Tool": "Raster surface volume",
+        "Tool_description": "Raster surface volume"
+    },
+    {
+        "Subtask": "Model the probability of soil erosion at various points across a watershed for environmental conservation.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (binomial distribution)"
+    },
+    {
+        "Subtask": "Sort a dataset of endangered species habitats by a calculated distance metric from human settlements.",
+        "Tool": "Sort by expression",
+        "Tool_description": "Sort by expression"
+    },
+    {
+        "Subtask": "Enhance a map showing schools with attendance zones by joining it with student achievement data to analyze educational performance across different school zones.",
+        "Tool": "Join attributes by field value",
+        "Tool_description": "Join attributes by field value"
+    },
+    {
+        "Subtask": "Interpolate air quality data from monitoring stations to generate a pollution risk map over an urban area.",
+        "Tool": "Inverse distance to a power",
+        "Tool_description": "IDW interpolation"
+    },
+    {
+        "Subtask": "Consolidate fragmented wetland areas into a larger wetland region to assess habitat connectivity.",
+        "Tool": "Union",
+        "Tool_description": "Merge"
+    },
+    {
+        "Subtask": "Correct geometry errors in a shapefile of urban infrastructure to improve the accuracy of urban planning maps.",
+        "Tool": "Repair Shapefile encoding",
+        "Tool_description": "Repair Shapefile encoding"
+    },
+    {
+        "Subtask": "Update the field name 'population' to 'residents' in the 'City_Data' layer to improve data clarity.",
+        "Tool": "Refactor fields",
+        "Tool_description": "Rename field"
+    },
+    {
+        "Subtask": "Prepare a report on the locations of hazardous waste disposal sites, including their corresponding attributes, for environmental monitoring purposes.",
+        "Tool": "Export to spreadsheet",
+        "Tool_description": "Export to spreadsheet"
+    },
+    {
+        "Subtask": "Transform a set of geospatial wildlife tracking data to calculate the home range size of different species.",
+        "Tool": "Zonal Statistics",
+        "Tool_description": "Raster layer zonal statistics"
+    },
+    {
+        "Subtask": "Identify areas affected by a specific type of natural disaster over the past decade to inform disaster management strategies.",
+        "Tool": "Extract layer extent",
+        "Tool_description": "Extract layer extent"
+    },
+    {
+        "Subtask": "Collect data for a flood risk assessment by tracing the boundaries of flood-prone areas based on GPS points.",
+        "Tool": "Boundaries",
+        "Tool_description": "Create layer from point"
+    },
+    {
+        "Subtask": "Generate concentric buffers of 100m, 200m, and 300m around a river to manage riparian zones for conservation and habitat restoration.",
+        "Tool": "Multi-ring buffer",
+        "Tool_description": "Create multi-ring buffer (multiple distances)"
+    },
+    {
+        "Subtask": "Improve the visualization of jagged coastline lines on a map by adding intermediate points to smooth out the representation.",
+        "Tool": "Densify by interval",
+        "Tool_description": "Densify by interval"
+    },
+    {
+        "Subtask": "Map the locations of all health clinics in a region to assess accessibility for residents.",
+        "Tool": "Create points layer from table",
+        "Tool_description": "Create points layer from table"
+    },
+    {
+        "Subtask": "Optimize the process of filtering out noise data from a large dataset of environmental sensor readings by quickly accessing relevant records.",
+        "Tool": "Add unique value index field",
+        "Tool_description": "Create attribute index"
+    },
+    {
+        "Subtask": "Estimate the volume of sediment deposited in a river channel after a flood event by comparing the water surface elevation to the elevation of the riverbed.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Raster calculator"
+    },
+    {
+        "Subtask": "Create a topographic map to assist in the planning of hiking trails in a national park.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create a new layer from extent"
+    },
+    {
+        "Subtask": "Overlay agricultural fields with soil type data to optimize crop distribution for yield maximization.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Overlay"
+    },
+    {
+        "Subtask": "Prepare a rasterized fire susceptibility map by resampling a detailed fire risk assessment vector layer for use in a spatial analysis model.",
+        "Tool": "Reproject layer",
+        "Tool_description": "Resample layer"
+    },
+    {
+        "Subtask": "Generate a topographical representation of the scope of land affected by a wildfire to assist in recovery and prevention strategies.",
+        "Tool": "Mesh creation",
+        "Tool_description": "Create mesh dataset from contours"
+    },
+    {
+        "Subtask": "Summarize the total number of retail establishments by city neighborhood to identify commercial hotspots.",
+        "Tool": "Basic statistics for fields",
+        "Tool_description": "Count points in polygons"
+    },
+    {
+        "Subtask": "Delineate the potential area of a forest fire based on ignition points and wind patterns.",
+        "Tool": "Points to Path",
+        "Tool_description": "Create layer from point"
+    },
+    {
+        "Subtask": "Filter out features from a vector layer to keep only those within a specific polygonal boundary.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Estimate noise pollution levels across a city based on decibel readings from strategically placed sound meters.",
+        "Tool": "Inverse distance to a power",
+        "Tool_description": "IDW interpolation"
+    },
+    {
+        "Subtask": "Use the tool to illustrate the area of influence of a proposed wind farm project on the surrounding environment.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Align a global precipitation dataset with a local topographic map for analysis of hydrological patterns.",
+        "Tool": "Define Shapefile projection",
+        "Tool_description": "Define Shapefile projection"
+    },
+    {
+        "Subtask": "Examine the distribution of land use types in a region to assess the balance between urban, agricultural, and protected areas.",
+        "Tool": "Zonal Statistics",
+        "Tool_description": "Raster layer zonal statistics"
+    },
+    {
+        "Subtask": "Generate a map series to show the locations of archaeological sites within a designated UNESCO heritage area for a cultural preservation project.",
+        "Tool": "Raster layer zonal statistics",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Define the minimum bounding area for a group of urban green spaces to assess the overall size of green coverage in a city.",
+        "Tool": "Extract layer(s) extent",
+        "Tool_description": "Create spatial extent from layer(s)"
+    },
+    {
+        "Subtask": "Adjust satellite imagery that spans the 180-degree longitude to ensure that the images are correctly overlaid and distortion-free when analyzing global phenomena.",
+        "Tool": "Reflect",
+        "Tool_description": "Reflect raster"
+    },
+    {
+        "Subtask": "Find the most efficient delivery route for a fleet of vehicles to reach multiple customer locations within a city.",
+        "Tool": "Shortest Line Between Features",
+        "Tool_description": "Shortest line between features"
+    },
+    {
+        "Subtask": "Create a rectangular boundary for a new urban development area using QGIS Rectangles tool.",
+        "Tool": "Rectangles",
+        "Tool_description": "Create a rectangular boundary using vertices"
+    },
+    {
+        "Subtask": "Translate vector layer features from WGS84 to UTM zone 17N for accurate regional mapping.",
+        "Tool": "Assign projection",
+        "Tool_description": "Assign projection"
+    },
+    {
+        "Subtask": "Update a transportation network diagram to include curved geometries for a more accurate depiction of highway routes and junctions.",
+        "Tool": "Convert to curved geometries",
+        "Tool_description": "Convert to curved geometries"
+    },
+    {
+        "Subtask": "Create a new raster grid by resampling a source raster layer of a city map using the nearest neighbor method in QGIS.",
+        "Tool": "Nearest neighbor",
+        "Tool_description": "This tool performs nearest neighbor resampling."
+    },
+    {
+        "Subtask": "Harmonize precipitation data from various weather stations to predict potential areas for water resource management.",
+        "Tool": "Align rasters",
+        "Tool_description": "Align rasters"
+    },
+    {
+        "Subtask": "Model the surface of a ski resort to determine the optimal locations for ski runs and snow-making equipment.",
+        "Tool": "TIN Mesh Creation",
+        "Tool_description": "Create mesh from points"
+    },
+    {
+        "Subtask": "Create a TIN mesh from a set of point elevation data to analyze terrain features in QGIS",
+        "Tool": "TIN Mesh Creation",
+        "Tool_description": "Create a TIN mesh from points"
+    },
+    {
+        "Subtask": "Identify areas with high terrain ruggedness that may be unsuitable for extensive urban development due to the increased cost of infrastructure.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "Identify areas with high terrain ruggedness"
+    },
+    {
+        "Subtask": "Evaluate the impact of distance on property values by measuring the distance from properties to the nearest schools.",
+        "Tool": "Nearest neighbour analysis",
+        "Tool_description": "This tool calculates the distance from each point to the nearest hub (point)"
+    },
+    {
+        "Subtask": "Identify the water catchment areas in a watershed by filtering vertices that fall within a specific elevation range, which affects the water flow direction.",
+        "Tool": "Filter vertices by Z value",
+        "Tool_description": "Extract specific vertices"
+    },
+    {
+        "Subtask": "Convert a large GeoTIFF file into tiles for use in a web mapping application.",
+        "Tool": "Generate XYZ tiles (MBTiles)",
+        "Tool_description": "Generate XYZ tiles (MBTiles)"
+    },
+    {
+        "Subtask": "Isolate specific land use types like commercial, residential, and agricultural areas from a comprehensive land use map.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Identify vertices along an irrigation canal where the water level needs to be monitored based on specific distance intervals.",
+        "Tool": "Points along lines",
+        "Tool_description": "Creates points at specified interval along lines."
+    },
+    {
+        "Subtask": "Create a more accurate representation of average vegetation density across a national park by averaging the pixel values of a vegetation index.",
+        "Tool": "Grid (Raster calculator)",
+        "Tool_description": "Averages the pixel values of a raster."
+    },
+    {
+        "Subtask": "Reclassify urban heat island data to highlight areas of high, medium, and low heat intensity for city planning purposes.",
+        "Tool": "Reclassify by layer field",
+        "Tool_description": "Reclassify by layer field"
+    },
+    {
+        "Subtask": "Generate pixel centroids within urban areas for further analysis of satellite imagery.",
+        "Tool": "Centroids",
+        "Tool_description": "Generate points (pixel centroids) inside polygons"
+    },
+    {
+        "Subtask": "Consolidate datasets on water bodies from different hydrological surveys into a single layer for watershed management.",
+        "Tool": "Union",
+        "Tool_description": "Merge vector layers"
+    },
+    {
+        "Subtask": "Transform a vector map of forest cover into a raster format to facilitate analysis of forest density patterns.",
+        "Tool": "Rasterize (vector to raster)",
+        "Tool_description": "Convert format"
+    },
+    {
+        "Subtask": "Reorganize a multi-temporal climate change dataset into segments for localized analysis of vegetation indices and their impact on ecosystems.",
+        "Tool": "Split lines by maximum length",
+        "Tool_description": "Split vector layer by maximum length"
+    },
+    {
+        "Subtask": "Generate a raster layer showing areas with suitable soil conditions for a specific crop by overlaying soil type, pH level, and drainage rasters.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Raster calculator (virtual)"
+    },
+    {
+        "Subtask": "Inspect a population density raster to make sure the data adheres to the unit standard (e.g., people per square kilometer) and covers the entire area without holes.",
+        "Tool": "Validate coverage",
+        "Tool_description": "Check validity of raster"
+    },
+    {
+        "Subtask": "Model the terrain of a national park to assist in the creation of hiking trails and visitor facilities without disturbing the natural landscape.",
+        "Tool": "TIN Mesh Creation",
+        "Tool_description": "Create mesh dataset from points"
+    },
+    {
+        "Subtask": "Analyze the terrain of a proposed off-road bicycle trail to identify steep slopes that may require modifications or warnings.",
+        "Tool": "Contour",
+        "Tool_description": "Contour Polygons"
+    },
+    {
+        "Subtask": "Identify the range of a wireless signal coverage by placing rectangular shapes around communication towers to determine areas with potential signal overlap.",
+        "Tool": "Rectangles",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Select random locations in a park for planting trees to enhance biodiversity and urban greening initiatives.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (geometric distribution)"
+    },
+    {
+        "Subtask": "Identify dense areas of tree coverage in a park to prioritize areas for conservation efforts or recreational development.",
+        "Tool": "Fill NoData",
+        "Tool_description": "Fill small gaps"
+    },
+    {
+        "Subtask": "Map the degree of membership of each cell to a wetland class to identify potential sites for wetland conservation efforts.",
+        "Tool": "Fuzzify rasters",
+        "Tool_description": "Fuzzify raster (small membership)"
+    },
+    {
+        "Subtask": "Visualize the distribution of property values in a real estate dataset to identify areas of economic growth and potential investment opportunities.",
+        "Tool": "Vector layer histogram",
+        "Tool_description": "Create histogram"
+    },
+    {
+        "Subtask": "Randomly select 10% of the roads in a city to use as a test dataset for traffic flow analysis.",
+        "Tool": "Random Extract",
+        "Tool_description": "Randomly extract 10% of features"
+    },
+    {
+        "Subtask": "Map the intensity of urban heat islands by converting temperature raster data into points to better understand the spatial variation in urban areas.",
+        "Tool": "Raster pixels to points",
+        "Tool_description": "Convert raster pixels to points"
+    },
+    {
+        "Subtask": "Analyze the spatial distribution of trees within a park area by importing point cloud data.",
+        "Tool": "Import mesh dataset",
+        "Tool_description": "Import mesh dataset"
+    },
+    {
+        "Subtask": "Filter out all the water bodies smaller than a certain area in a hydrographic dataset.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Map the extent of influence of a new supermarket by creating a buffer around its location based on the average distance customers are willing to travel.",
+        "Tool": "Buffer Vectors",
+        "Tool_description": "Creates a buffer (area) from a point, using a fixed distance."
+    },
+    {
+        "Subtask": "Transform global climate data from geographic coordinate system to a local projection for regional climate analysis.",
+        "Tool": "Assign projection",
+        "Tool_description": "Reproject layer"
+    },
+    {
+        "Subtask": "Design a network of bus stops for a new public transportation route, ensuring that stops are evenly spaced for convenience and efficiency.",
+        "Tool": "Create grid",
+        "Tool_description": "Create grid"
+    },
+    {
+        "Subtask": "Analyze the probability of forest fire ignition points in a given region, taking into account the number of potential ignition sources before a specified number of non-ignition cases.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (negative binomial distribution)"
+    },
+    {
+        "Subtask": "Determine the most central point of a rural municipality for the construction of a community center, ensuring equal accessibility for all residents.",
+        "Tool": "Mean coordinate(s)",
+        "Tool_description": "Find the centroid (mean position) of features"
+    },
+    {
+        "Subtask": "Assess the coverage of mobile network towers by calculating the distance from each residential area to the nearest tower for a telecommunications provider.",
+        "Tool": "Nearest Neighbour Analysis",
+        "Tool_description": "Nearest neighbour analysis"
+    },
+    {
+        "Subtask": "Retrieve and display a list of all unique land use types from a spatial database.",
+        "Tool": "List unique values",
+        "Tool_description": "Retrieve and display a list of all unique values in a raster layer."
+    },
+    {
+        "Subtask": "Reverse the direction of all line features in a transport network vector layer to ensure proper flow direction for analysis.",
+        "Tool": "Reverse line direction",
+        "Tool_description": "Reverse line direction"
+    },
+    {
+        "Subtask": "Fill NoData cells in a raster dataset using nearest neighbor interpolation in QGIS.",
+        "Tool": "Fill NoData with nearest neighbor",
+        "Tool_description": "Fill NoData cells with nearest neighbor value"
+    },
+    {
+        "Subtask": "Optimize a high-resolution map of a city for use in a web-based interactive mapping application, ensuring it loads quickly and efficiently.",
+        "Tool": "Compress mesh on load",
+        "Tool_description": "Compress mesh on load"
+    },
+    {
+        "Subtask": "Select all residential buildings with more than three stories to prioritize them for urban renewal projects.",
+        "Tool": "Select by expression",
+        "Tool_description": "Select by expression"
+    },
+    {
+        "Subtask": "Create a new layer containing only the water bodies that are within a certain distance from a proposed construction site for environmental impact assessment.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Generate a GeoPackage index for a high-resolution land use raster layer to speed up data retrieval processes in a GIS database.",
+        "Tool": "Create spatial index",
+        "Tool_description": "Generate a GeoPackage index for a high-resolution land use raster layer to speed up data retrieval processes in a GIS database."
+    },
+    {
+        "Subtask": "Determine the distribution of point data representing groundwater wells within a geological survey.",
+        "Tool": "K Nearest Neighbor Analysis",
+        "Tool_description": "K-nearest neighbor analysis"
+    },
+    {
+        "Subtask": "Generate a random distribution of soil types within a study area to evaluate the effectiveness of different land management strategies.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (uniform distribution)"
+    },
+    {
+        "Subtask": "Assess the effectiveness of urban renewal projects by comparing geotagged images from the past with current conditions.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Compare raster layer(s)"
+    },
+    {
+        "Subtask": "Assess the clustering of specific wildlife species within a protected area by analyzing the frequency of sightings based on a point layer of observation locations.",
+        "Tool": "Equal to frequency",
+        "Tool_description": "Count point frequencies"
+    },
+    {
+        "Subtask": "Analyze the potential area that could be affected by pollution from a set of industrial sites.",
+        "Tool": "Extract layer extent",
+        "Tool_description": "Extract layer extent"
+    },
+    {
+        "Subtask": "Analyze discrepancies in population density data between census years to ensure demographic data is accurate and up-to-date.",
+        "Tool": "Find algorithm",
+        "Tool_description": "Detect dataset changes"
+    },
+    {
+        "Subtask": "Prepare a map of power transmission lines with smoother lines for better integration into urban planning documents.",
+        "Tool": "Smooth",
+        "Tool_description": "Smooths out the shape of a mesh."
+    },
+    {
+        "Subtask": "Create a surface model of a landslide area to analyze the potential for future landslides and suggest preventive measures.",
+        "Tool": "TIN Mesh Creation",
+        "Tool_description": "Create mesh dataset from contours"
+    },
+    {
+        "Subtask": "Match the alignment of historical aerial photographs with current aerial images to assess landscape changes over time.",
+        "Tool": "Align rasters",
+        "Tool_description": "Align rasters"
+    },
+    {
+        "Subtask": "Sort a list of flood-prone areas by the frequency of historical flood incidents for risk assessment reports.",
+        "Tool": "Order by expression",
+        "Tool_description": "Sort by expression"
+    },
+    {
+        "Subtask": "Determine the smallest polygon that encompasses all the protected areas within a national park.",
+        "Tool": "Minimum bounding geometry",
+        "Tool_description": "Minimum bounding geometry"
+    },
+    {
+        "Subtask": "Analyze the frequency of geological features, such as faults or folds, to understand the distribution across a geological map.",
+        "Tool": "Field calculator",
+        "Tool_description": "Count point on layer field"
+    },
+    {
+        "Subtask": "Match the alignment of soil type maps to agricultural land use maps for a comprehensive analysis of soil suitability.",
+        "Tool": "Align rasters",
+        "Tool_description": "Aligning raster datasets"
+    },
+    {
+        "Subtask": "Visualize the population density across different districts in a metropolitan area to guide urban planning and resource allocation.",
+        "Tool": "Create points layer from table",
+        "Tool_description": "Create layer from point"
+    },
+    {
+        "Subtask": "Conduct a preliminary assessment of the hydrogeological characteristics of a region by analyzing the elevation distribution.",
+        "Tool": "Raster layer zonal statistics",
+        "Tool_description": "Raster layer statistics"
+    },
+    {
+        "Subtask": "Limit the analysis of forest fires to only those that have occurred within a specific protected forest region for ecological impact assessment.",
+        "Tool": "Clip",
+        "Tool_description": "Clip vector by mask layer"
+    },
+    {
+        "Subtask": "Generate a directory for each type of spatial data collected in a coastal erosion study.",
+        "Tool": "Execute SQL",
+        "Tool_description": "Create directory"
+    },
+    {
+        "Subtask": "Clean up a dataset of land parcels by converting irregular shapes into more rectangular forms for easier analysis.",
+        "Tool": "Orthogonalize",
+        "Tool_description": "Orthogonalize"
+    },
+    {
+        "Subtask": "Analyze the spatial distribution of crime incidents to determine high-risk areas and allocate resources accordingly within a police district.",
+        "Tool": "Extract layer(s) extent",
+        "Tool_description": "Extract layer(s) extent"
+    },
+    {
+        "Subtask": "Map areas within a certain distance from a hazardous waste facility to assess potential health risks to nearby communities.",
+        "Tool": "Buffer",
+        "Tool_description": "Create buffer (from point)"
+    },
+    {
+        "Subtask": "Add information about the nearest wildfire lookout towers to a map of forested areas to assess early warning capabilities for different regions.",
+        "Tool": "Join attributes by nearest",
+        "Tool_description": "Join attributes by nearest"
+    },
+    {
+        "Subtask": "Ensure that the orientation of forest boundaries aligns with the right-hand rule to support accurate forest inventory and sustainable resource management.",
+        "Tool": "Force right-hand-rule",
+        "Tool_description": "Force right-hand-rule"
+    },
+    {
+        "Subtask": "Determine the coverage area for a network of cellular towers to understand the service area.",
+        "Tool": "Extract layer extent",
+        "Tool_description": "Extract layer extent"
+    },
+    {
+        "Subtask": "Create a new layer that highlights only the areas within a park boundary where the tree canopy cover is above a certain percentage.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Raster calculator"
+    },
+    {
+        "Subtask": "Use georeferenced data to create a point layer representing the distribution of schools within a district.",
+        "Tool": "Create points layer from extent",
+        "Tool_description": "Create points layer from extent"
+    },
+    {
+        "Subtask": "Customize the visual representation of a vector layer by setting colors, sizes, and symbols for point, line, and polygon features in a QGIS project.",
+        "Tool": "Set layer style",
+        "Tool_description": "Set layer style"
+    },
+    {
+        "Subtask": "Convert a population density raster from a national projection to a regional projection for demographic studies.",
+        "Tool": "Reproject",
+        "Tool_description": "Reproject layer"
+    },
+    {
+        "Subtask": "Determine the most efficient route for emergency services to reach an incident site from their station.",
+        "Tool": "Shortest Line Between Features",
+        "Tool_description": "Shortest line between features"
+    },
+    {
+        "Subtask": "Reproject a raster of vegetation index data from a European projection system to a global geographic coordinate system for comparative studies with other global datasets.",
+        "Tool": "Assign projection",
+        "Tool_description": "Reproject layer"
+    },
+    {
+        "Subtask": "Create sub-directories for each year's worth of satellite imagery to maintain a chronological file structure.",
+        "Tool": "Create directory",
+        "Tool_description": "Create directory"
+    },
+    {
+        "Subtask": "Create a standardized dataset of earthquake fault lines for seismic risk assessment by evenly spacing points along the fault lines.",
+        "Tool": "Densify",
+        "Tool_description": "Densify by count"
+    },
+    {
+        "Subtask": "Create smaller segments of a pipeline network to facilitate leak detection and the maintenance of pipeline integrity in an oil refinery.",
+        "Tool": "Split lines by maximum length",
+        "Tool_description": "Split lines by maximum length"
+    },
+    {
+        "Subtask": "Identify unique land parcels that are present in a cadastral map but not in the zoning map using QGIS.",
+        "Tool": "Raster layer unique values",
+        "Tool_description": "Find unique values"
+    },
+    {
+        "Subtask": "Create segments of roads within a city map to facilitate the calculation of individual road lengths for maintenance purposes.",
+        "Tool": "Split lines by maximum length",
+        "Tool_description": "Split lines by maximum length"
+    },
+    {
+        "Subtask": "Geocode addresses from a list of points of interest for an environmental study on pollution hotspots.",
+        "Tool": "Batch Nominatim geocoder",
+        "Tool_description": "Geodesic buffer (multiple)"
+    },
+    {
+        "Subtask": "Streamline the urban planning process by combining different style databases for zoning maps to maintain uniform visual representations across different planning documents.",
+        "Tool": "Combine style databases",
+        "Tool_description": "Combine style databases"
+    },
+    {
+        "Subtask": "Map the potential locations for ski resorts and ski runs by combining ski lift footprints with elevation data to ensure adequate slope and height for skiing activities.",
+        "Tool": "Drape",
+        "Tool_description": "Drape (set Z value from raster)"
+    },
+    {
+        "Subtask": "Map the potential floodplain area for each river segment using variable distance based on historical flood extents.",
+        "Tool": "Set M value from expression",
+        "Tool_description": "Determine the 'on the fly' distance value from a field"
+    },
+    {
+        "Subtask": "Transform the speeds of vehicles in a traffic flow dataset from text to numerical format to evaluate the efficiency of traffic calming measures.",
+        "Tool": "Extract M values",
+        "Tool_description": "Extract M values"
+    },
+    {
+        "Subtask": "Map the potential distribution of disease vectors such as mosquitoes for public health interventions.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (geometric distribution)"
+    },
+    {
+        "Subtask": "Draw a rectangle on the QGIS map to define an area of interest for data extraction and analysis.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Create layer from extent"
+    },
+    {
+        "Subtask": "Create a more nuanced representation of urban heat islands by converting temperature data into fuzzy sets to account for the gradual variation of heat across the city.",
+        "Tool": "Fuzzify raster (gaussian membership)",
+        "Tool_description": "Converts raster to fuzzy raster (gaussian membership)"
+    },
+    {
+        "Subtask": "Determine the optimal placement of wind turbines based on a stochastic simulation of wind patterns.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (gamma distribution)"
+    },
+    {
+        "Subtask": "Evaluate the variability in soil nutrient levels within an agricultural area to optimize fertilizer application.",
+        "Tool": "Zonal Statistics",
+        "Tool_description": "Raster layer zonal statistics"
+    },
+    {
+        "Subtask": "Run a spatial query in QGIS to find all parks within 500 meters of a specified school using the Execute SQL tool.",
+        "Tool": "Execute SQL",
+        "Tool_description": "Run a SQL command in the database"
+    },
+    {
+        "Subtask": "Prepare a climate change vulnerability assessment map for coastal areas and share it with stakeholders without requiring them to access and manage the raw geospatial data.",
+        "Tool": "Package layers",
+        "Tool_description": "Package layers"
+    },
+    {
+        "Subtask": "Convert a mesh representation of a forest canopy into a data set for biodiversity studies.",
+        "Tool": "Export mesh faces",
+        "Tool_description": "Export mesh faces"
+    },
+    {
+        "Subtask": "Determine the distribution of vegetation within a park's boundary by clipping a satellite image to the extent of the park.",
+        "Tool": "Clip raster by extent",
+        "Tool_description": "Clip raster by extent"
+    },
+    {
+        "Subtask": "Eliminate overlapping urban block features from various datasets to streamline cityscape modeling for traffic flow analysis.",
+        "Tool": "Eliminate selected polygons",
+        "Tool_description": "Eliminate selected polygons"
+    },
+    {
+        "Subtask": "Prepare a massive land cover dataset for regional biodiversity studies by splitting it into tiles that match the distribution of various habitats.",
+        "Tool": "Retile",
+        "Tool_description": "Rearrange raster into tiles of equal extent"
+    },
+    {
+        "Subtask": "Create a new geometry field in a vector layer that buffers each feature by 50 meters using the 'Geometry by expression' tool in QGIS.",
+        "Tool": "Set M value",
+        "Tool_description": "Use the \"Geometry by expression\" tool to create a new field with a fixed value."
+    },
+    {
+        "Subtask": "Simplify a map of administrative divisions by merging small islands or territories with their respective administrative parent areas to create a more streamlined map for educational or reference purposes.",
+        "Tool": " Dissolve",
+        "Tool_description": "Merge"
+    },
+    {
+        "Subtask": "Isolate a random sample of agricultural fields within each crop type for soil fertility analysis.",
+        "Tool": "Random extract within subsets",
+        "Tool_description": "Random extract within subsets"
+    },
+    {
+        "Subtask": "Select polygons denoting agricultural fields to analyze crop patterns and farming practices.",
+        "Tool": "Select by expression",
+        "Tool_description": "Select by expression"
+    },
+    {
+        "Subtask": "Generate a layer of flood-prone areas based on a hydrological model, without the need to store the large output dataset.",
+        "Tool": "Build virtual vector",
+        "Tool_description": "Create virtual vector"
+    },
+    {
+        "Subtask": "Track the routes of delivery vehicles for a logistics company to optimize delivery routes and reduce transportation costs.",
+        "Tool": "Create layer from point",
+        "Tool_description": "Create layer from point"
+    },
+    {
+        "Subtask": "Convert a vector map of urban infrastructure into a raster format to analyze urban sprawl and infrastructure density.",
+        "Tool": "Rasterize (vector to raster)",
+        "Tool_description": "Converts a vector map to a raster."
+    },
+    {
+        "Subtask": "Convert the rainfall measurements in a climate change dataset from string format to floating-point numbers to analyze long-term precipitation trends.",
+        "Tool": "Text to float",
+        "Tool_description": "Convert format detected"
+    },
+    {
+        "Subtask": "Evaluate the impact of human activities on natural lakes by comparing their roundness to that of unaffected bodies of water.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Calculate expression"
+    },
+    {
+        "Subtask": "Use the Advanced Python Field Calculator in QGIS to update a land use vector layer with new area values based on the original area and a predefined growth rate.",
+        "Tool": "Advanced Python Field Calculator",
+        "Tool_description": "Use expression with field value"
+    },
+    {
+        "Subtask": "Map the areas affected by deforestation and export the print layout as an image for a biodiversity study report.",
+        "Tool": "Export print layout as image",
+        "Tool_description": "Export print layout as image"
+    },
+    {
+        "Subtask": "Support environmental monitoring by deriving a normalized difference vegetation index (NDVI) from RGB satellite imagery, which is then used to calculate the proportion of healthy vegetation in a given area.",
+        "Tool": "RGB to PCT",
+        "Tool_description": "Derive NDVI from RGB"
+    },
+    {
+        "Subtask": "Convert GPS data from an oceanographic survey into a compatible GIS layer to analyze the path of a research vessel and its sampling points.",
+        "Tool": "Set layer encoding",
+        "Tool_description": "Convert layer encoding"
+    },
+    {
+        "Subtask": "Model sea surface temperature variations using buoy data scattered across an oceanic region.",
+        "Tool": "Inverse distance to a power",
+        "Tool_description": "IDW interpolation"
+    },
+    {
+        "Subtask": "Export local vector data as vector tiles for use in mobile applications and web mapping services.",
+        "Tool": "Export to SpatiaLite",
+        "Tool_description": "Export layers as MBTiles"
+    },
+    {
+        "Subtask": "Create a raster tile pyramid for an aerial photograph mosaic to enable users to zoom in and out without performance degradation in a mapping application.",
+        "Tool": "Build virtual raster",
+        "Tool_description": "Create overviews (pyramids) for a raster"
+    },
+    {
+        "Subtask": "Determine the quickest evacuation route from various points of interest to a central evacuation point in an urban planning context.",
+        "Tool": "Shortest Line Between Features",
+        "Tool_description": "Shortest line between features"
+    },
+    {
+        "Subtask": "Combine layers of different soil types to create a single, coherent layer for use in agricultural planning and resource management.",
+        "Tool": "Merge",
+        "Tool_description": "Merge"
+    },
+    {
+        "Subtask": "Model the potential spread of a plant disease in an agricultural area based on random distribution parameters.",
+        "Tool": "Create random raster layer",
+        "Tool_description": "Create random raster layer (uniform distribution)"
+    },
+    {
+        "Subtask": "Organize hydrological data by splitting river network layers into separate layers based on river basins to perform localized flood risk assessments.",
+        "Tool": "Split Vector Layer",
+        "Tool_description": "Split Vector Layer"
+    },
+    {
+        "Subtask": "Assess the proximity of agricultural fields to irrigation canals to optimize water resource management.",
+        "Tool": "Distance to nearest hub (line to hub)",
+        "Tool_description": "Measure distance"
+    },
+    {
+        "Subtask": "Simplify a dataset of historical archaeological sites by removing duplicate entries, to support more reliable cultural heritage analysis and preservation planning.",
+        "Tool": "Delete duplicate geometries",
+        "Tool_description": "Remove duplicate geometries"
+    },
+    {
+        "Subtask": "Investigate the intersections between wind farm locations and radar coverage areas to minimize aviation hazards and optimize renewable energy installations.",
+        "Tool": "Intersection",
+        "Tool_description": "Find intersection"
+    },
+    {
+        "Subtask": "Place evenly spaced points along a pipeline to monitor for possible leaks or maintenance needs.",
+        "Tool": "Densify by count",
+        "Tool_description": "Densify by count"
+    },
+    {
+        "Subtask": "Select only the forest areas that have a tree cover density greater than a specified threshold for a land use planning project.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Select by expression"
+    },
+    {
+        "Subtask": "Create a new layer with only the schools that fall within a certain district to plan transportation routes for school buses.",
+        "Tool": "Extract by expression",
+        "Tool_description": "Extract by expression"
+    },
+    {
+        "Subtask": "Match the projection of an archaeological excavation site with historical maps for accurate site analysis.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Define Shapefile projection"
+    },
+    {
+        "Subtask": "Align seismic activity data points collected in different locations and coordinate systems for a unified seismic hazard map.",
+        "Tool": "Create layer from extent",
+        "Tool_description": "Define Shapefile projection"
+    },
+    {
+        "Subtask": "Trace the route of a proposed pipeline by joining the survey points collected along its planned path.",
+        "Tool": "Points to Path",
+        "Tool_description": "Join by lines (points)"
+    },
+    {
+        "Subtask": "Quantify the number of wetlands that have less than 10% tree cover to prioritize conservation efforts.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Calculate expression"
+    },
+    {
+        "Subtask": "Calculate the mean traffic volume in different road segments for urban planning and infrastructure upgrades.",
+        "Tool": "Zonal Statistics",
+        "Tool_description": "Raster layer zonal statistics"
+    },
+    {
+        "Subtask": "Analyze soil moisture levels to identify areas prone to drought conditions in agricultural fields by comparing the current year's data to historical thresholds.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Compare rasters"
+    },
+    {
+        "Subtask": "Split a dataset with concatenated serial numbers and product types into separate layers to trace product distribution and sales.",
+        "Tool": "Split features by character",
+        "Tool_description": "Split features by character"
+    },
+    {
+        "Subtask": "Consolidate multiple vector layers into a single attribute table for analysis or data integration, disregarding the geometry of the individual layers.",
+        "Tool": " Flatten Relationship",
+        "Tool_description": "This tool combines the attributes of all input layers and creates a new layer with the specified field names."
+    },
+    {
+        "Subtask": "Establish a new identifier for each fire hydrant in an urban firefighting data layer for inventory management and maintenance.",
+        "Tool": "Add autoincremental field",
+        "Tool_description": "Add autoincremental field"
+    },
+    {
+        "Subtask": "Back up the metadata of a hydrological model layer to ensure data integrity and facilitate recovery in case of system failures.",
+        "Tool": "Save vector features to file",
+        "Tool_description": "Back up the metadata of a hydrological model layer to ensure data integrity and facilitate recovery in case of system failures."
+    },
+    {
+        "Subtask": "Simplify the geometry of a national park's boundary to reduce complexity in visualization and analysis.",
+        "Tool": "Simplify",
+        "Tool_description": "Simplify coverage"
+    },
+    {
+        "Subtask": "Resolve any geometrical issues in a network of transmission lines to ensure accurate line length calculations and facilitate maintenance planning in utility management.",
+        "Tool": "Fix geometries",
+        "Tool_description": "Fix geometries"
+    },
+    {
+        "Subtask": "Map out the relative importance of different hydrological features within a watershed to prioritize areas for water resource management.",
+        "Tool": "Raster calculator",
+        "Tool_description": "Calculate expression"
+    },
+    {
+        "Subtask": "Ensure the integrity of a shapefile with parcels for a cadastral survey by resolving any duplicate or missing geometries.",
+        "Tool": "Repair Shapefile",
+        "Tool_description": "Repair Shapefile"
+    }
+]

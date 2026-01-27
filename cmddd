@@ -1,0 +1,13 @@
+docker run -d --name wzy_milvus -p 0:19530 -p 0:9091 milvusdb/milvus:latest
+
+docker run -p 57577:3000 -e MILVUS_URL=172.20.0.1:19530 zilliz/attu:v2.6
+
+docker run -d -p 57576:3000 -e MILVUS_URL=172.20.0.1:19530 --name attu zilliz/attu:v2.6
+
+conda activate /mnt/data/wzy/conda_envs/AIGIS
+
+docker images
+
+docker start attu
+
+docker stop attu

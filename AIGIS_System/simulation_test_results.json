@@ -1,0 +1,150 @@
+[
+  {
+    "main_task": "从Landsat-8遥感影像中提取水体特征并生成水体分布图",
+    "timestamp": "2026-01-27T20:51:57.825296",
+    "level1_subtasks": [
+      {
+        "id": 1,
+        "description": "加载Landsat-8遥感影像数据",
+        "task_description": "加载Landsat-8遥感影像数据"
+      },
+      {
+        "id": 2,
+        "description": "进行水体指数计算（NDWI）",
+        "task_description": "进行水体指数计算（NDWI）"
+      },
+      {
+        "id": 3,
+        "description": "阈值分割和矢量化输出",
+        "task_description": "阈值分割和矢量化输出"
+      }
+    ],
+    "level2_subtasks": {},
+    "evaluation": {
+      "completeness_score": 0.95,
+      "logical_score": 0.85,
+      "granularity_score": 0.8,
+      "need_further_decompose": false,
+      "further_decompose_indices": [],
+      "total_score": 0.87,
+      "reason": "分解包含3个子任务，逻辑关系清晰，粒度适中。"
+    },
+    "optimization": null
+  },
+  {
+    "main_task": "基于高分辨率遥感影像进行建筑物检测和建筑物面积统计",
+    "timestamp": "2026-01-27T20:51:57.825712",
+    "level1_subtasks": [
+      {
+        "id": 1,
+        "description": "数据准备和加载"
+      },
+      {
+        "id": 2,
+        "description": "数据处理和分析"
+      },
+      {
+        "id": 3,
+        "description": "结果输出"
+      }
+    ],
+    "level2_subtasks": {},
+    "evaluation": {
+      "completeness_score": 0.95,
+      "logical_score": 0.85,
+      "granularity_score": 0.8,
+      "need_further_decompose": false,
+      "further_decompose_indices": [],
+      "total_score": 0.87,
+      "reason": "分解包含3个子任务，逻辑关系清晰，粒度适中。"
+    },
+    "optimization": null
+  },
+  {
+    "main_task": "进行植被覆盖度评估并分析植被变化趋势",
+    "timestamp": "2026-01-27T20:51:57.826077",
+    "level1_subtasks": [
+      {
+        "id": 1,
+        "description": "加载多光谱遥感影像"
+      },
+      {
+        "id": 2,
+        "description": "计算植被指数（NDVI）"
+      },
+      {
+        "id": 3,
+        "description": "生成植被分类图"
+      }
+    ],
+    "level2_subtasks": {},
+    "evaluation": {
+      "completeness_score": 0.95,
+      "logical_score": 0.85,
+      "granularity_score": 0.8,
+      "need_further_decompose": false,
+      "further_decompose_indices": [],
+      "total_score": 0.87,
+      "reason": "分解包含3个子任务，逻辑关系清晰，粒度适中。"
+    },
+    "optimization": null
+  },
+  {
+    "main_task": "使用DEM数据进行山洪灾害风险评估",
+    "timestamp": "2026-01-27T20:51:57.826421",
+    "level1_subtasks": [
+      {
+        "id": 1,
+        "description": "数据准备和加载"
+      },
+      {
+        "id": 2,
+        "description": "数据处理和分析"
+      },
+      {
+        "id": 3,
+        "description": "结果输出"
+      }
+    ],
+    "level2_subtasks": {},
+    "evaluation": {
+      "completeness_score": 0.95,
+      "logical_score": 0.85,
+      "granularity_score": 0.8,
+      "need_further_decompose": false,
+      "further_decompose_indices": [],
+      "total_score": 0.87,
+      "reason": "分解包含3个子任务，逻辑关系清晰，粒度适中。"
+    },
+    "optimization": null
+  },
+  {
+    "main_task": "城市热岛效应监测和分析",
+    "timestamp": "2026-01-27T20:51:57.826767",
+    "level1_subtasks": [
+      {
+        "id": 1,
+        "description": "数据准备和加载"
+      },
+      {
+        "id": 2,
+        "description": "数据处理和分析"
+      },
+      {
+        "id": 3,
+        "description": "结果输出"
+      }
+    ],
+    "level2_subtasks": {},
+    "evaluation": {
+      "completeness_score": 0.95,
+      "logical_score": 0.85,
+      "granularity_score": 0.8,
+      "need_further_decompose": false,
+      "further_decompose_indices": [],
+      "total_score": 0.87,
+      "reason": "分解包含3个子任务，逻辑关系清晰，粒度适中。"
+    },
+    "optimization": null
+  }
+]
