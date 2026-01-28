@@ -573,11 +573,35 @@ class HumanFeedbackModule:
         logger.info("👤 人工反馈收集")
         logger.info("="*60)
         
-        print("\n当前分解结果：")
+        print("\n📋 当前分解结果：")
         print("-" * 50)
+        print(f"主任务: {decomposition_result.get('main_task', 'N/A')}")
+        print("\n一级子任务:")
         for i, subtask in enumerate(decomposition_result.get("level1_subtasks", []), 1):
             desc = subtask.get('description', subtask.get('task_description', ''))
-            print(f"{i}. {desc}")
+            print(f"  {i}. {desc}")
+        
+        # 显示二级子任务（如果有）
+        level2 = decomposition_result.get("level2_subtasks", {})
+        if level2:
+            print("\n二级子任务:")
+            for idx, l2_tasks in level2.items():
+                idx_int = int(idx) if isinstance(idx, str) else idx
+                if idx_int < len(decomposition_result.get("level1_subtasks", [])):
+                    parent = decomposition_result["level1_subtasks"][idx_int]
+                    parent_desc = parent.get('description', parent.get('task_description', ''))
+                    print(f"\n  └─ 子任务{idx_int+1}的细化: {parent_desc}")
+                    for j, l2 in enumerate(l2_tasks, 1):
+                        print(f"      {j}. {l2.get('description', 'N/A')}")
+        
+        # 显示自动评估结果（如果有）
+        if decomposition_result.get("evaluation"):
+            eval_data = decomposition_result["evaluation"]
+            print("\n📊 自动评估:")
+            print(f"  完整性: {eval_data.get('completeness_score', 'N/A')}")
+            print(f"  逻辑性: {eval_data.get('logical_score', 'N/A')}")
+            print(f"  粒度: {eval_data.get('granularity_score', 'N/A')}")
+            print(f"  总分: {eval_data.get('total_score', 'N/A')}")
         
         print("\n" + "-" * 50)
         
@@ -841,43 +865,108 @@ class HierarchicalDecompositionSystem:
                 
                 result["level2_subtasks"] = level2_subtasks
             
-            # ==================== 人工反馈收集 ====================
+            # ==================== 人工反馈迭代循环 ====================
             if collect_feedback and self.human_feedback_module:
                 task_id = f"{task[:30]}_{datetime.now().timestamp()}"
-                feedback_data = self.human_feedback_module.collect_feedback(task_id, result)
-                result["human_feedback"] = feedback_data
+                max_feedback_iterations = DECOMPOSITION_CONFIG.get("max_feedback_iterations", 5)  # 默认最多5轮
                 
-                # 分析反馈
-                feedback_analysis = self.human_feedback_module.analyze_feedback(feedback_data)
-                result["feedback_analysis"] = feedback_analysis
+                current_subtasks = result["level1_subtasks"]
+                feedback_iteration = 0
+                all_feedback_data = []  # 记录所有轮次的反馈
                 
-                # 如果用户标记需要重新分解
-                if feedback_analysis["need_redo"]:
-                    logger.info("\n🔄 用户反馈需要重新分解，执行反馈融合优化...")
-                    feedback_text = f"""用户反馈:
-                    - 完整性: {feedback_analysis['avg_completeness']:.2f}
-                    - 逻辑性: {feedback_analysis['avg_logical']:.2f}
-                    - 粒度: {feedback_analysis['avg_granularity']:.2f}
-                    - 建议: {feedback_analysis['suggestions']}
-                    - 问题: {feedback_analysis['problems']}"""
+                while feedback_iteration < max_feedback_iterations:
+                    feedback_iteration += 1
+                    logger.info(f"\n{'='*60}")
+                    logger.info(f"👤 第 {feedback_iteration} 轮人工反馈")
+                    logger.info(f"{'='*60}")
                     
+                    # 构建当前分解结果（用于展示）- 始终包含最新的evaluation
+                    current_result = {
+                        "main_task": result["main_task"],
+                        "level1_subtasks": current_subtasks,
+                        "level2_subtasks": result.get("level2_subtasks", {}),
+                        "evaluation": evaluation  # ✅ 每轮都显示最新的evaluation
+                    }
+                    
+                    # 收集用户反馈
+                    feedback_data = self.human_feedback_module.collect_feedback(
+                        f"{task_id}_iter{feedback_iteration}", 
+                        current_result
+                    )
+                    all_feedback_data.append(feedback_data)
+                    
+                    # 分析反馈
+                    feedback_analysis = self.human_feedback_module.analyze_feedback(feedback_data)
+                    
+                    # 用户满意度检查
+                    if not feedback_analysis["need_redo"]:
+                        logger.info(f"✅ 用户满意当前分解结果（第{feedback_iteration}轮），结束反馈循环")
+                        result["human_feedback"] = all_feedback_data
+                        result["feedback_analysis"] = feedback_analysis
+                        result["feedback_iterations"] = feedback_iteration
+                        result["level1_subtasks"] = current_subtasks
+                        break
+                    
+                    # 用户不满意，执行优化
+                    logger.info(f"\n🔄 用户要求重新优化（第{feedback_iteration}轮）...")
+                    feedback_text = f"""第{feedback_iteration}轮用户反馈:
+                    - 完整性: {feedback_analysis['avg_completeness']:.2f}/1.0
+                    - 逻辑性: {feedback_analysis['avg_logical']:.2f}/1.0
+                    - 粒度: {feedback_analysis['avg_granularity']:.2f}/1.0
+                    - 综合评分: {feedback_analysis['feedback_score']:.2f}/1.0
+                    - 改进建议: {feedback_analysis['suggestions'] or '无'}
+                    - 发现的问题: {feedback_analysis['problems'] or '无'}"""
+                    
+                    # 执行优化
                     optimization_result = self.optimizer.optimize(
-                        result["level1_subtasks"],
+                        current_subtasks,
                         evaluation,
                         feedback_text
                     )
-                    result["optimization"] = optimization_result
+                    
+                    # 记录优化历史
                     result["optimization_history"].append({
-                        "iteration": 1,
+                        "iteration": feedback_iteration,
                         "type": "human_feedback",
-                        "before_score": total_score,
-                        "feedback": feedback_text
+                        "before_score": feedback_analysis['feedback_score'],
+                        "feedback": feedback_text,
+                        "optimization_notes": optimization_result.get("optimization_notes", "")
                     })
                     
+                    # 更新当前子任务（准备下一轮反馈）
                     optimized_subtasks = optimization_result.get("optimized_subtasks", [])
-                    if optimized_subtasks:
-                        result["level1_subtasks"] = optimized_subtasks
-                        logger.info(f"✅ 基于用户反馈的优化完成！")
+                    if not optimized_subtasks:
+                        logger.warning(f"⚠️ 第{feedback_iteration}轮优化未生成有效结果，使用原结果")
+                        result["human_feedback"] = all_feedback_data
+                        result["feedback_analysis"] = feedback_analysis
+                        result["feedback_iterations"] = feedback_iteration
+                        result["level1_subtasks"] = current_subtasks
+                        break
+                    
+                    current_subtasks = optimized_subtasks
+                    
+                    # 重新评估优化后的结果
+                    logger.info(f"🔍 重新评估第{feedback_iteration}轮优化后的结果...")
+                    evaluation = self.evaluator.evaluate(task, current_subtasks)
+                    after_score = evaluation.get("total_score", 0.5)
+                    
+                    # 更新优化历史记录中的优化后分数
+                    result["optimization_history"][-1]["after_score"] = after_score
+                    result["optimization_history"][-1]["improvement"] = after_score - feedback_analysis['feedback_score']
+                    
+                    logger.info(f"✅ 第{feedback_iteration}轮优化完成")
+                    logger.info(f"   优化前评分: {feedback_analysis['feedback_score']:.2f}")
+                    logger.info(f"   优化后评分: {after_score:.2f}")
+                    logger.info(f"   提升幅度: {after_score - feedback_analysis['feedback_score']:+.2f}")
+                    
+                    # 如果达到最大迭代次数
+                    if feedback_iteration >= max_feedback_iterations:
+                        logger.warning(f"⚠️ 已达到最大反馈轮次（{max_feedback_iterations}），强制结束")
+                        result["human_feedback"] = all_feedback_data
+                        result["feedback_analysis"] = feedback_analysis
+                        result["feedback_iterations"] = feedback_iteration
+                        result["level1_subtasks"] = current_subtasks
+                        break
             
             # ==================== 迭代自动优化处理 ====================
             elif enable_optimization:
@@ -1001,16 +1090,24 @@ class HierarchicalDecompositionSystem:
         # 人工反馈
         if result.get("human_feedback"):
             feedback_analysis = result.get("feedback_analysis", {})
-            output.append(f"\n👤 人工反馈:")
-            output.append(f"  完整性评分: {feedback_analysis.get('avg_completeness', 0):.2f}/1.0")
-            output.append(f"  逻辑性评分: {feedback_analysis.get('avg_logical', 0):.2f}/1.0")
-            output.append(f"  粒度评分: {feedback_analysis.get('avg_granularity', 0):.2f}/1.0")
-            output.append(f"  综合反馈分数: {feedback_analysis.get('feedback_score', 0):.2f}/1.0")
+            feedback_iterations = result.get("feedback_iterations", 1)
+            output.append(f"\n👤 人工反馈 (共{feedback_iterations}轮):")
+            output.append(f"  最终完整性评分: {feedback_analysis.get('avg_completeness', 0):.2f}/1.0")
+            output.append(f"  最终逻辑性评分: {feedback_analysis.get('avg_logical', 0):.2f}/1.0")
+            output.append(f"  最终粒度评分: {feedback_analysis.get('avg_granularity', 0):.2f}/1.0")
+            output.append(f"  最终综合分数: {feedback_analysis.get('feedback_score', 0):.2f}/1.0")
             
             if feedback_analysis.get('suggestions'):
                 output.append(f"  建议: {feedback_analysis['suggestions']}")
             if feedback_analysis.get('problems'):
                 output.append(f"  问题: {feedback_analysis['problems']}")
+            
+            # 显示反馈迭代历史
+            if feedback_iterations > 1:
+                output.append(f"\n  📜 反馈历史:")
+                for i, fb in enumerate(result.get("human_feedback", []), 1):
+                    fb_analysis = self.human_feedback_module.analyze_feedback(fb) if hasattr(self, 'human_feedback_module') else {}
+                    output.append(f"    第{i}轮: 综合{fb_analysis.get('feedback_score', 0):.2f} | 需重做: {'是' if fb_analysis.get('need_redo') else '否'}")
         
         # 优化结果
         if result.get("optimization"):

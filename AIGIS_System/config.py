@@ -26,10 +26,20 @@ RAG_CONFIG = {
 DECOMPOSITION_CONFIG = {
     "max_level": 3,  # 最大拆解层级
     "max_subtasks_per_level": 5,  # 每层最多子任务数
-    "need_decompose_threshold": 0.6,  # 需要进一步拆解的置信度阈值
+    "need_decompose_threshold": 0.7,  # 需要进一步拆解的置信度阈值
     "max_retry": 3,  # 最大重试次数
-    "max_optimization_iterations": 3,  # 最大优化迭代次数
+    "max_optimization_iterations": 3,  # 最大自动优化迭代次数
     "optimization_target_score": 0.65,  # 优化目标分数
+    "max_feedback_iterations": 5,  # 人工反馈最大轮次
+}
+
+# ==================== LangGraph多智能体配置 ====================
+LANGGRAPH_CONFIG = {
+    "supervisor_model": "gpt-4",  # Supervisor使用的模型（如果需要）
+    "max_agent_iterations": 10,  # 最大智能体迭代次数
+    "enable_human_in_loop": False,  # 是否启用人工介入
+    "save_intermediate_results": True,  # 是否保存中间结果
+    "agent_timeout": 300,  # 单个智能体执行超时时间（秒）
 }
 
 # ==================== 提示词模板 ====================
