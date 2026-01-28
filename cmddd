@@ -11,3 +11,11 @@ docker images
 docker start attu
 
 docker stop attu
+
+
+cd /home/wzy/大论文实验补齐/AIGIS_System && python -c "
+from example_usage import example_real_model
+example_real_model()
+"
+
+python example_usage.py 2

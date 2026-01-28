@@ -19,7 +19,7 @@ def example_simulate_mode():
     system = MockHierarchicalDecompositionSystem()
     
     # 输入任务
-    task = "从Landsat-8遥感影像中提取水体特征并生成水体分布图"
+    task = "Extract water features from Landsat-8 remote sensing imagery and generate water distribution maps"
     
     # 执行分解
     result = system.decompose(task)
@@ -41,14 +41,14 @@ def example_real_model():
     print("="*70 + "\n")
     
     try:
-        # 创建真实系统
-        system = HierarchicalDecompositionSystem(use_model=True)
+        # 创建真实系统（启用人工反馈）
+        system = HierarchicalDecompositionSystem(use_model=True, enable_human_feedback=True)
         
         # 输入任务
-        task = "进行植被覆盖度评估并分析植被变化趋势"
+        task = "Generate shaded contour lines from DEM data."
         
-        # 执行分解
-        result = system.decompose(task)
+        # 执行分解（启用人工反馈）
+        result = system.decompose(task, collect_feedback=True)
         
         # 输出结果
         print(system.format_output(result))
@@ -60,11 +60,11 @@ def example_real_model():
         print("✅ 结果已保存到 example_result_real.json")
     
     except Exception as e:
-        print(f"❌ 错误: {e}")
-        print("请确保:")
-        print("  1. 有可用的GPU")
-        print("  2. 模型文件存在于配置的路径")
-        print("  3. 所有依赖库已安装")
+        print(f"❌ Error: {e}")
+        print("Please ensure:")
+        print("  1. GPU is available")
+        print("  2. Model files exist at the configured path")
+        print("  3. All dependencies are installed")
 
 
 def example_custom_task():
@@ -79,31 +79,31 @@ def example_custom_task():
     
     # 定义多个自定义任务
     custom_tasks = [
-        "使用DEM数据进行山洪灾害风险评估",
-        "城市热岛效应监测和分析",
+        "Conduct flash flood disaster risk assessment using DEM data",
+        "Monitor and analyze urban heat island effects",
     ]
     
     all_results = []
     
     for i, task in enumerate(custom_tasks, 1):
-        print(f"\n处理任务 {i}/{len(custom_tasks)}:")
-        print(f"  任务: {task}\n")
+        print(f"\nProcessing Task {i}/{len(custom_tasks)}:")
+        print(f"  Task: {task}\n")
         
         # 执行分解
         result = system.decompose(task, enable_optimization=True)
         all_results.append(result)
         
         # 输出摘要
-        print(f"  一级子任务数: {len(result.get('level1_subtasks', []))}")
-        print(f"  评估总分: {result.get('evaluation', {}).get('total_score', 'N/A')}")
+        print(f"  Level 1 subtasks: {len(result.get('level1_subtasks', []))}")
+        print(f"  Evaluation score: {result.get('evaluation', {}).get('total_score', 'N/A')}")
         if result.get('level2_subtasks'):
-            print(f"  二级分解数: {len(result.get('level2_subtasks', {}))}")
+            print(f"  Level 2 decompositions: {len(result.get('level2_subtasks', {}))}")
     
     # 保存所有结果
     with open("custom_tasks_results.json", 'w', encoding='utf-8') as f:
         json.dump(all_results, f, indent=2, ensure_ascii=False)
     
-    print(f"\n✅ 所有任务已处理，结果保存到 custom_tasks_results.json")
+    print(f"\n✅ All tasks processed, results saved to custom_tasks_results.json")
 
 
 if __name__ == "__main__":
@@ -117,10 +117,10 @@ if __name__ == "__main__":
         elif sys.argv[1] == "3":
             example_custom_task()
         else:
-            print("用法: python example_usage.py [1|2|3]")
-            print("  1 - 模拟模式示例")
-            print("  2 - 真实模型示例")
-            print("  3 - 自定义任务示例")
+            print("Usage: python example_usage.py [1|2|3]")
+            print("  1 - Simulate mode example")
+            print("  2 - Real model example")
+            print("  3 - Custom task example")
     else:
         # 默认运行模拟模式
         example_simulate_mode()

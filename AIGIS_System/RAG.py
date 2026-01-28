@@ -107,28 +107,29 @@ def get_rag_examples_tool(subtask):
     
     return "\n\n".join(examples)
 
-# 测试任务RAG检索
-print("=" * 60)
-print("测试 get_rag_examples_task")
-print("=" * 60)
-try:
-    task = "Extracting water bodies from Landsat-8 image."
-    result = get_rag_examples_task(task)
-    print(f"任务: {task}")
-    print(f"✅ 检索结果:\n{result}\n")
-except Exception as e:
-    print(f"❌ 错误: {e}\n")
+if __name__ == "__main__":
+    # 测试任务RAG检索
+    print("=" * 60)
+    print("测试 get_rag_examples_task")
+    print("=" * 60)
+    try:
+        task = "Extracting water bodies from Landsat-8 image."
+        result = get_rag_examples_task(task)
+        print(f"任务: {task}")
+        print(f"✅ 检索结果:\n{result}\n")
+    except Exception as e:
+        print(f"❌ 错误: {e}\n")
 
-# 测试工具RAG检索
-print("=" * 60)
-print("测试 get_rag_examples_tool")
-print("=" * 60)
-try:
-    subtask = "Use Raster calculator to calculate NDWI"
-    result = get_rag_examples_tool(subtask)
-    print(f"子任务: {subtask}")
-    print(f"✅ 检索结果:\n{result}\n")
-except Exception as e:
-    print(f"❌ 错误: {e}\n")
+    # 测试工具RAG检索
+    print("=" * 60)
+    print("测试 get_rag_examples_tool")
+    print("=" * 60)
+    try:
+        subtask = "Use Raster calculator to calculate NDWI"
+        result = get_rag_examples_tool(subtask)
+        print(f"子任务: {subtask}")
+        print(f"✅ 检索结果:\n{result}\n")
+    except Exception as e:
+        print(f"❌ 错误: {e}\n")
 
-print("✅ 测试完成！")
+    print("✅ 测试完成！")

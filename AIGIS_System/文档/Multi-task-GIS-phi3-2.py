@@ -27,9 +27,9 @@ os.environ["CUDA_VISIBLE_DEVICES"] = '0, 1, 2, 3'
 print(torch.cuda.device_count())
 print("###################")
 
-model_path = "/mnt/data/Model/Phi-3-small-128k-instruct"
-lora_path = "/mnt/data/Model/Finetuning/phi-3-checkpoint-9000" 
-base_path = "/mnt/data/wzy/AI GIS System"
+model_path = "/data/fj/model/Phi-3-mini-4k-instruct/"
+lora_path = "/data/fj/finetuning/Phi-3-mini-4k-instruct/FinetuneModel/" # lora权重路径
+base_path = "/home/fj/.local/my_lib/Python/AI GIS System/"
 
 llm = Phi3Mini_LLM(model_path, lora_path)
 

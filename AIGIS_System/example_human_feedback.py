@@ -20,9 +20,9 @@ def example_with_human_feedback():
     )
     
     # 任务
-    task = "从遥感影像中提取建筑物轮廓并进行分类"
+    task = "Extract building contours from remote sensing images and classify them"
     
-    print(f"\n📌 主任务: {task}")
+    print(f"\n📌 Main Task: {task}")
     print("\n正在执行任务分解（模拟）...")
     print("-" * 70)
     
@@ -58,9 +58,9 @@ def example_only_automatic_evaluation():
         enable_human_feedback=False  # 禁用人工反馈
     )
     
-    task = "设计一个GIS数据处理管道"
+    task = "Design a GIS data processing pipeline"
     
-    print(f"\n📌 主任务: {task}")
+    print(f"\n📌 Main Task: {task}")
     print("\n正在执行任务分解...")
     print("-" * 70)
     
@@ -130,15 +130,15 @@ def example_interactive_workflow():
     
     # 多个任务的批处理
     tasks = [
-        "提取遥感影像中的水体区域",
-        "进行植被覆盖度评估",
-        "检测建筑物变化"
+        "Extract water bodies from remote sensing images",
+        "Conduct vegetation coverage assessment",
+        "Detect building changes"
     ]
     
     all_results = {}
     
     for task in tasks:
-        print(f"\n\n处理任务: {task}")
+        print(f"\nProcessing Task: {task}")
         print("-" * 50)
         
         result = system.decompose(
@@ -161,12 +161,12 @@ def example_interactive_workflow():
     print("="*70)
     
     for task, info in all_results.items():
-        print(f"\n任务: {task}")
-        print(f"  状态: {info['status']}")
-        print(f"  一级子任务数: {info['level1_count']}")
-        print(f"  自动评估分数: {info['evaluation_score']:.2f}")
+        print(f"\nTask: {task}")
+        print(f"  Status: {info['status']}")
+        print(f"  Level 1 subtasks: {info['level1_count']}")
+        print(f"  Auto evaluation score: {info['evaluation_score']:.2f}")
         if info['has_feedback']:
-            print(f"  人工反馈分数: {info['feedback_score']:.2f}")
+            print(f"  Human feedback score: {info['feedback_score']:.2f}")
     
     # 保存所有结果
     with open("batch_results.json", 'w', encoding='utf-8') as f:
@@ -188,9 +188,9 @@ def example_feedback_driven_optimization():
         enable_human_feedback=True
     )
     
-    task = "构建一个完整的图像处理管道"
+    task = "Build a complete image processing pipeline"
     
-    print(f"\n📌 主任务: {task}")
+    print(f"\n📌 Main Task: {task}")
     print("\n第1轮：初始分解")
     
     result = system.decompose(

@@ -30,71 +30,71 @@ class MockDataGenerator:
     def mock_level1_decompose(task: str) -> Dict:
         """模拟一级分解结果"""
         # 根据不同任务返回不同的分解
-        if "水体" in task or "提取" in task:
+        if "水体" in task or "提取" in task or "water" in task or "extract" in task:
             return {
                 "subtasks": [
                     {
                         "id": 1,
-                        "description": "加载Landsat-8遥感影像数据",
-                        "task_description": "加载Landsat-8遥感影像数据"
+                        "description": "Load Landsat-8 remote sensing imagery data",
+                        "task_description": "Load Landsat-8 remote sensing imagery data"
                     },
                     {
                         "id": 2,
-                        "description": "进行水体指数计算（NDWI）",
-                        "task_description": "进行水体指数计算（NDWI）"
+                        "description": "Calculate water body index (NDWI)",
+                        "task_description": "Calculate water body index (NDWI)"
                     },
                     {
                         "id": 3,
-                        "description": "阈值分割和矢量化输出",
-                        "task_description": "阈值分割和矢量化输出"
+                        "description": "Threshold segmentation and vector output",
+                        "task_description": "Threshold segmentation and vector output"
                     }
                 ]
             }
-        elif "植被" in task:
+        elif "植被" in task or "vegetation" in task:
             return {
                 "subtasks": [
-                    {"id": 1, "description": "加载多光谱遥感影像"},
-                    {"id": 2, "description": "计算植被指数（NDVI）"},
-                    {"id": 3, "description": "生成植被分类图"}
+                    {"id": 1, "description": "Load multispectral remote sensing imagery"},
+                    {"id": 2, "description": "Calculate vegetation index (NDVI)"},
+                    {"id": 3, "description": "Generate vegetation classification map"}
                 ]
             }
         else:
             return {
                 "subtasks": [
-                    {"id": 1, "description": "数据准备和加载"},
-                    {"id": 2, "description": "数据处理和分析"},
-                    {"id": 3, "description": "结果输出"}
+                    {"id": 1, "description": "Data preparation and loading"},
+                    {"id": 2, "description": "Data processing and analysis"},
+                    {"id": 3, "description": "Results output"}
                 ]
             }
     
     @staticmethod
     def mock_level2_decompose(parent_task: str, current_task: str) -> Dict:
         """模拟二级分解结果"""
-        if "加载" in current_task and ("影像" in current_task or "数据" in current_task):
+        if "加载" in current_task and ("影像" in current_task or "数据" in current_task) or "load" in current_task.lower():
             return {
                 "need_further_decompose": True,
-                "reason": "数据加载过程需要进一步分解为多个具体步骤",
+                "reason": "Data loading process needs to be decomposed into multiple specific steps",
                 "subtasks": [
-                    {"id": 1, "description": "检查文件路径和数据格式"},
-                    {"id": 2, "description": "使用Rasterio库加载遥感影像"},
-                    {"id": 3, "description": "检验数据完整性和坐标系统"},
-                    {"id": 4, "description": "提取波段信息和元数据"}
+                    {"id": 1, "description": "Check file paths and data formats"},
+                    {"id": 2, "description": "Load remote sensing imagery using Rasterio library"},
+                    {"id": 3, "description": "Verify data integrity and coordinate system"},
+                    {"id": 4, "description": "Extract band information and metadata"}
                 ]
             }
-        elif "计算" in current_task or "指数" in current_task:
+        elif "计算" in current_task or "指数" in current_task or "calculate" in current_task.lower():
             return {
                 "need_further_decompose": True,
-                "reason": "指数计算需要分解为获取波段、公式计算等步骤",
+                "reason": "Index calculation needs to be decomposed into band extraction, formula calculation and other steps",
                 "subtasks": [
-                    {"id": 1, "description": "提取红波段（Red）和近红外波段（NIR）"},
-                    {"id": 2, "description": "进行波段算术运算计算指数值"},
-                    {"id": 3, "description": "生成指数栅格图层"}
+                    {"id": 1, "description": "Extract red band (Red) and near-infrared band (NIR)"},
+                    {"id": 2, "description": "Perform band arithmetic operations to calculate index values"},
+                    {"id": 3, "description": "Generate index raster layer"}
                 ]
             }
         else:
             return {
                 "need_further_decompose": False,
-                "reason": "当前任务粒度合适，无需进一步分解",
+                "reason": "Current task granularity is appropriate, no further decomposition needed",
                 "subtasks": []
             }
     
@@ -122,7 +122,7 @@ class MockDataGenerator:
             "need_further_decompose": need_further,
             "further_decompose_indices": further_indices,
             "total_score": round(total_score, 2),
-            "reason": f"分解包含{num_subtasks}个子任务，逻辑关系清晰，粒度适中。"
+            "reason": f"The decomposition contains {num_subtasks} subtasks with clear logical relationships and appropriate granularity."
         }
     
     @staticmethod
@@ -130,7 +130,7 @@ class MockDataGenerator:
         """模拟优化结果"""
         return {
             "optimized_subtasks": subtasks,
-            "optimization_notes": "优化后的分解结果保持原有逻辑，并调整了任务描述的清晰度。"
+            "optimization_notes": "The optimized decomposition maintains the original logic and improves task description clarity."
         }
 
 
@@ -193,8 +193,9 @@ class MockHierarchicalDecompositionSystem:
                 result["level2_subtasks"] = level2_subtasks
             
             # ==================== 优化处理 ====================
-            if enable_optimization and total_score < 0.85:
-                logger.info(f"⚙️ [优化阶段] 分数 {total_score:.2f} < 0.85，执行优化...")
+            target_score = DECOMPOSITION_CONFIG["optimization_target_score"]
+            if enable_optimization and total_score < target_score:
+                logger.info(f"⚙️ [优化阶段] 分数 {total_score:.2f} < {target_score}，执行优化...")
                 
                 optimization_result = self.generator.mock_optimization(
                     result["level1_subtasks"],
@@ -262,11 +263,11 @@ class MockHierarchicalDecompositionSystem:
 def create_test_cases() -> List[str]:
     """创建测试用例"""
     return [
-        "从Landsat-8遥感影像中提取水体特征并生成水体分布图",
-        "基于高分辨率遥感影像进行建筑物检测和建筑物面积统计",
-        "进行植被覆盖度评估并分析植被变化趋势",
-        "使用DEM数据进行山洪灾害风险评估",
-        "城市热岛效应监测和分析",
+        "Extract water features from Landsat-8 remote sensing imagery and generate water distribution maps",
+        "Detect buildings and calculate building area statistics based on high-resolution remote sensing imagery",
+        "Conduct vegetation coverage assessment and analyze vegetation change trends",
+        "Conduct flash flood disaster risk assessment using DEM data",
+        "Monitor and analyze urban heat island effects",
     ]
 
 

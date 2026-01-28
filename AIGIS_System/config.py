@@ -26,130 +26,147 @@ RAG_CONFIG = {
 DECOMPOSITION_CONFIG = {
     "max_level": 3,  # 最大拆解层级
     "max_subtasks_per_level": 5,  # 每层最多子任务数
-    "need_decompose_threshold": 0.7,  # 需要进一步拆解的置信度阈值
+    "need_decompose_threshold": 0.6,  # 需要进一步拆解的置信度阈值
     "max_retry": 3,  # 最大重试次数
+    "max_optimization_iterations": 3,  # 最大优化迭代次数
+    "optimization_target_score": 0.65,  # 优化目标分数
 }
 
 # ==================== 提示词模板 ====================
 PROMPTS = {
-    "level1_decompose": """你是一个专业的GIS任务分解专家。
-    
-任务：将以下主任务分解为2-5个相对独立的一级子任务。
+    "level1_decompose": """You are a professional GIS task decomposition expert. You MUST output ONLY valid JSON format.
 
-主任务：{task}
+Task: Decompose the following main task into 2-5 relatively independent level-1 subtasks.
 
-参考示例：
+Main Task: {task}
+
+Reference Examples:
 {examples}
 
-要求：
-1. 每个子任务应该是独立可执行的
-2. 子任务应该按照执行顺序排列
-3. 每个子任务的描述要清晰具体
-4. 不要添加工具信息，只关注任务本身
+Requirements:
+1. Each subtask should be independently executable
+2. Subtasks should be arranged in execution order  
+3. Each subtask description should be clear and specific
+4. Do not add tool information, focus only on the task itself
+5. OUTPUT ONLY THE JSON - NO OTHER TEXT
 
-输出格式（JSON）：
+CRITICAL: Your response must be ONLY this exact JSON format:
 {{
   "subtasks": [
-    {{"id": 1, "description": "子任务1"}},
-    {{"id": 2, "description": "子任务2"}},
-    ...
+    {{"id": 1, "description": "subtask 1"}},
+    {{"id": 2, "description": "subtask 2"}},
+    {{"id": 3, "description": "subtask 3"}}
   ]
 }}
 
-开始分解：""",
+JSON Response:""",
 
-    "level2_decompose": """你是一个专业的GIS任务分解专家。
-    
-一级任务：{parent_task}
-当前一级子任务：{current_task}
+    "level2_decompose": """You are a professional GIS task decomposition expert. 
 
-任务：如果当前子任务过于复杂，将其进一步分解为2-4个具体的可执行操作步骤。
+Task: Break down the following subtask into specific operational steps.
 
-参考示例：
+Parent Task: {parent_task}
+Current Subtask: {current_task}
+
+Reference Examples:
 {examples}
 
-要求：
-1. 操作步骤必须具体可执行
-2. 步骤应该有明确的输入和输出
-3. 每个步骤的描述要清晰
-4. 如果任务已经足够简单，返回空列表
+ALWAYS provide 2-3 operational steps, even for simple tasks. Make each step specific and actionable.
 
-输出格式（JSON）：
+Output ONLY this JSON format (no other text):
 {{
-  "need_further_decompose": true/false,
-  "reason": "说明是否需要进一步拆解的原因",
+  "need_further_decompose": true,
   "subtasks": [
-    {{"id": 1, "description": "操作步骤1"}},
-    ...
+    {{"id": 1, "description": "First specific operational step"}},
+    {{"id": 2, "description": "Second specific operational step"}},
+    {{"id": 3, "description": "Third specific operational step"}}
   ]
 }}
 
-开始分析：""",
+JSON:""",
 
-    "evaluate_decompose": """你是一个专业的任务分解评估专家。
+    "evaluate_decompose": """You are a professional task decomposition evaluation expert.
 
-主任务：{parent_task}
-子任务列表：
+Main Task: {parent_task}
+Subtask List:
 {subtasks_text}
 
-请评估以下问题：
-1. 子任务拆解是否完整？（0-1分）
-2. 子任务之间的逻辑关系是否清晰？（0-1分）
-3. 子任务的粒度是否合适？（0-1分）
-4. 是否有需要进一步拆解的子任务？
+Please evaluate BOTH the overall decomposition AND each individual subtask:
 
-输出格式（JSON）：
+1. Overall Evaluation (0-1 score):
+   - completeness_score: Does the decomposition cover all aspects?
+   - logical_score: Are subtasks in proper order with clear relationships?
+   - granularity_score: Is the overall decomposition at appropriate detail level?
+
+2. Individual Subtask Evaluation:
+   For EACH subtask in the list above, evaluate its granularity (0-1 score):
+   - 0.9-1.0: Perfect granularity, no further decomposition needed
+   - 0.7-0.8: Good but could benefit from minor refinement
+   - 0.5-0.6: Too broad, needs further decomposition
+   - 0.0-0.4: Way too high-level, must be decomposed
+
+IMPORTANT: 
+- Evaluate each subtask independently based on its actual content
+- Subtasks with granularity < 0.7 should be added to further_decompose_indices (use 0-based index)
+- If all subtasks are appropriate, further_decompose_indices should be []
+
+Output Format (JSON ONLY, replace X/Y/Z with actual values):
 {{
-  "completeness_score": 0.8,
-  "logical_score": 0.9,
-  "granularity_score": 0.8,
-  "need_further_decompose": false,
-  "further_decompose_indices": [],
-  "total_score": 0.85,
-  "reason": "总体评估意见"
+  "completeness_score": X,
+  "logical_score": Y,
+  "granularity_score": Z,
+  "total_score": (X+Y+Z)/3,
+  "subtask_scores": [
+    {{"id": 0, "granularity": <actual_score>, "reason": "<actual_reason>"}},
+    {{"id": 1, "granularity": <actual_score>, "reason": "<actual_reason>"}},
+    ...for each subtask...
+  ],
+  "further_decompose_indices": [<indices with granularity < 0.7>],
+  "need_further_decompose": <true if any index in list>,
+  "reason": "<overall evaluation>"
 }}
 
-开始评估：""",
+JSON Response:""",
 
-    "optimize_decompose": """你是一个专业的任务优化专家。
+    "optimize_decompose": """You are a professional task optimization expert.
 
-原始分解结果评分：{score}
-原始子任务列表：
+Original Decomposition Score: {score}
+Original Subtask List:
 {original_subtasks}
 
-评估反馈：
+Evaluation Feedback:
 {feedback}
 
-请重新优化分解结果以解决上述问题。
+Please re-optimize the decomposition result to address the above issues.
 
-输出格式（JSON）：
+Output Format (JSON):
 {{
   "optimized_subtasks": [
-    {{"id": 1, "description": "优化后的子任务1"}},
+    {{"id": 1, "description": "optimized subtask 1"}},
     ...
   ],
-  "optimization_notes": "优化说明"
+  "optimization_notes": "Optimization explanation"
 }}
 
-开始优化：""",
+Start optimization:""",
 }
 
-# ==================== 智能体角色定义 ====================
+# ==================== Agent Role Definitions ====================
 AGENT_ROLES = {
     "decomposer": {
-        "name": "任务分解智能体",
-        "description": "负责将任务分解为子任务",
-        "responsibility": "任务拆解",
+        "name": "Task Decomposition Agent",
+        "description": "Responsible for decomposing tasks into subtasks",
+        "responsibility": "Task Decomposition",
     },
     "evaluator": {
-        "name": "评估智能体",
-        "description": "负责评估分解结果的质量",
-        "responsibility": "质量评估",
+        "name": "Evaluation Agent",
+        "description": "Responsible for evaluating the quality of decomposition results",
+        "responsibility": "Quality Evaluation",
     },
     "optimizer": {
-        "name": "优化智能体",
-        "description": "负责优化分解结果",
-        "responsibility": "结果优化",
+        "name": "Optimization Agent",
+        "description": "Responsible for optimizing decomposition results",
+        "responsibility": "Result Optimization",
     },
 }
 

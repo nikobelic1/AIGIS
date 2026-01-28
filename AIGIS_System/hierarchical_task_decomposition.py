@@ -137,15 +137,17 @@ class ModelManager:
             # 移到模型设备
             inputs = {k: v.to(self.model.device) for k, v in inputs.items()}
             
-            # 生成
+            # 生成（优化参数以提升格式遵循性）
             with torch.cuda.device(self.model.device):
                 with torch.no_grad():
                     outputs = self.model.generate(
                         **inputs,
                         max_new_tokens=max_new_tokens,
-                        temperature=0.6,
-                        do_sample=False,
-                        top_p=0.9,
+                        temperature=0.3,  # 降低温度提升格式稳定性
+                        do_sample=True,   # 启用采样以配合温度设置
+                        top_p=0.8,        # 稍微降低以提升质量
+                        repetition_penalty=1.1,  # 减少重复
+                        pad_token_id=self.tokenizer.eos_token_id
                     )
             
             response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
@@ -189,8 +191,12 @@ class TaskDecomposer:
                 examples=examples
             )
             
-            # 生成分解
-            response = self.model.generate(prompt, max_new_tokens=500)
+            # 生成分解（优化参数以提升JSON格式遵循性）
+            response = self.model.generate(prompt, max_new_tokens=300)
+            
+            # 调试：输出原始模型响应
+            logger.info(f"🔍 模型原始输出（前500字符）:")
+            logger.info(f"{response[:500]}")
             
             # 解析JSON
             result = self._parse_json_response(response)
@@ -217,7 +223,7 @@ class TaskDecomposer:
                 examples=examples
             )
             
-            # 生成分解
+            # 生成分解（使用更宽松的参数以鼓励生成）
             response = self.model.generate(prompt, max_new_tokens=400)
             
             # 解析JSON
@@ -234,18 +240,138 @@ class TaskDecomposer:
     
     @staticmethod
     def _parse_json_response(response: str) -> Dict:
-        """解析JSON响应"""
+        """解析JSON响应，支持多种格式"""
+        import re
+        
+        # 方法1：尝试直接解析JSON
         try:
-            # 尝试找到JSON部分
             start_idx = response.find('{')
             end_idx = response.rfind('}') + 1
             
             if start_idx != -1 and end_idx > start_idx:
                 json_str = response[start_idx:end_idx]
-                return json.loads(json_str)
-        except Exception as e:
-            logger.warning(f"⚠️ JSON解析失败: {e}")
+                result = json.loads(json_str)
+                logger.info(f"✅ 标准JSON解析成功，得到 {len(result.get('subtasks', []))} 个子任务")
+                return result
+        except Exception:
+            pass
         
+        # 方法2：解析数组格式 [{"id": 1, "description": "..."}] - 改进：只取第一个完整数组
+        try:
+            array_start = response.find('[')
+            
+            if array_start != -1:
+                # 找到第一个完整的数组（匹配的第一对[]）
+                bracket_count = 0
+                array_end = array_start
+                
+                for i in range(array_start, len(response)):
+                    if response[i] == '[':
+                        bracket_count += 1
+                    elif response[i] == ']':
+                        bracket_count -= 1
+                        if bracket_count == 0:
+                            array_end = i + 1
+                            break
+                
+                if array_end > array_start:
+                    array_str = response[array_start:array_end]
+                    subtasks_list = json.loads(array_str)
+                    logger.info(f"✅ 数组格式解析成功，得到 {len(subtasks_list)} 个子任务")
+                    return {"subtasks": subtasks_list}
+        except Exception as e:
+            logger.debug(f"数组解析失败: {e}")
+        
+        # 方法3：智能解析自然语言列表格式
+        try:
+            logger.info("🔧 使用智能解析模式...")
+            
+            # 清理响应文本
+            cleaned_response = re.sub(r'```|json|JSON', '', response)
+            cleaned_response = re.sub(r'\\"', '"', cleaned_response)  # 处理转义引号
+            
+            # 提取编号列表项 (1. xxx, 2. xxx, ...) - 改进：只匹配到换行或下一个编号
+            pattern = r'(\d+)\s*\.\s*([^\n]+?)(?=\s*\d+\s*\.|$)'
+            matches = re.findall(pattern, cleaned_response, re.MULTILINE)
+            
+            if matches:
+                subtasks = []
+                for i, (num, desc) in enumerate(matches[:5], 1):  # 限制最多5个任务
+                    cleaned_desc = desc.strip().rstrip('.').rstrip(',')
+                    # 清理JSON片段和多余的"id: X, description:"格式
+                    cleaned_desc = re.sub(r'^\{.*?\}', '', cleaned_desc)
+                    cleaned_desc = re.sub(r'[\[\]{}"]', '', cleaned_desc)
+                    
+                    # 如果包含"id: X, description:"格式，只提取第一个description
+                    id_desc_match = re.match(r'id\s*:\s*\d+\s*,\s*description\s*:\s*([^,]+?)(?=\s*,?\s*id\s*:|$)', cleaned_desc, re.IGNORECASE)
+                    if id_desc_match:
+                        cleaned_desc = id_desc_match.group(1).strip()
+                    
+                    cleaned_desc = cleaned_desc.strip()
+                    
+                    # 限制长度，避免多任务混在一起
+                    if 10 < len(cleaned_desc) < 200:  
+                        subtasks.append({
+                            "id": i,
+                            "description": cleaned_desc
+                        })
+                
+                if subtasks:
+                    logger.info(f"✅ 智能解析成功，提取到 {len(subtasks)} 个子任务")
+                    return {"subtasks": subtasks}
+        
+        except Exception as e:
+            logger.warning(f"⚠️ 智能解析失败: {e}")
+        
+        # 方法4：关键词提取兜底
+        try:
+            logger.info("🔧 使用关键词提取模式...")
+            lines = response.split('\n')
+            subtasks = []
+            
+            for line in lines[:15]:  # 检查前15行
+                line = line.strip()
+                # 查找包含关键动作词的行
+                if any(keyword in line.lower() for keyword in [
+                    'load', 'extract', 'calculate', 'classify', 'generate', 
+                    'process', 'analyze', 'obtain', 'apply', 'identify',
+                    'filter', 'vectorize', 'estimate', 'verify'
+                ]):
+                    if len(line) > 15 and len(subtasks) < 5:
+                        # 检查是否是"id: X, description: Y"格式（只取第一个匹配，避免多任务混在一起）
+                        id_match = re.match(r'id\s*:\s*(\d+)\s*,\s*description\s*:\s*([^,]+?)(?=\s*,?\s*id\s*:|$)', line, re.IGNORECASE)
+                        if id_match:
+                            task_id = int(id_match.group(1))
+                            description = id_match.group(2).strip()
+                            # 只取第一个有效的任务描述，避免一行中多个任务被合并
+                            if 10 < len(description) < 200:  # 限制长度，过长说明可能混合了多个任务
+                                subtasks.append({
+                                    "id": task_id,
+                                    "description": description
+                                })
+                        else:
+                            # 清理行内容
+                            cleaned_line = re.sub(r'^\d+\.\s*', '', line)
+                            cleaned_line = re.sub(r'[\[\]{}"]', '', cleaned_line)
+                            cleaned_line = cleaned_line.strip().rstrip(',').rstrip('.')
+                            
+                            # 避免超长描述（可能是多个任务混在一起）
+                            if 10 < len(cleaned_line) < 200:
+                                task_id = len(subtasks) + 1
+                                description = cleaned_line
+                                subtasks.append({
+                                    "id": task_id,
+                                    "description": description
+                                })
+            
+            if subtasks:
+                logger.info(f"✅ 关键词提取成功，获得 {len(subtasks)} 个子任务")
+                return {"subtasks": subtasks}
+        
+        except Exception as e:
+            logger.warning(f"⚠️ 关键词提取失败: {e}")
+        
+        logger.warning("⚠️ 所有解析方法均失败，返回空结果")
         return {"subtasks": []}
 
 
@@ -287,19 +413,139 @@ class Evaluator:
             return {"total_score": 0.5, "error": str(e)}
     
     @staticmethod
+    @staticmethod
     def _parse_evaluation(response: str) -> Dict:
-        """解析评估结果"""
+        """解析评估结果，支持多种格式"""
+        import re
+        
+        # 方法1：标准JSON解析
         try:
             start_idx = response.find('{')
             end_idx = response.rfind('}') + 1
             
             if start_idx != -1 and end_idx > start_idx:
                 json_str = response[start_idx:end_idx]
-                return json.loads(json_str)
-        except Exception:
-            pass
+                result = json.loads(json_str)
+                logger.info("✅ 标准JSON解析成功")
+                return result
+        except Exception as e:
+            logger.info(f"🔧 标准JSON解析失败: {e}")
         
-        return {"total_score": 0.5}
+        # 方法2：智能提取评估分数
+        try:
+            logger.info("🔧 使用智能评估解析模式...")
+            
+            # 提取各项分数
+            completeness_match = re.search(r'"?completeness_score"?\s*:\s*([0-9.]+)', response)
+            logical_match = re.search(r'"?logical_score"?\s*:\s*([0-9.]+)', response)
+            granularity_match = re.search(r'"?granularity_score"?\s*:\s*([0-9.]+)', response)
+            total_match = re.search(r'"?total_score"?\s*:\s*([0-9.]+)', response)
+            
+            # 提取其他字段
+            need_further_match = re.search(r'"?need_further_decompose"?\s*:\s*(true|false)', response)
+            reason_match = re.search(r'"?reason"?\s*:\s*"([^"]+)"', response)
+            
+            # 提取 further_decompose_indices 数组
+            indices_match = re.search(r'"?further_decompose_indices"?\s*:\s*\[([^\]]*)\]', response)
+            further_indices = []
+            if indices_match:
+                indices_str = indices_match.group(1).strip()
+                if indices_str:
+                    # 提取所有数字
+                    further_indices = [int(x.strip()) for x in re.findall(r'\d+', indices_str)]
+            
+            result = {}
+            
+            if completeness_match:
+                result["completeness_score"] = float(completeness_match.group(1))
+            if logical_match:
+                result["logical_score"] = float(logical_match.group(1))
+            if granularity_match:
+                result["granularity_score"] = float(granularity_match.group(1))
+            if total_match:
+                result["total_score"] = float(total_match.group(1))
+            elif all([completeness_match, logical_match, granularity_match]):
+                # 如果有各项分数但没有总分，计算总分
+                result["total_score"] = (
+                    result["completeness_score"] + 
+                    result["logical_score"] + 
+                    result["granularity_score"]
+                ) / 3
+                
+            if need_further_match:
+                result["need_further_decompose"] = need_further_match.group(1) == "true"
+            if reason_match:
+                result["reason"] = reason_match.group(1)
+            
+            # 添加进一步分解的索引
+            result["further_decompose_indices"] = further_indices
+            
+            # 尝试提取每个子任务的评分（subtask_scores数组）
+            try:
+                subtask_scores_match = re.search(r'"?subtask_scores"?\s*:\s*\[([^\]]*)\]', response, re.DOTALL)
+                if subtask_scores_match:
+                    subtask_scores_str = subtask_scores_match.group(1)
+                    # 简单解析每个子任务的granularity分数
+                    subtask_scores = []
+                    # 匹配 {"id": X, "granularity": Y, "reason": "..."}
+                    subtask_patterns = re.findall(
+                        r'\{\s*"?id"?\s*:\s*(\d+)\s*,\s*"?granularity"?\s*:\s*([0-9.]+)\s*,?\s*"?reason"?\s*:\s*"([^"]*)"?\s*\}',
+                        subtask_scores_str
+                    )
+                    for sid, score, reason in subtask_patterns:
+                        subtask_scores.append({
+                            "id": int(sid),
+                            "granularity": float(score),
+                            "reason": reason
+                        })
+                    if subtask_scores:
+                        result["subtask_scores"] = subtask_scores
+                        logger.info(f"✅ 提取到 {len(subtask_scores)} 个子任务的评分")
+            except Exception as e:
+                logger.debug(f"子任务评分提取失败: {e}")
+            
+            if result:
+                logger.info(f"✅ 智能评估解析成功，提取了 {len(result)} 个字段")
+                return result
+                
+        except Exception as e:
+            logger.warning(f"⚠️ 智能评估解析失败: {e}")
+        
+        # 兜底方案：尝试从文本中提取数字分数
+        try:
+            logger.info("🔧 使用简单数字提取模式...")
+            numbers = re.findall(r'(\d+\.?\d*)', response)
+            if numbers:
+                # 假设前3个数字是完整性、逻辑性、粒度分数
+                scores = [float(n) for n in numbers[:3]]
+                # 将分数归一化到0-1范围
+                scores = [min(1.0, max(0.0, s/10.0 if s > 1.0 else s)) for s in scores]
+                
+                if len(scores) >= 3:
+                    total_score = sum(scores) / len(scores)
+                    result = {
+                        "completeness_score": round(scores[0], 2),
+                        "logical_score": round(scores[1], 2), 
+                        "granularity_score": round(scores[2], 2),
+                        "total_score": round(total_score, 2),
+                        "need_further_decompose": total_score < 0.75,
+                        "reason": f"从文本提取的分数: {scores[:3]}"
+                    }
+                    logger.info(f"✅ 数字提取成功，分数: {scores[:3]}")
+                    return result
+        except Exception as e:
+            logger.warning(f"⚠️ 数字提取失败: {e}")
+        
+        # 默认返回
+        logger.warning("⚠️ 所有评估解析方法均失败，返回默认分数")
+        return {
+            "total_score": 0.5,
+            "completeness_score": 0.5,
+            "logical_score": 0.5,
+            "granularity_score": 0.5,
+            "need_further_decompose": False,
+            "reason": "评估解析失败，使用默认分数"
+        }
 
 
 # ==================== 人工反馈模块 ====================
@@ -540,6 +786,7 @@ class HierarchicalDecompositionSystem:
             "level2_subtasks": [],
             "evaluation": None,
             "optimization": None,
+            "optimization_history": [],  # 新增：记录迭代优化历史
             "human_feedback": None,
             "feedback_analysis": None,
         }
@@ -564,17 +811,33 @@ class HierarchicalDecompositionSystem:
             level2_subtasks = {}
             need_further_indices = evaluation.get("further_decompose_indices", [])
             
-            if need_further_indices or total_score < DECOMPOSITION_CONFIG["need_decompose_threshold"]:
-                logger.info(f"\n🔄 需要进行二级分解，涉及子任务: {need_further_indices}")
-                
+            # 确定需要进行二级分解的子任务
+            should_decompose = False
+            indices_to_decompose = []
+            
+            if need_further_indices:
+                # 评估器明确指出需要分解的子任务
+                should_decompose = True
+                indices_to_decompose = need_further_indices
+                logger.info(f"\n🔄 评估器指定需要二级分解的子任务索引: {need_further_indices}")
+            elif total_score < DECOMPOSITION_CONFIG["need_decompose_threshold"]:
+                # 总分低于阈值，对所有子任务进行分解
+                should_decompose = True
+                indices_to_decompose = list(range(len(result["level1_subtasks"])))
+                logger.info(f"\n🔄 总分({total_score:.2f})低于阈值({DECOMPOSITION_CONFIG['need_decompose_threshold']})，对所有子任务进行二级分解")
+            
+            if should_decompose:
                 for idx, subtask in enumerate(result["level1_subtasks"]):
-                    if not need_further_indices or idx in need_further_indices:
+                    if idx in indices_to_decompose:
                         subtask_desc = subtask.get('description', subtask.get('task_description', ''))
                         level2_result = self.decomposer.decompose_level2(task, subtask_desc)
                         
-                        if level2_result.get("need_further_decompose", False):
-                            level2_subtasks[idx] = level2_result.get("subtasks", [])
-                            logger.info(f"✅ 子任务 {idx+1} 进一步分解为 {len(level2_result.get('subtasks', []))} 个操作步骤")
+                        # 如果有有效的子任务，就保存（不管need_further_decompose的值）
+                        if level2_result.get("subtasks") and len(level2_result.get("subtasks", [])) > 0:
+                            # 使用 subtask 的 id 作为键，而不是 enumerate 的索引
+                            subtask_id = subtask.get('id', idx + 1)  # 如果没有id，则使用索引+1作为兜底
+                            level2_subtasks[str(subtask_id)] = level2_result.get("subtasks", [])
+                            logger.info(f"✅ 子任务 {subtask_id} 进一步分解为 {len(level2_result.get('subtasks', []))} 个操作步骤")
                 
                 result["level2_subtasks"] = level2_subtasks
             
@@ -604,28 +867,84 @@ class HierarchicalDecompositionSystem:
                         feedback_text
                     )
                     result["optimization"] = optimization_result
+                    result["optimization_history"].append({
+                        "iteration": 1,
+                        "type": "human_feedback",
+                        "before_score": total_score,
+                        "feedback": feedback_text
+                    })
                     
                     optimized_subtasks = optimization_result.get("optimized_subtasks", [])
                     if optimized_subtasks:
                         result["level1_subtasks"] = optimized_subtasks
                         logger.info(f"✅ 基于用户反馈的优化完成！")
             
-            # ==================== 自动优化处理 ====================
-            elif enable_optimization and total_score < 0.85:
-                logger.info(f"\n⚙️ 分数 {total_score:.2f} < 0.85，执行自动优化...")
+            # ==================== 迭代自动优化处理 ====================
+            elif enable_optimization:
+                target_score = DECOMPOSITION_CONFIG["optimization_target_score"]
+                max_iterations = DECOMPOSITION_CONFIG["max_optimization_iterations"]
                 
-                feedback = evaluation.get("reason", "需要改进分解质量")
-                optimization_result = self.optimizer.optimize(
-                    result["level1_subtasks"],
-                    evaluation,
-                    feedback
-                )
-                result["optimization"] = optimization_result
+                current_subtasks = result["level1_subtasks"]
+                current_evaluation = evaluation
+                current_score = total_score
                 
-                optimized_subtasks = optimization_result.get("optimized_subtasks", [])
-                if optimized_subtasks:
-                    result["level1_subtasks"] = optimized_subtasks
-                    logger.info(f"✅ 优化完成，使用优化后的结果")
+                iteration = 0
+                while current_score < target_score and iteration < max_iterations:
+                    iteration += 1
+                    logger.info(f"\n⚙️ 第{iteration}次优化迭代: 当前分数 {current_score:.2f} < 目标 {target_score}")
+                    
+                    # 执行优化
+                    feedback = current_evaluation.get("reason", "需要改进分解质量")
+                    optimization_result = self.optimizer.optimize(
+                        current_subtasks,
+                        current_evaluation,
+                        feedback
+                    )
+                    
+                    # 记录优化历史
+                    iteration_record = {
+                        "iteration": iteration,
+                        "type": "automatic",
+                        "before_score": current_score,
+                        "feedback": feedback,
+                        "optimization_notes": optimization_result.get("optimization_notes", "")
+                    }
+                    
+                    optimized_subtasks = optimization_result.get("optimized_subtasks", [])
+                    if not optimized_subtasks:
+                        logger.warning(f"⚠️ 第{iteration}次优化未生成有效结果，终止迭代")
+                        iteration_record["status"] = "failed"
+                        result["optimization_history"].append(iteration_record)
+                        break
+                    
+                    # 更新子任务
+                    current_subtasks = optimized_subtasks
+                    
+                    # 重新评估优化后的结果
+                    current_evaluation = self.evaluator.evaluate(task, current_subtasks)
+                    current_score = current_evaluation.get("total_score", 0.5)
+                    
+                    iteration_record["after_score"] = current_score
+                    iteration_record["status"] = "success"
+                    result["optimization_history"].append(iteration_record)
+                    
+                    logger.info(f"✅ 第{iteration}次优化完成，新分数: {current_score:.2f}")
+                    
+                    # 达标退出
+                    if current_score >= target_score:
+                        logger.info(f"🎉 分数已达标 ({current_score:.2f} >= {target_score})，停止迭代")
+                        break
+                
+                # 保存最终结果
+                if iteration > 0:
+                    result["level1_subtasks"] = current_subtasks
+                    result["evaluation"] = current_evaluation  # 更新为最后一次评估
+                    result["optimization"] = {
+                        "total_iterations": iteration,
+                        "final_score": current_score,
+                        "target_achieved": current_score >= target_score
+                    }
+                    logger.info(f"\n📊 优化总结: 执行{iteration}次迭代，最终分数 {current_score:.2f}")
             
             logger.info(f"\n{'='*60}")
             logger.info(f"✅ 任务分解完成！")
@@ -659,13 +978,16 @@ class HierarchicalDecompositionSystem:
         if level2:
             output.append("\n📊 二级子任务:")
             for idx, l2_tasks in level2.items():
-                parent_desc = result["level1_subtasks"][idx].get(
-                    'description', result["level1_subtasks"][idx].get('task_description', '')
-                )
-                output.append(f"\n  一级子任务 {idx+1}: {parent_desc}")
-                for j, l2_task in enumerate(l2_tasks, 1):
-                    l2_desc = l2_task.get('description', 'N/A')
-                    output.append(f"    {j}. {l2_desc}")
+                # 确保idx是整数类型
+                idx_int = int(idx) if isinstance(idx, str) else idx
+                if idx_int < len(result.get("level1_subtasks", [])):
+                    parent_desc = result["level1_subtasks"][idx_int].get(
+                        'description', result["level1_subtasks"][idx_int].get('task_description', '')
+                    )
+                    output.append(f"\n  一级子任务 {idx_int+1}: {parent_desc}")
+                    for j, l2_task in enumerate(l2_tasks, 1):
+                        l2_desc = l2_task.get('description', 'N/A')
+                        output.append(f"    {j}. {l2_desc}")
         
         # 评估结果
         if result.get("evaluation"):
