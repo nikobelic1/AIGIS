@@ -1,0 +1,74 @@
+{
+  "original_task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Extract DEM layer, use Slope tool to extract slope data layer, name it 'Slope'."
+    },
+    {
+      "id": 2,
+      "description": "Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'."
+    },
+    {
+      "id": 3,
+      "description": "Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer."
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Extract DEM layer from the dataset."
+      },
+      {
+        "id": 2,
+        "description": "Use Slope tool to extract slope data layer from DEM."
+      },
+      {
+        "id": 3,
+        "description": "Name the extracted slope layer 'SOS'."
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "description": "Select 'Slope' layer as input for the Slope tool."
+      },
+      {
+        "id": 2,
+        "description": "Use Slope tool again to extract slope of the slope, name it 'SOS'."
+      }
+    ],
+    "3": [
+      {
+        "id": 1,
+        "description": "Find maximum elevation value H in DEM"
+      },
+      {
+        "id": 2,
+        "description": "Use Raster calculator with formula (H-DEM) to get inverted DEM layer"
+      }
+    ]
+  },
+  "evaluation": {
+    "level1_score": 0.8999999999999999,
+    "decomposable_tasks": [
+      {
+        "index": 0,
+        "task_id": 1,
+        "description": "Extract DEM layer, use Slope tool to extract slope data layer, name it 'Slope'."
+      },
+      {
+        "index": 1,
+        "task_id": 2,
+        "description": "Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'."
+      },
+      {
+        "index": 2,
+        "task_id": 3,
+        "description": "Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer."
+      }
+    ]
+  },
+  "timestamp": "2026-01-28T18:53:22.913417"
+}

@@ -1,0 +1,228 @@
+{
+  "original_task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Extract DEM layer slope data"
+    },
+    {
+      "id": 2,
+      "description": "Calculate slope of slope from slope data"
+    },
+    {
+      "id": 3,
+      "description": "Invert DEM layer to find maximum elevation value H"
+    },
+    {
+      "id": 4,
+      "description": "Calculate SOA for inverted DEM layer"
+    },
+    {
+      "id": 5,
+      "description": "Calculate SOA for original DEM layer"
+    },
+    {
+      "id": 6,
+      "description": "Correct SOA using Raster calculator formula"
+    },
+    {
+      "id": 7,
+      "description": "Perform Neighborhood Analysis to get maximum value layer 'A'"
+    },
+    {
+      "id": 8,
+      "description": "Perform Neighborhood Analysis to get minimum value layer 'B'"
+    },
+    {
+      "id": 9,
+      "description": "Calculate terrain ruggedness index layer using Raster calculator"
+    },
+    {
+      "id": 10,
+      "description": "Extract slope data layer from DEM"
+    },
+    {
+      "id": 11,
+      "description": "Calculate surface roughness from slope data"
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Extract DEM layer slope data"
+      },
+      {
+        "id": 2,
+        "description": "Classify slope data into categories"
+      },
+      {
+        "id": 3,
+        "description": "Visualize slope categories on a map"
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "description": "Calculate slope from DEM data."
+      },
+      {
+        "id": 2,
+        "description": "Classify slopes based on degrees."
+      },
+      {
+        "id": 3,
+        "description": "Visualize slope map."
+      }
+    ],
+    "4": [
+      {
+        "id": 1,
+        "description": "Find maximum elevation value H in the inverted DEM layer."
+      },
+      {
+        "id": 2,
+        "description": "Use Raster calculator with formula (H-DEM) to get inverted DEM layer."
+      },
+      {
+        "id": 3,
+        "description": "Use Aspect tool on the inverted DEM layer to extract aspect values."
+      }
+    ],
+    "6": [
+      {
+        "id": 1,
+        "description": "Find maximum elevation value H in DEM."
+      },
+      {
+        "id": 2,
+        "description": "Use Raster calculator to get inverted DEM layer."
+      },
+      {
+        "id": 3,
+        "description": "Apply Aspect tool on inverted DEM layer to extract aspect values."
+      }
+    ],
+    "7": [
+      {
+        "id": 1,
+        "description": "Perform Neighborhood Analysis to get maximum value layer 'A'"
+      },
+      {
+        "id": 2,
+        "description": "Repeat step 1, set statistics type to 'Minimum' to get minimum value layer 'B'"
+      },
+      {
+        "id": 3,
+        "description": "Use Raster calculator with formula [A] - [B] to get terrain ruggedness index layer"
+      }
+    ],
+    "8": [
+      {
+        "id": 1,
+        "description": "Perform Neighborhood Analysis, set statistics type to 'Minimum' and neighborhood type to 'Circle', size 3x3 to get minimum value layer 'B'."
+      }
+    ],
+    "9": [
+      {
+        "id": 1,
+        "description": "Extract the cell values from the DEM for all neighboring cells."
+      },
+      {
+        "id": 2,
+        "description": "Calculate the absolute differences of elevation between each cell and its neighbors."
+      },
+      {
+        "id": 3,
+        "description": "Sum the elevation differences and divide by the count of neighbors to get the mean difference."
+      },
+      {
+        "id": 4,
+        "description": "Square the mean difference and divide by the mean elevation of the cell and its neighbors."
+      },
+      {
+        "id": 5,
+        "description": "Take the square root of the result to obtain the Terrain Ruggedness Index."
+      }
+    ],
+    "11": [
+      {
+        "id": 1,
+        "description": "Use Slope tool to extract slope data layer from DEM, name it 'Slope'."
+      },
+      {
+        "id": 2,
+        "description": "Use Raster calculator with formula 1/Cos([Slope]*3.14159/180) to calculate surface roughness."
+      }
+    ]
+  },
+  "evaluation": {
+    "level1_score": 0.7,
+    "decomposable_tasks": [
+      {
+        "index": 0,
+        "task_id": 1,
+        "description": "Extract DEM layer slope data",
+        "reason": "",
+        "confidence": 0.95
+      },
+      {
+        "index": 1,
+        "task_id": 2,
+        "description": "Calculate slope of slope from slope data",
+        "reason": "",
+        "confidence": 0.9
+      },
+      {
+        "index": 3,
+        "task_id": 4,
+        "description": "Calculate SOA for inverted DEM layer",
+        "reason": "",
+        "confidence": 0.85
+      },
+      {
+        "index": 5,
+        "task_id": 6,
+        "description": "Correct SOA using Raster calculator formula",
+        "reason": "",
+        "confidence": 0.9
+      },
+      {
+        "index": 6,
+        "task_id": 7,
+        "description": "Perform Neighborhood Analysis to get maximum value layer 'A'",
+        "reason": "",
+        "confidence": 0.85
+      },
+      {
+        "index": 7,
+        "task_id": 8,
+        "description": "Perform Neighborhood Analysis to get minimum value layer 'B'",
+        "reason": "",
+        "confidence": 0.8
+      },
+      {
+        "index": 8,
+        "task_id": 9,
+        "description": "Calculate terrain ruggedness index layer using Raster calculator",
+        "reason": "",
+        "confidence": 0.95
+      },
+      {
+        "index": 10,
+        "task_id": 11,
+        "description": "Calculate surface roughness from slope data",
+        "reason": "",
+        "confidence": 0.85
+      }
+    ]
+  },
+  "optimization_stats": {
+    "level1_iterations": 1,
+    "level1_target_score": 0.65,
+    "level2_threshold": 0.6,
+    "total_level1_tasks": 11,
+    "total_level2_tasks": 23
+  },
+  "timestamp": "2026-01-28T21:01:59.365891"
+}

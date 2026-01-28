@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
+LangGraph Multi-Agent System - Quick Start Script
 LangGraph多智能体系统 - 快速启动脚本
 """
 
@@ -12,50 +13,50 @@ from langgraph_multi_agent_system import run_multi_agent_decomposition
 
 def main():
     parser = argparse.ArgumentParser(
-        description="LangGraph多智能体GIS任务分解系统",
+        description="LangGraph Multi-Agent GIS Task Decomposition System",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-示例用法:
-  # 交互式输入
+Example Usage:
+  # Interactive input
   python start_langgraph_system.py
   
-  # 从命令行参数输入
-  python start_langgraph_system.py --task "分析城市人口密度并生成热力图"
+  # Command line input
+  python start_langgraph_system.py --task "Analyze urban population density and generate heatmap"
   
-  # 指定输出文件
-  python start_langgraph_system.py --task "土地利用分析" --output result.json
+  # Specify output file
+  python start_langgraph_system.py --task "Land use analysis" --output result.json
         """
     )
     
     parser.add_argument(
         '--task', '-t',
         type=str,
-        help='GIS任务描述'
+        help='GIS task description'
     )
     
     parser.add_argument(
         '--output', '-o',
         type=str,
         default=None,
-        help='输出文件路径（默认自动生成）'
+        help='Output file path (default: auto-generated)'
     )
     
     parser.add_argument(
         '--verbose', '-v',
         action='store_true',
-        help='详细输出模式'
+        help='Verbose output mode'
     )
     
     args = parser.parse_args()
     
-    # 获取任务描述
+    # Get task description
     if args.task:
         task = args.task
     else:
         print("=" * 80)
-        print("🤖 LangGraph多智能体GIS任务分解系统")
+        print("🤖 LangGraph Multi-Agent GIS Task Decomposition System")
         print("=" * 80)
-        print("\n请输入您的GIS任务描述（支持多行，输入空行结束）:")
+        print("\nPlease enter your GIS task description (multi-line supported, empty line to finish):")
         print("-" * 80)
         
         lines = []
@@ -68,47 +69,47 @@ def main():
         task = "\n".join(lines)
         
         if not task.strip():
-            print("❌ 错误: 任务描述不能为空")
+            print("❌ Error: Task description cannot be empty")
             return 1
     
     print("\n" + "=" * 80)
-    print("📝 任务描述:")
+    print("📝 Task Description:")
     print("=" * 80)
     print(task)
     print("=" * 80)
     
-    # 执行分解
+    # Execute decomposition
     try:
-        print("\n🚀 开始执行任务分解...")
-        print("⏰ 开始时间:", datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+        print("\n🚀 Starting task decomposition...")
+        print("⏰ Start time:", datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
         print("-" * 80)
         
         result = run_multi_agent_decomposition(task)
         
         print("\n" + "=" * 80)
-        print("✅ 任务分解完成！")
+        print("✅ Task decomposition completed!")
         print("=" * 80)
         
-        # 显示结果摘要
-        print("\n📊 分解结果摘要:")
-        print(f"  • 一级子任务数量: {len(result['level1_subtasks'])}")
-        print(f"  • 二级子任务总数: {sum(len(tasks) for tasks in result['level2_subtasks'].values())}")
+        # Show result summary
+        print("\n📊 Decomposition Result Summary:")
+        print(f"  • Level-1 subtasks: {len(result['level1_subtasks'])}")
+        print(f"  • Level-2 subtasks total: {sum(len(tasks) for tasks in result['level2_subtasks'].values())}")
         
         if args.verbose:
-            print("\n📋 一级子任务列表:")
+            print("\n📋 Level-1 Subtask List:")
             for i, subtask in enumerate(result['level1_subtasks'], 1):
                 desc = subtask.get('description', '')
                 task_id = subtask.get('task_id', subtask.get('id', f'task_{i}'))
                 print(f"  {i}. [{task_id}] {desc}")
                 
-                # 如果有二级子任务
+                # If there are level-2 subtasks
                 if task_id in result['level2_subtasks']:
                     level2 = result['level2_subtasks'][task_id]
-                    print(f"     └─ 二级子任务 ({len(level2)}个):")
+                    print(f"     └─ Level-2 subtasks ({len(level2)} tasks):")
                     for j, sub2 in enumerate(level2, 1):
                         print(f"        {i}.{j} {sub2.get('description', '')}")
         
-        # 保存结果
+        # Save result
         if args.output:
             output_file = args.output
         else:
@@ -118,21 +119,21 @@ def main():
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(result, f, indent=2, ensure_ascii=False)
         
-        print(f"\n💾 完整结果已保存到: {output_file}")
-        print("⏰ 完成时间:", datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+        print(f"\n💾 Complete result saved to: {output_file}")
+        print("⏰ Completion time:", datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
         
         return 0
     
     except KeyboardInterrupt:
-        print("\n\n⚠️ 用户中断执行")
+        print("\n\n⚠️ User interrupted execution")
         return 130
     
     except Exception as e:
-        print(f"\n\n❌ 执行失败: {e}")
+        print(f"\n\n❌ Execution failed: {e}")
         
         if args.verbose:
             import traceback
-            print("\n详细错误信息:")
+            print("\nDetailed error information:")
             traceback.print_exc()
         
         return 1

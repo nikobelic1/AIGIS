@@ -1,0 +1,72 @@
+{
+  "original_task": "Extract basic terrain slope",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Extract DEM layer slope data"
+    },
+    {
+      "id": 2,
+      "description": "Calculate slope of slope layer"
+    },
+    {
+      "id": 3,
+      "description": "Find maximum elevation value in DEM"
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Load the DEM layer."
+      },
+      {
+        "id": 2,
+        "description": "Compute slope using the DEM."
+      },
+      {
+        "id": 3,
+        "description": "Classify slopes based on degrees."
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "description": "Use the Slope tool, set algorithm to 'Horn' and z factor to 1."
+      },
+      {
+        "id": 2,
+        "description": "Save output as slope gradient layer."
+      }
+    ],
+    "3": []
+  },
+  "evaluation": {
+    "level1_score": 0.8999999999999999,
+    "decomposable_tasks": [
+      {
+        "index": 0,
+        "task_id": 1,
+        "description": "Extract DEM layer slope data"
+      },
+      {
+        "index": 1,
+        "task_id": 2,
+        "description": "Calculate slope of slope layer"
+      },
+      {
+        "index": 2,
+        "task_id": 3,
+        "description": "Find maximum elevation value in DEM"
+      }
+    ]
+  },
+  "optimization_stats": {
+    "level1_iterations": 1,
+    "level1_target_score": 0.65,
+    "level2_threshold": 0.6,
+    "total_level1_tasks": 3,
+    "total_level2_tasks": 5
+  },
+  "timestamp": "2026-01-28T20:27:35.683575"
+}

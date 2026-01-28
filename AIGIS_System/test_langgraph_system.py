@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-LangGraph多智能体系统测试脚本
+LangGraph Multi-Agent System - Test Suite
+LangGraph多智能体系统 - 测试套件
 """
 
 import json
@@ -9,9 +10,12 @@ from datetime import datetime
 from langgraph_multi_agent_system import run_multi_agent_decomposition
 
 def test_basic_decomposition():
-    """基础测试：简单的GIS任务"""
+    """
+    Basic test: Simple GIS task
+    基础测试：简单的GIS任务
+    """
     print("=" * 80)
-    print("测试1: 基础GIS任务分解")
+    print("Test 1: Basic GIS Task Decomposition")
     print("=" * 80)
     
     task = "分析某城市的人口密度分布并生成热力图"
@@ -19,30 +23,33 @@ def test_basic_decomposition():
     try:
         result = run_multi_agent_decomposition(task)
         
-        print("\n✅ 测试成功！")
-        print("\n📊 分解结果:")
-        print(f"一级子任务数量: {len(result['level1_subtasks'])}")
-        print(f"二级子任务数量: {sum(len(tasks) for tasks in result['level2_subtasks'].values())}")
+        print("\n✅ Test passed!")
+        print("\n📊 Decomposition Result:")
+        print(f"Level-1 subtasks: {len(result['level1_subtasks'])}")
+        print(f"Level-2 subtasks: {sum(len(tasks) for tasks in result['level2_subtasks'].values())}")
         
-        # 保存结果
+        # Save result
         output_file = f"test_result_basic_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(result, f, indent=2, ensure_ascii=False)
-        print(f"\n💾 结果已保存到: {output_file}")
+        print(f"\n💾 Result saved to: {output_file}")
         
         return True
     
     except Exception as e:
-        print(f"\n❌ 测试失败: {e}")
+        print(f"\n❌ Test failed: {e}")
         import traceback
         traceback.print_exc()
         return False
 
 
 def test_complex_decomposition():
-    """复杂测试：多步骤GIS任务"""
+    """
+    Complex test: Multi-step GIS task
+    复杂测试：多步骤GIS任务
+    """
     print("\n" + "=" * 80)
-    print("测试2: 复杂GIS任务分解")
+    print("Test 2: Complex GIS Task Decomposition")
     print("=" * 80)
     
     task = """对某地区进行土地利用分析：
@@ -55,38 +62,41 @@ def test_complex_decomposition():
     try:
         result = run_multi_agent_decomposition(task)
         
-        print("\n✅ 测试成功！")
-        print("\n📊 分解结果:")
-        print(f"一级子任务数量: {len(result['level1_subtasks'])}")
+        print("\n✅ Test passed!")
+        print("\n📊 Decomposition Result:")
+        print(f"Level-1 subtasks: {len(result['level1_subtasks'])}")
         
-        # 显示一级子任务
-        print("\n一级子任务列表:")
+        # Display level-1 subtasks
+        print("\nLevel-1 Subtask List:")
         for i, subtask in enumerate(result['level1_subtasks'], 1):
             print(f"  {i}. {subtask.get('description', '')}")
         
-        print(f"\n二级子任务分解情况:")
+        print(f"\nLevel-2 Decomposition Status:")
         for task_id, subtasks in result['level2_subtasks'].items():
-            print(f"  {task_id}: {len(subtasks)} 个二级子任务")
+            print(f"  {task_id}: {len(subtasks)} level-2 subtasks")
         
-        # 保存结果
+        # Save result
         output_file = f"test_result_complex_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(result, f, indent=2, ensure_ascii=False)
-        print(f"\n💾 结果已保存到: {output_file}")
+        print(f"\n💾 Result saved to: {output_file}")
         
         return True
     
     except Exception as e:
-        print(f"\n❌ 测试失败: {e}")
+        print(f"\n❌ Test failed: {e}")
         import traceback
         traceback.print_exc()
         return False
 
 
 def test_simple_task():
-    """简单任务测试：验证无需二级分解的情况"""
+    """
+    Simple task test: Verify cases without level-2 decomposition
+    简单任务测试：验证无需二级分解的情况
+    """
     print("\n" + "=" * 80)
-    print("测试3: 简单任务（无需二级分解）")
+    print("Test 3: Simple Task (No Level-2 Decomposition)")
     print("=" * 80)
     
     task = "加载shapefile文件并显示"
@@ -94,53 +104,53 @@ def test_simple_task():
     try:
         result = run_multi_agent_decomposition(task)
         
-        print("\n✅ 测试成功！")
-        print("\n📊 分解结果:")
-        print(f"一级子任务数量: {len(result['level1_subtasks'])}")
-        print(f"需要二级分解的任务数: {len(result['level2_subtasks'])}")
+        print("\n✅ Test passed!")
+        print("\n📊 Decomposition Result:")
+        print(f"Level-1 subtasks: {len(result['level1_subtasks'])}")
+        print(f"Tasks needing level-2 decomposition: {len(result['level2_subtasks'])}")
         
         if len(result['level2_subtasks']) == 0:
-            print("✅ 正确识别：简单任务无需二级分解")
+            print("✅ Correctly identified: Simple task needs no level-2 decomposition")
         
-        # 保存结果
+        # Save result
         output_file = f"test_result_simple_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(result, f, indent=2, ensure_ascii=False)
-        print(f"\n💾 结果已保存到: {output_file}")
+        print(f"\n💾 Result saved to: {output_file}")
         
         return True
     
     except Exception as e:
-        print(f"\n❌ 测试失败: {e}")
+        print(f"\n❌ Test failed: {e}")
         import traceback
         traceback.print_exc()
         return False
 
 
 def main():
-    """运行所有测试"""
-    print("🚀 开始LangGraph多智能体系统测试")
-    print(f"⏰ 测试时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    """Run all tests - 运行所有测试"""
+    print("🚀 Starting LangGraph Multi-Agent System Test")
+    print(f"⏰ Test time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
     results = []
     
-    # 运行测试
+    # Run tests
     print("\n" + "=" * 80)
-    print("开始测试流程...")
+    print("Starting test process...")
     print("=" * 80)
     
-    # 测试1: 基础任务
-    results.append(("基础任务测试", test_basic_decomposition()))
+    # Test 1: Basic task
+    results.append(("Basic Task Test", test_basic_decomposition()))
     
-    # 测试2: 复杂任务
-    results.append(("复杂任务测试", test_complex_decomposition()))
+    # Test 2: Complex task
+    results.append(("Complex Task Test", test_complex_decomposition()))
     
-    # 测试3: 简单任务
-    results.append(("简单任务测试", test_simple_task()))
+    # Test 3: Simple task
+    results.append(("Simple Task Test", test_simple_task()))
     
-    # 汇总结果
+    # Summary
     print("\n" + "=" * 80)
-    print("📋 测试结果汇总")
+    print("📋 Test Result Summary")
     print("=" * 80)
     
     for test_name, success in results:
@@ -150,13 +160,13 @@ def main():
     total = len(results)
     passed = sum(1 for _, success in results if success)
     
-    print(f"\n总计: {passed}/{total} 通过")
+    print(f"\nTotal: {passed}/{total} passed")
     
     if passed == total:
-        print("\n🎉 所有测试通过！")
+        print("\n🎉 All tests passed!")
         return 0
     else:
-        print(f"\n⚠️ {total - passed} 个测试失败")
+        print(f"\n⚠️ {total - passed} test(s) failed")
         return 1
 
 

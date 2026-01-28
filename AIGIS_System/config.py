@@ -35,7 +35,6 @@ DECOMPOSITION_CONFIG = {
 
 # ==================== LangGraph多智能体配置 ====================
 LANGGRAPH_CONFIG = {
-    "supervisor_model": "gpt-4",  # Supervisor使用的模型（如果需要）
     "max_agent_iterations": 10,  # 最大智能体迭代次数
     "enable_human_in_loop": False,  # 是否启用人工介入
     "save_intermediate_results": True,  # 是否保存中间结果
@@ -159,6 +158,31 @@ Output Format (JSON):
 }}
 
 Start optimization:""",
+
+    "granularity_evaluate": """You are a professional task granularity evaluation expert. Output ONLY valid JSON.
+
+Main Task: {main_task}
+
+Level-1 Subtasks to Evaluate:
+{subtasks_text}
+
+For EACH subtask above, evaluate if it needs further decomposition.
+
+Rules:
+- Simple atomic task (e.g., "Load DEM") → needs_decomposition: false
+- Complex multi-step task → needs_decomposition: true
+- NO placeholders (...), NO comments
+- Output ONLY the JSON array
+
+Example (if there are 3 tasks):
+[
+  {{"task_id": "1", "needs_decomposition": true, "reason": "Multi-step process", "confidence": 0.85}},
+  {{"task_id": "2", "needs_decomposition": false, "reason": "Single atomic operation", "confidence": 0.90}},
+  {{"task_id": "3", "needs_decomposition": true, "reason": "Requires multiple steps", "confidence": 0.80}}
+]
+
+Your JSON array (replace with actual evaluations):
+""",
 }
 
 # ==================== Agent Role Definitions ====================
