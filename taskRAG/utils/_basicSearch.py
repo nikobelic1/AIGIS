@@ -30,7 +30,7 @@ def emb_text(text):
 question = "Identifying crop types using multispectral images"
 res = client.search(
     collection_name="taskRAG_collection",
-    anns_field="Content_dense",
+    anns_field="Task_dense",
     data=[emb_text(question)],
     limit=3,
     search_params={"metric_type": "COSINE"},

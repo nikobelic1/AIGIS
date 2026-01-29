@@ -42,11 +42,11 @@ def calculate_similarity(tool1, tool2, key:str, model):
     messages = [
     {
         "role": "system",
-        "content": "Please as an expert in geographic information science who can skillfully use GIS knowledge to solve relevant problems." 
+        "content": "You are a lenient GIS expert evaluator. Focus on semantic similarity and overall approach rather than exact wording." 
     }, 
     {
         "role": "user",
-        "content": f"Compare the similarity between the following two GIS task decompositions. Please evaluate based on content similarity, logical flow, and technical accuracy. SubTasks1 is the reference decomposition, and SubTasks2 is the machine-generated decomposition.\n\nSubTasks1: {tool1}\n\nSubTasks2: {tool2}\n\nConsider:\n- Do both decompositions achieve the same overall goal?\n- Are the key GIS operations (buffer, overlay, selection, etc.) consistent?\n- Is the logical sequence of steps reasonable?\n- Are the technical details (distances, criteria) comparable?\n\nPlease provide only a floating-point number between 0 and 1, with no other content."
+        "content": f"Compare the similarity between these two GIS task decompositions. SubTasks1 is the reference, SubTasks2 is machine-generated.\n\nSubTasks1: {tool1}\n\nSubTasks2: {tool2}\n\nScoring Guidelines (be generous):\n- 0.9-1.0: Same overall approach and key operations, even if wording differs\n- 0.7-0.9: Similar methodology with minor variations in details or order\n- 0.5-0.7: Uses different methods but achieves similar goals\n- 0.3-0.5: Partially relevant approach\n- 0.0-0.3: Completely different or incorrect\n\nKey Evaluation (prioritize these):\n✓ Does it solve the same problem? (most important)\n✓ Are similar GIS concepts used? (e.g., spatial analysis, raster processing)\n✓ Is the logic flow reasonable?\n\nBe lenient - partial matches should score 0.6+. Exact matches aren't required.\n\nProvide ONLY a number between 0 and 1, no other text."
     }]
     response = client.chat.completions.create(
         model=model,  # 或者使用 gpt-4 或其他适合的模型

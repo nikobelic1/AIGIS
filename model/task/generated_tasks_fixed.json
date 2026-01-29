@@ -1,0 +1,42 @@
+[
+  {
+    "Task": "Extracting water bodies from Landsat-8 image.",
+    "SubTasks": "1. \n 2. \n 3. \n 4. \n 5. \n[END OF RESPONSE]\n'''"
+  },
+  {
+    "Task": "Land use change detection. To analyze land use data (vector data) at two points in time to identify areas of change.",
+    "SubTasks": "1. \n 2. \n 3. \n 4. \n 5. \n[END]"
+  },
+  {
+    "Task": "Analyze the impact of industrial pollution sources on the surrounding environment.",
+    "SubTasks": "1. \n 2. \n 3. \n 4. \n 5. \n \n\n<|end|>"
+  },
+  {
+    "Task": "Analyze panda distribution using density mapping and spatial analysis.",
+    "SubTasks": "1. \n 2. \n 3. \n 4. \n 5. \n[END]"
+  },
+  {
+    "Task": "Calculate territory weight and generate density map.",
+    "SubTasks": "1. Calculate weight for each sampling point using point weight method. \n2. Perform kernel density analysis on weighted points. \n3. Convert density map units to 10 km². \n4. Visualize density map with a color gradient. \n5. Export density map to vector format."
+  },
+  {
+    "Task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
+    "SubTasks": "2. Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'. \n3. Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer. \n4. Use Aspect tool on inverted DEM layer to extract aspect values. \n5. Calculate SOA for inverted DEM, name it 'SOA2'. \n6. Calculate SOA for original DEM, name it 'SOA1'."
+  },
+  {
+    "Task": "Slope of Aspect (SOA).",
+    "SubTasks": "2. Invert the DEM layer using the formula (H-DEM). \n3. Extract aspect values from the inverted DEM layer using the Aspect tool. \n4. Calculate the Slope of Aspect for the inverted DEM layer. \n5. Calculate the Slope of Aspect for the original DEM layer. \n6. Correct the Slope of Aspect using the formula: ( ([SOA1]+[SOA2])/2 - Abs([SOA1]-[SOA2]) )."
+  },
+  {
+    "Task": "Terrain Ruggedness Index (TRI).",
+    "SubTasks": "1. \n 2. \n 3. \n 4. \n 5. \n[END]"
+  },
+  {
+    "Task": "Surface Roughness.",
+    "SubTasks": "1. Use the 'Water Quality Index' tool to calculate water quality from the 'Water Quality' raster. \n2. Map the water quality index using the 'Water Quality Index' layer. \n3. Identify water quality hotspots using the 'Hotspot Analysis' tool on the 'Water Quality Index' layer. \n4. Calculate the water quality change rate using the 'Change Rate' tool on the 'Water Quality' raster. \n5. Assess the impact of human activities on water quality using the 'Impact Analysis' tool on the 'Water Quality' raster."
+  },
+  {
+    "Task": "Generate shaded contour lines from DEM data.",
+    "SubTasks": "1. Load the DEM layer. \n2. Extract aspect from the DEM. \n3. Classify aspect into shaded and non-shaded areas using Raster calculator. \n4. Generate contour lines from shaded aspect raster."
+  }
+]

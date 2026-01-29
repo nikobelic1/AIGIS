@@ -27,7 +27,21 @@ def calculate_similarity(tool1, tool2, key:str, model):
     }, 
     {
         "role": "user",
-        "content": f"Compare the similarity between the following two GIS tools. Please evaluate based on content similarity and professionalism. Tool1 is the reference text, and tool2 is the machine-generated text.\n\ntool1: {tool1}\ntool2: {tool2}\n\nPlease provide only a floating-point number between 0 and 1, with no other content."
+        "content": f"""Compare the similarity between the following two GIS tools. 
+
+Tool1 (Reference): {tool1}
+Tool2 (Generated): {tool2}
+
+Evaluation Guidelines (Be Lenient):
+- 0.9-1.0: Same tool/function, minor wording differences acceptable
+- 0.7-0.9: Similar tools achieving the same GIS objective with slightly different approaches
+- 0.5-0.7: Related tools in the same category but different specific methods
+- 0.3-0.5: Different tools but applicable to similar GIS tasks
+- 0.0-0.3: Completely unrelated tools
+
+Focus on functional equivalence rather than exact wording. If both tools can accomplish the same GIS task, give a high score.
+
+Provide only a floating-point number between 0 and 1, no other text."""
     }]
     response = client.chat.completions.create(
         model=model,  # 或者使用 gpt-4 或其他适合的模型

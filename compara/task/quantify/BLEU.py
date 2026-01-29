@@ -26,7 +26,8 @@ def Caculate_BLEU_Score(ref_texts:str, cand_texts:str):
         candidate = word_tokenize(cand_texts[i]['SubTasks'])  # 对第一个候选文本进行分词
         # 计算BLEU分数
         # 计算BLEU分数，仅使用unigram , 同时转化为百分比形式
-        bleu_score = sentence_bleu(reference, candidate, weights=(1, 0, 0, 0) , smoothing_function=SmoothingFunction().method4)
+        bleu_score = sentence_bleu(reference, candidate, weights=(1, 0, 0, 0) , 
+                                   smoothing_function=SmoothingFunction().method4)
         # print(bleu_score1)
         scores.append(bleu_score)
     avg_bleu = sum(scores) / len(scores)

@@ -103,9 +103,9 @@ class MilvusDataInserter:
             return [0.0] * 1536  # 返回默认维度的零向量
 
         # 文本长度检查和截断
-        if len(text) > 8000:  # 调整为与Content字段限制一致
-            logger.warning(f"文本长度 {len(text)} 超过限制，将截断到8000字符")
-            text = text[:8000]
+        if len(text) > 5000:  # 调整为与Content字段限制一致
+            logger.warning(f"文本长度 {len(text)} 超过限制，将截断到5000字符")
+            text = text[:5000]
 
         for attempt in range(max_retries):
             try:
@@ -146,7 +146,7 @@ class MilvusDataInserter:
         """
         try:
             # 验证必需字段 - 根据toolRAG schema调整
-            required_fields = ['Subtask', 'Tool', 'Content']
+            required_fields = ['Subtask', 'Tool', "Tool_description",'Content']
 
             for field in required_fields:
                 if field not in doc_data:
@@ -165,8 +165,12 @@ class MilvusDataInserter:
                 logger.error(f"文档 {doc_idx} 的Tool字段无效")
                 return False
 
-            if not isinstance(doc_data['Content'], str) or len(doc_data['Content']) > 8000:
+            if not isinstance(doc_data['Content'], str) or len(doc_data['Content']) > 5000:
                 logger.error(f"文档 {doc_idx} 的Content字段无效")
+                return False
+    
+            if not isinstance(doc_data['Tool_description'], str) or len(doc_data['Tool_description']) > 1000:
+                logger.error(f"文档 {doc_idx} 的Tool_description字段无效")
                 return False
 
             return True
@@ -222,8 +226,10 @@ class MilvusDataInserter:
                     # 生成文档唯一ID
                     doc_id = f"tool_doc_{doc_idx}"
 
-                    # 生成密集向量嵌入（使用Content字段）
-                    dense_vector = self.emb_text(doc_data['Content'])
+                    # 生成密集向量嵌入
+                    dense_vector1 = self.emb_text(doc_data['Subtask'])
+                    dense_vector2 = self.emb_text(doc_data['Tool_description'])
+                    dense_vector3 = self.emb_text(doc_data['Content'])
 
                     # 构造插入数据 - 根据toolRAG collection schema调整字段
                     document_data = {
@@ -231,9 +237,11 @@ class MilvusDataInserter:
                         "docId": doc_id,
                         "Subtask": str(doc_data['Subtask'])[:1000],  # 确保不超过长度限制
                         "Tool": str(doc_data['Tool'])[:1000],        # 确保不超过长度限制
-                        "Content": str(doc_data['Content'])[:8000],  # 确保不超过长度限制
-                        "Content_dense": dense_vector
-                        # Subtask_sparse, Tool_sparse, Content_sparse 由BM25函数自动生成
+                        "Tool_description": str(doc_data['Tool_description'])[:1000],  # 确保不超过长度限制
+                        "Content": str(doc_data['Content'])[:5000],  # 确保不超过长度限制
+                        "Subtask_dense": dense_vector1,
+                        "Tool_description_dense": dense_vector2,
+                        "Content_dense": dense_vector3
                     }
 
                     all_documents.append(document_data)

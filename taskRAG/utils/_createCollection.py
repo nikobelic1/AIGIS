@@ -108,9 +108,35 @@ class MilvusCollectionManager:
                 description="任务描述"
             )
             schema.add_field(
+                field_name="Task_dense",
+                datatype=DataType.FLOAT_VECTOR,
+                dim=1536,
+                description="任务描述的密集向量嵌入"
+            )
+            schema.add_field(
                 field_name="Task_sparse",
                 datatype=DataType.SPARSE_FLOAT_VECTOR,
                 description="任务描述的稀疏嵌入由内置BM25函数自动生成"
+            )
+            schema.add_field(
+                field_name="SubTasks",
+                datatype=DataType.VARCHAR,
+                max_length=1000,
+                analyzer_params=analyzer_params,
+                enable_match=True,
+                enable_analyzer=True,
+                description="子任务描述"
+            )
+            schema.add_field(
+                field_name="SubTasks_dense",
+                datatype=DataType.FLOAT_VECTOR,
+                dim=1536,
+                description="子任务描述的密集向量嵌入"
+            )
+            schema.add_field(
+                field_name="SubTasks_sparse",
+                datatype=DataType.SPARSE_FLOAT_VECTOR,
+                description="子任务描述的稀疏嵌入由内置BM25函数自动生成"
             )
             schema.add_field(
                 field_name="Content",
@@ -125,12 +151,12 @@ class MilvusCollectionManager:
                 field_name="Content_dense",
                 datatype=DataType.FLOAT_VECTOR,
                 dim=1536,
-                description="文档块的密集向量嵌入"
+                description="整体内容的密集向量嵌入"
             )
             schema.add_field(
                 field_name="Content_sparse",
                 datatype=DataType.SPARSE_FLOAT_VECTOR,
-                description="文档块的稀疏向量嵌入"
+                description="整体内容的稀疏向量嵌入"
             )
             logger.info("字段定义添加完成")
             return schema
@@ -160,6 +186,13 @@ class MilvusCollectionManager:
                 function_type=FunctionType.BM25,
             )
 
+            subtask_bm25_function = Function(
+                name="subtask_bm25_emb",
+                input_field_names=["SubTasks"],
+                output_field_names=["SubTasks_sparse"],
+                function_type=FunctionType.BM25,
+            )
+            
             # 定义内容BM25函数
             content_bm25_function = Function(
                 name="content_bm25_emb",
@@ -170,6 +203,7 @@ class MilvusCollectionManager:
 
             # 将函数添加到schema
             schema.add_function(task_bm25_function)
+            schema.add_function(subtask_bm25_function)
             schema.add_function(content_bm25_function)
 
             logger.info("BM25函数添加完成")
@@ -218,7 +252,18 @@ class MilvusCollectionManager:
                 }
             )
             logger.info("添加Task稀疏向量索引")
-
+            
+            index_params.add_index(
+                field_name="SubTasks_sparse",
+                index_type="SPARSE_INVERTED_INDEX",
+                metric_type="BM25",
+                params={
+                    "inverted_index_algo": "DAAT_MAXSCORE",  # 算法选择
+                    "bm25_k1": 1.2,  # 词频饱和度控制参数
+                    "bm25_b": 0.75  # 文档长度归一化参数
+                }
+            )
+            logger.info("添加SubTasks稀疏向量索引")
             # 稀疏向量索引 - 内容
             index_params.add_index(
                 field_name="Content_sparse",
@@ -233,6 +278,16 @@ class MilvusCollectionManager:
             logger.info("添加整体内容稀疏向量索引")
 
             # 密集向量索引
+            index_params.add_index(
+                field_name="Task_dense",
+                index_type="AUTOINDEX",
+                metric_type="COSINE"  # 使用余弦相似度
+            )
+            index_params.add_index(
+                field_name="SubTasks_dense",
+                index_type="AUTOINDEX",
+                metric_type="COSINE"  # 使用余弦相似度
+            )
             index_params.add_index(
                 field_name="Content_dense",
                 index_type="AUTOINDEX",

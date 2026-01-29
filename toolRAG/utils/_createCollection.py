@@ -79,6 +79,9 @@ class MilvusCollectionManager:
             # === 字段定义 ===
             logger.info("添加字段定义...")
 
+            # 定义文本分析器参数（用于BM25全文搜索）
+            analyzer_params = {"type":"standard"}
+
             # 主键字段：文档块ID
             schema.add_field(
                 field_name="id",
@@ -97,7 +100,6 @@ class MilvusCollectionManager:
             )
 
             # Subtask字段，使用稀疏向量全文搜索
-            analyzer_params = {"type":"standard"}
             schema.add_field(
                 field_name="Subtask",
                 datatype=DataType.VARCHAR,
@@ -110,11 +112,16 @@ class MilvusCollectionManager:
             schema.add_field(
                 field_name="Subtask_sparse",
                 datatype=DataType.SPARSE_FLOAT_VECTOR,
-                description="任务描述的稀疏嵌入由内置BM25函数自动生成"
+                description="子任务描述的稀疏嵌入由内置BM25函数自动生成"
             )
-
+            schema.add_field(
+                field_name="Subtask_dense",
+                datatype=DataType.FLOAT_VECTOR,
+                dim=1536,
+                description="子任务的密集向量嵌入"
+            )
+            
             # Tool字段，使用稀疏向量全文搜索
-            analyzer_params = {"type":"standard"}
             schema.add_field(
                 field_name="Tool",
                 datatype=DataType.VARCHAR,
@@ -130,6 +137,29 @@ class MilvusCollectionManager:
                 description="工具名称的稀疏嵌入由内置BM25函数自动生成"
             )
 
+            # 工具描述
+            schema.add_field(
+                field_name="Tool_description",
+                datatype=DataType.VARCHAR,
+                max_length=1000,
+                analyzer_params=analyzer_params,
+                enable_match=True,
+                enable_analyzer=True,
+                description="工具描述"
+            )
+            schema.add_field(
+                field_name="Tool_description_dense",
+                datatype=DataType.FLOAT_VECTOR,
+                dim=1536,
+                description="工具描述的密集向量嵌入"
+            )
+            schema.add_field(
+                field_name="Tool_description_sparse",
+                datatype=DataType.SPARSE_FLOAT_VECTOR,
+                description="工具描述的稀疏嵌入由内置BM25函数自动生成"
+            )
+            
+            #整体内容
             schema.add_field(
                 field_name="Content",
                 datatype=DataType.VARCHAR,
@@ -186,6 +216,13 @@ class MilvusCollectionManager:
                 function_type=FunctionType.BM25,
             )
 
+            # 定义工具描述BM25函数
+            tool_description_bm25_function = Function(
+                name="tool_description_bm25_emb",
+                input_field_names=["Tool_description"],
+                output_field_names=["Tool_description_sparse"],
+                function_type=FunctionType.BM25,
+            )
             # 定义内容BM25函数
             content_bm25_function = Function(
                 name="content_bm25_emb",
@@ -198,6 +235,7 @@ class MilvusCollectionManager:
             schema.add_function(task_bm25_function)
             schema.add_function(content_bm25_function)
             schema.add_function(tool_bm25_function)
+            schema.add_function(tool_description_bm25_function)
 
             logger.info("BM25函数添加完成")
             return True
@@ -258,7 +296,20 @@ class MilvusCollectionManager:
                 }
             )
             logger.info("添加Tool稀疏向量索引")
-
+            
+            # 稀疏向量索引 - Tool描述
+            index_params.add_index(
+                field_name="Tool_description_sparse",
+                index_type="SPARSE_INVERTED_INDEX",
+                metric_type="BM25",
+                params={
+                    "inverted_index_algo": "DAAT_MAXSCORE",  # 算法选择
+                    "bm25_k1": 1.2,  # 词频饱和度控制参数
+                    "bm25_b": 0.75  # 文档长度归一化参数
+                }
+            )
+            logger.info("添加Tool描述稀疏向量索引")
+            
             # 稀疏向量索引 - 内容
             index_params.add_index(
                 field_name="Content_sparse",
@@ -273,6 +324,16 @@ class MilvusCollectionManager:
             logger.info("添加整体内容稀疏向量索引")
 
             # 密集向量索引
+            index_params.add_index(
+                field_name="Subtask_dense",
+                index_type="AUTOINDEX",
+                metric_type="COSINE"  # 使用余弦相似度
+            )
+            index_params.add_index(
+                field_name="Tool_description_dense",
+                index_type="AUTOINDEX",
+                metric_type="COSINE"  # 使用余弦相似度
+            )
             index_params.add_index(
                 field_name="Content_dense",
                 index_type="AUTOINDEX",

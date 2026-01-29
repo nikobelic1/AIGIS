@@ -103,9 +103,9 @@ class MilvusDataInserter:
             return [0.0] * 1536  # 返回默认维度的零向量
 
         # 文本长度检查和截断
-        if len(text) > 8000:  # OpenAI embedding模型的大致限制
-            logger.warning(f"文本长度 {len(text)} 超过限制，将截断到8000字符")
-            text = text[:8000]
+        if len(text) > 5000:  # 与Content字段限制一致
+            logger.warning(f"文本长度 {len(text)} 超过限制，将截断到5000字符")
+            text = text[:5000]
 
         for attempt in range(max_retries):
             try:
@@ -146,7 +146,7 @@ class MilvusDataInserter:
         """
         try:
             # 验证必需字段 - 根据你的数据结构调整
-            required_fields = ['Task', 'Content']  # 简化必需字段
+            required_fields = ['Task',"SubTasks", 'Content']  # 简化必需字段
 
             for field in required_fields:
                 if field not in doc_data:
@@ -161,7 +161,11 @@ class MilvusDataInserter:
                 logger.error(f"文档 {doc_idx} 的Task字段无效")
                 return False
 
-            if not isinstance(doc_data['Content'], str) or len(doc_data['Content']) > 8000:
+            if not isinstance(doc_data['SubTasks'], str) or len(doc_data['SubTasks']) > 1000:
+                logger.error(f"文档 {doc_idx} 的SubTasks字段无效")
+                return False
+
+            if not isinstance(doc_data['Content'], str) or len(doc_data['Content']) > 5000:
                 logger.error(f"文档 {doc_idx} 的Content字段无效")
                 return False
 
@@ -218,15 +222,20 @@ class MilvusDataInserter:
                     # 生成文档唯一ID（基于索引或可以使用UUID）
                     doc_id = f"doc_{doc_idx}"
 
-                    # 生成密集向量嵌入（使用Content字段）
-                    dense_vector = self.emb_text(doc_data['Content'])
+                    # 生成密集向量嵌入
+                    dense_vector1 = self.emb_text(doc_data['Task'])
+                    dense_vector2 = self.emb_text(doc_data['SubTasks'])
+                    dense_vector3 = self.emb_text(doc_data['Content'])
 
                     # 构造插入数据 - 根据你的集合schema调整字段
                     document_data = {
                         "docId": doc_id,
                         "Task": str(doc_data['Task'])[:1000],  # 确保不超过长度限制
-                        "Content": str(doc_data['Content'])[:8000],  # 确保不超过长度限制
-                        "Content_dense": dense_vector
+                        "SubTasks": str(doc_data['SubTasks'])[:1000],  # 确保不超过长度限制
+                        "Content": str(doc_data['Content'])[:5000],  # 确保不超过长度限制
+                        "Task_dense": dense_vector1,
+                        "SubTasks_dense": dense_vector2,
+                        "Content_dense": dense_vector3
                     }
 
                     all_documents.append(document_data)

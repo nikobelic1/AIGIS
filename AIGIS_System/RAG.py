@@ -15,16 +15,16 @@ def get_rag_examples_task(question):
     
     res = client.search(
         collection_name="taskRAG_collection",
-        anns_field="Content_dense",
+        anns_field="Task_dense",
         data=[embedding],
         limit=3,
         search_params={"metric_type": "COSINE"},
-        output_fields=["Task", "Content"]
+        output_fields=["Task", "SubTasks"]
     )
  
     examples = []
     for item in res[0]:
-        examples.append(f"Example Solution: {item['entity']['Content']}")
+        examples.append(f"Example Solution: {item['entity']['SubTasks']}")
     return "\n\n".join(examples)
 
 def get_rag_examples_tool(subtask):
@@ -54,7 +54,7 @@ def get_rag_examples_tool(subtask):
     # 基本 ANN 搜索请求（语义相似性）
     search_param_1 = {
         "data": [emb_text(subtask)],
-        "anns_field": "Content_dense",
+        "anns_field": "Subtask_dense",
         "param": {"nprobe": 10, "metric_type": "COSINE"},
         "limit": 3,
     }
@@ -65,12 +65,12 @@ def get_rag_examples_tool(subtask):
         "param": {"drop_ratio_search": 0.2},
         "limit": 3
     }
-    # 全文搜索请求 - 子任务描述
+    # 基本 ANN 搜索请求（语义相似性）
     search_param_3 = {
-        "data": [subtask],
-        "anns_field": "Subtask_sparse", 
-        "param": {"drop_ratio_search": 0.2},
-        "limit": 3
+        "data": [emb_text(subtask)],
+        "anns_field": "Tool_description_dense",
+        "param": {"nprobe": 10, "metric_type": "COSINE"},
+        "limit": 3,
     }
 
     # 创建搜索请求
@@ -95,14 +95,14 @@ def get_rag_examples_tool(subtask):
         reqs=[request_1, request_2, request_3],
         ranker=RRFRanker,
         limit=3,
-        output_fields=["Subtask", "Tool", "Content"]
+        output_fields=["Subtask", "Tool", "Tool_description"]
     )
 
     # 格式化检索结果
     examples = []
     for item in res[0]:
         entity = item['entity']
-        example = f"Subtask: {entity['Subtask']}\nTool: {entity['Tool']}\nDescription: {entity['Content']}\n"
+        example = f"Subtask: {entity['Subtask']}\nTool: {entity['Tool']}\nDescription: {entity['Tool_description']}\n"
         examples.append(example)
     
     return "\n\n".join(examples)
