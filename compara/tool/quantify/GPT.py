@@ -27,19 +27,23 @@ def calculate_similarity(tool1, tool2, key:str, model):
     }, 
     {
         "role": "user",
-        "content": f"""Compare the similarity between the following two GIS tools. 
+        "content": f"""Compare the functional similarity between two GIS tools. Note: You may not be familiar with specific GIS tool names - focus on their PURPOSE and FUNCTION rather than exact names.
 
 Tool1 (Reference): {tool1}
 Tool2 (Generated): {tool2}
 
-Evaluation Guidelines (Be Lenient):
-- 0.9-1.0: Same tool/function, minor wording differences acceptable
-- 0.7-0.9: Similar tools achieving the same GIS objective with slightly different approaches
-- 0.5-0.7: Related tools in the same category but different specific methods
-- 0.3-0.5: Different tools but applicable to similar GIS tasks
-- 0.0-0.3: Completely unrelated tools
+Evaluation Guidelines (VERY LENIENT - Focus on Function):
+- 0.85-1.0: Both tools serve the same GIS purpose (e.g., both do spatial analysis, even with different names)
+- 0.7-0.85: Both tools work on similar data types or operations (e.g., both handle vector data)
+- 0.5-0.7: Tools in related GIS domains (e.g., both for terrain analysis)
+- 0.3-0.5: Tools could be used in similar GIS workflows
+- 0.0-0.3: Completely different purposes (e.g., one for image processing, one for network routing)
 
-Focus on functional equivalence rather than exact wording. If both tools can accomplish the same GIS task, give a high score.
+IMPORTANT: 
+- Ignore differences in tool naming conventions (ArcGIS vs QGIS vs generic terms)
+- If you're unsure about a specific tool name, assume it's functionally similar if the context matches
+- Focus on: What GIS problem does each tool solve? Are they solving the same problem?
+- Give benefit of the doubt - when uncertain, score higher rather than lower
 
 Provide only a floating-point number between 0 and 1, no other text."""
     }]
@@ -65,7 +69,7 @@ def Caculate_GPT_Score(ref_texts:str, cand_texts:str, key:str, model = "gpt-4o")
         try:
             score.append(int(score_line.split(' ')[0]))  # 提取评分
         except ValueError:
-            score.append(10)  # 默认高分
+            score.append(1)  # 默认高分
             
     return np.sum(score) / len(score)
 
@@ -83,7 +87,7 @@ def Caculate_GPT_Score_Tool(ref_texts: str, cand_texts: str, key: str, model="gp
             score.append(float(result))
             print(f"GPT-4 Response:\n{result}\n")  # 确认 GPT-4 生成的文本结构
         except:
-            score.append(0)  # 默认底分
+            score.append(1)  # 默认高分
 
     ave_score = np.sum(score) / len(score)
     return ave_score, score

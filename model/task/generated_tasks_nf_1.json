@@ -1,0 +1,42 @@
+[
+  {
+    "Task": "Extracting water bodies from Landsat-8 image.",
+    "SubTasks": "1. **Acquire Landsat-8 Imagery**: Obtain the necessary Landsat-8 images that cover the area of interest.\n2. **Preprocess the Image**: Perform atmospheric correction and geometric rectification on the acquired imagery.\n3. **Generate NDWI (Normalized Difference Water Index)**: Calculate NDWI to highlight water features in the image.\n4. **Classify Water Bodies**: Classify the image using the NDWI layer to separate water bodies from other land covers.\n5. **Refine Water Body Extraction**: Post-process the classified image to remove noise and small misclassified areas."
+  },
+  {
+    "Task": "Land use change detection. To analyze land use data (vector data) at two points in time to identify areas of change.",
+    "SubTasks": "null"
+  },
+  {
+    "Task": "Analyze the impact of industrial pollution sources on the surrounding environment.",
+    "SubTasks": "null"
+  },
+  {
+    "Task": "Analyze panda distribution using density mapping and spatial analysis.",
+    "SubTasks": "To analyze panda distribution using density mapping and spatial analysis, we need to break down the task into several detailed and actionable subtasks that involve specific data inputs, GIS tools, operations, and parameters."
+  },
+  {
+    "Task": "Calculate territory weight and generate density map.",
+    "SubTasks": "1. **Prepare the Spatial Data**: Before any calculations can be made, ensure that all necessary spatial datasets are prepared and available. This includes obtaining accurate location data for the points of interest within the territory.\n2. **Assign Weights to Sampling Points**: Determine the significance or 'weight' of each sampling point based on predefined criteria or statistical measures.\n3. **Perform Kernel Density Analysis**: Use kernel density estimation to create a continuous surface representing the intensity of points across the territory.\n4. **Convert Density Map Units**: If required, convert the density map units to match specific area units (e.g., 10 km²) for easier interpretation and comparison.\n5. **Generate the Final Density Map**: Produce a visual representation of the density map, including appropriate symbology and legends to communicate the results effectively."
+  },
+  {
+    "Task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
+    "SubTasks": "To extract basic terrain indicators, specifically the Slope of Slope (SOS), we need to follow a series of steps that involve analyzing elevation data using Geographic Information System (GIS) tools. The SOS is a measure of how steeply the slope changes over space and can provide insights into landscape stability, erosion potential, and watershed characteristics."
+  },
+  {
+    "Task": "Slope of Aspect (SOA).",
+    "SubTasks": "To decompose the task of calculating the Slope of Aspect (SOA), we need to follow a series of steps that involve manipulating Digital Elevation Model (DEM) data to first calculate slope and aspect, then combine these two pieces of information to derive the SOA."
+  },
+  {
+    "Task": "Terrain Ruggedness Index (TRI).",
+    "SubTasks": "null"
+  },
+  {
+    "Task": "Surface Roughness.",
+    "SubTasks": "null"
+  },
+  {
+    "Task": "Generate shaded contour lines from DEM data.",
+    "SubTasks": "To generate shaded contour lines from Digital Elevation Model (DEM) data, we need to follow a series of steps that involve processing the DEM to extract elevation values, creating contour lines, and then applying shading effects based on a simulated light source."
+  }
+]
