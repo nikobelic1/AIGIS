@@ -1,42 +1,42 @@
 [
   {
     "Task": "Extracting water bodies from Landsat-8 image.",
-    "SubTasks": "1.Extract water bodies from Landsat-8 image. \n2.Apply water index to Landsat-8 imagery. \n3.Classify water bodies using machine learning. \n4.Vectorize water bodies for detailed mapping. \n5.Validate water body extraction with ground truth data. \n6.Filter out non-water features from the classification. \n7.Estimate the surface area of water bodies. "
+    "SubTasks": "1.Identify water bodies from Landsat-8 image. \n2.Filter out non-water features from the extracted data. \n3.Verify extracted water bodies using ground truth data."
   },
   {
     "Task": "Land use change detection. To analyze land use data (vector data) at two points in time to identify areas of change.",
-    "SubTasks": "1.Compare land use raster layers from two different years. \n 2.Identify areas with significant land use changes. \n 3.Classify and map the identified land use changes. \n 4.Analyze the impact of land use changes on local communities. \n 5.Generate a report summarizing the land use change findings."
+    "SubTasks": "1.Gather satellite imagery for different time periods. \n2.Classify the land use for each time period. \n3.Compare the classified land use data to identify changes."
   },
   {
     "Task": "Analyze the impact of industrial pollution sources on the surrounding environment.",
-    "SubTasks": "1.Collect emissions data from industrial sources. \n 2.Map the emissions data to their respective locations. \n 3.Analyze the dispersion patterns of pollutants. \n 4.Assess the impact on air quality in surrounding areas. \n 5.Develop mitigation strategies for identified pollution hotspots. "
+    "SubTasks": "1.Collect water quality data from industrial areas. \n2.Analyze the impact of pollution on aquatic ecosystems. \n3.Propose pollution reduction strategies."
   },
   {
     "Task": "Analyze panda distribution using density mapping and spatial analysis.",
-    "SubTasks": "1.Set analysis environment and workspace for panda distribution study. \n 2.Load panda activity footprint data layer. \n 3.Generate territory range using Euclidean allocation for panda habitat. \n 4.Calculate area for each panda territory. \n 5.Join panda activity data with territory range data."
+    "SubTasks": "1.Load panda activity footprint data layer. \n2.Generate territory range using Euclidean allocation. \n3.Calculate area for each territory. \n4.Join panda activity data with territory range data."
   },
   {
     "Task": "Calculate territory weight and generate density map.",
-    "SubTasks": "1.Calculate weight for each sampling point. \n 2.Perform kernel density analysis. \n 3.Convert density map units to 10 km². \n 4.Visualize density map in GIS software. \n 5.Validate density map accuracy. "
+    "SubTasks": "1.Calculate weight for each sampling point in region A. \n2.Perform kernel density analysis on region A. \n3.Convert density map units to 10 km² for region A."
   },
   {
     "Task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
-    "SubTasks": "1.Select DEM layer, use Slope tool to extract slope data layer, name it 'Slope'. \n 2.Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'. \n 3.Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer. \n 4.Use Aspect tool on inverted DEM layer to extract aspect values. \n 5.Calculate SOA for inverted DEM, name it 'SOA2'. \n 6.Calculate SOA for original DEM, name it 'SOA1'. \n 7.Use Raster calculator with formula ( ([SOA1]+[SOA2])/2 - Abs([SOA1]-[SOA2]) ) to get corrected SOA. \n 8.Use Neighborhood"
+    "SubTasks": "1.Extract mean elevation layer using Neighborhood Analysis tool. \n2.Extract standard deviation layer using Neighborhood Analysis tool. \n3.Calculate slope gradient index using Raster calculator."
   },
   {
     "Task": "Slope of Aspect (SOA).",
-    "SubTasks": "1.Find the maximum elevation value H in the DEM. \n 2.Invert the DEM using the formula (H-DEM). \n 3.Extract aspect values from the inverted DEM. \n 4.Calculate the Slope of Aspect for the inverted DEM. \n 5.Calculate the Slope of Aspect for the original DEM. \n 6.Correct the Slope of Aspect using the formula ( ([SOA1]+[SOA2])/2 - Abs([SOA1]-[SOA2]) )."
+    "SubTasks": "1. Find maximum elevation value H in the new DEM file. \n2.Use Raster calculator with formula (H-DEM) to get inverted DEM layer. \n3.Apply Aspect tool on the inverted DEM layer to extract aspect values. \n4.Calculate SOA for the inverted DEM, name it 'SOA2'. \n5.Calculate SOA for the original DEM, name it 'SOA1'."
   },
   {
     "Task": "Terrain Ruggedness Index (TRI).",
-    "SubTasks": "1.Select DEM layer, use Slope tool to calculate slope. \n 2.Classify slope into different categories based on the slope values. \n 3.Visualize slope categories using color coding in a map. \n 4.Generate a report summarizing the slope distribution. \n 5.Identify areas with high risk of landslides based on slope analysis. "
+    "SubTasks": "1.Create a topographic position index raster. \n2.Calculate the TRI using the elevation and topographic position data. \n3.Interpret the TRI raster to identify areas of high erosion risk."
   },
   {
     "Task": "Surface Roughness.",
-    "SubTasks": "1.Use the Roughness tool with a 3x3 neighborhood on the 'Terrain' raster to calculate surface roughness. \n 2.Use the Mapping tool to visualize the surface roughness index on a map. \n 3.Use the Analysis tool to identify areas of high surface roughness. \n 4.Use the Classification tool to categorize surface roughness levels. \n 5.Use the Export tool to save the roughness index layer. "
+    "SubTasks": "1.Select terrain layer, use Surface Roughness Calculation tool to determine surface roughness. \n2.Select 'SRI' layer, use Roughness Mapping tool to visualize surface roughness variations."
   },
   {
     "Task": "Generate shaded contour lines from DEM data.",
-    "SubTasks": "1.Load the DEM layer.\n2.Extract aspect from DEM.\n3.Classify aspect into shaded and non-shaded areas.\n4.Generate contour lines from shaded aspect raster.\n5.Generate shaded contour lines by overlaying aspect with contour lines."
+    "SubTasks": "1.Load the DEM layer. \n2.Extract aspect from DEM. \n3.Classify aspect into shaded and non-shaded areas based on light direction. \n4.Overlay shaded aspect with contour lines to generate shaded contour lines."
   }
 ]

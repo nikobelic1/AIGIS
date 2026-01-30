@@ -1,9 +1,10 @@
 from pymilvus import MilvusClient, DataType, Function, FunctionType
 from pymilvus import AnnSearchRequest
 from openai import OpenAI
+from sentence_transformers import CrossEncoder
 import json
 
-# 混合搜索
+# 混合搜索 + BGE 重排序
 # 1、大模型初始化
 openai_client = OpenAI(
 	base_url="https://yunwu.ai/v1",
@@ -24,7 +25,14 @@ def emb_text(text):
         .embedding
     )
 
-# 4、混合搜索
+# 4、BGE Reranker
+bge_reranker = CrossEncoder(
+    'BAAI/bge-reranker-v2-m3',
+    max_length=512,
+    device='cuda:3'
+)
+
+# 5、混合搜索
 question = "Clip pollution data to the boundaries of a watershed to assess the environmental impact of industrial activity on aquatic ecosystems."
 # 定义第一个搜索参数 基本 ANN 搜索请求
 search_param_1 = {
@@ -76,47 +84,70 @@ WeightRanker = Function(
         "norm_score": True
     }
 )
-# 执行混合搜索
+# 执行混合搜索（召回更多候选）
 res = client.hybrid_search(
     collection_name="toolRAG_collection",
     reqs=[request_1, request_2, request_3],
     ranker=RRFRanker,
     # ranker=WeightRanker,
-    limit=5,  # 先取更多结果，rerank 后再筛选
+    limit=10,  # 召回10个候选，BGE重排序后取top-3
     output_fields=["Subtask", "Tool", "Content"]
 )
 
-# 可选：二次重排序（使用 BGE reranker 或其他）
-# 如果不需要额外提升精度，可以跳过这一步
-def rerank_with_bge(query, search_results, top_k=2):
-    """
-    使用 BGE reranker 对结果重排序（需要先安装模型）
-    pip install FlagEmbedding
-    """
-    try:
-        from FlagEmbedding import FlagReranker
-        
-        # 初始化 reranker（只需初始化一次，建议放在全局）
-        reranker = FlagReranker('BAAI/bge-reranker-large', use_fp16=True)
-        
-        # 准备候选文本
-        candidates = [item['entity']['Content'] for item in search_results[0]]
-        
-        # 计算相关性分数
-        scores = reranker.compute_score([[query, cand] for cand in candidates])
-        
-        # 重排序
-        ranked_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)
-        reranked_results = [[search_results[0][i] for i in ranked_indices[:top_k]]]
-        
-        print(f"✅ Reranker 完成，返回 top {top_k} 结果")
-        return reranked_results
-        
-    except ImportError:
-        print("⚠️ 未安装 FlagEmbedding，跳过 rerank")
-        return search_results
+print(f"🔍 混合搜索召回 {len(res[0])} 条结果\n")
 
-# 如果需要更高精度，取消下面注释
-# res = rerank_with_bge(question, res, top_k=2)
+# 显示初步召回结果
+print("📊 初步召回结果（RRF融合后）:")
+for idx, item in enumerate(res[0][:5], 1):
+    tool = item['entity']['Tool'][:60] + '...' if len(item['entity']['Tool']) > 60 else item['entity']['Tool']
+    print(f"  {idx}. [融合分数: {item['distance']:.4f}] {tool}")
 
-print(f"res:{res}")
+# 6、BGE重排序：基于Content字段
+print("\n🔄 使用重排序...")
+documents = [item['entity']['Content'] for item in res[0]]
+query_document_pairs = [[question, doc] for doc in documents]
+
+rerank_scores = bge_reranker.predict(query_document_pairs)
+
+# 重排序并取top-3
+top_k = 3
+ranked_indices = sorted(
+    range(len(rerank_scores)), 
+    key=lambda i: rerank_scores[i], 
+    reverse=True
+)[:top_k]
+
+final_results = []
+for rank, idx in enumerate(ranked_indices, 1):
+    original_item = res[0][idx]
+    final_results.append({
+        "rank": rank,
+        "rerank_score": float(rerank_scores[idx]),  # BGE重排序分数
+        "hybrid_score": original_item['distance'],  # 混合搜索原始分数
+        "tool": original_item['entity']['Tool'],
+        "subtask": original_item['entity']['Subtask'],
+        "content": original_item['entity']['Content']
+    })
+
+print("=" * 80)
+print("🏆 最终结果 (混合搜索 + BGE重排序):")
+print("=" * 80)
+for item in final_results:
+    print(f"\n【排名 {item['rank']}】")
+    print(f"  📊 BGE重排序分数: {item['rerank_score']:.6f}  |  混合搜索分数: {item['hybrid_score']:.4f}")
+    print(f"  🔧 工具: {item['tool'][:80]}...")
+    print(f"  📌 子任务: {item['subtask'][:100]}...")
+
+# 保存结果
+output_file = "hybrid_search_results_with_rerank.json"
+with open(output_file, 'w', encoding='utf-8') as f:
+    json.dump(final_results, f, indent=2, ensure_ascii=False)
+print(f"\n💾 完整结果已保存到 {output_file}")
+
+# 提取工具列表（供下游使用）
+print("\n" + "=" * 80)
+print("📋 推荐工具列表（供下游使用）:")
+print("=" * 80)
+for idx, item in enumerate(final_results, 1):
+    print(f"\n[推荐 {idx}]")
+    print(f"Tool: {item['tool']}")

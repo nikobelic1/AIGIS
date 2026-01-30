@@ -2,7 +2,7 @@
 
 from pymilvus import MilvusClient
 from openai import OpenAI
-from pymilvus.model.reranker import BGERerankFunction
+from sentence_transformers import CrossEncoder
 import json
 
 # 1、大模型初始化
@@ -26,9 +26,10 @@ def emb_text(text):
     )
 
 # 4、BGE Reranker
-bge_reranker = BGERerankFunction(
-    model_name="BAAI/bge-reranker-v2-m3", 
-    device='cuda:3'  
+bge_reranker = CrossEncoder(
+    'BAAI/bge-reranker-v2-m3',
+    max_length=512,
+    device='cuda:3'
 )
 
 
