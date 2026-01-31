@@ -1,34 +1,76 @@
 from pymilvus import MilvusClient, AnnSearchRequest, Function, FunctionType
 from openai import OpenAI
+from sentence_transformers import CrossEncoder
+
+# 全局初始化BGE Reranker（避免重复加载）
+try:
+    bge_reranker = CrossEncoder('BAAI/bge-reranker-v2-m3', max_length=512, device='cuda:3')
+    BGE_AVAILABLE = True
+except Exception as e:
+    print(f"⚠️ BGE Reranker加载失败: {e}，将使用基础检索")
+    BGE_AVAILABLE = False
 
 def get_rag_examples_task(question):
-    """使用全局client的RAG检索"""
+    """
+    使用混合搜索 + BGE重排序检索任务示例（返回top-1）
+    Mixed search with BGE reranking for task examples (returns top-1)
+    """
     openai_client = OpenAI(
         base_url="https://yunwu.ai/v1",
         api_key="sk-wRkSoTxmFWoovIFyZHPxQOoqI1cYBTnVr6nUwHHRKXCWm4ZZ"
     )
     client = MilvusClient(uri="http://localhost:19530", db_name="taskRAG")
     
-    embedding = openai_client.embeddings.create(
-        input=question, model="text-embedding-3-small"
-    ).data[0].embedding
+    def emb_text(text):
+        return openai_client.embeddings.create(
+            input=text, model="text-embedding-3-small"
+        ).data[0].embedding
+    
+    # 混合搜索：Task_dense向量检索 (召回更多候选，然后重排序)
+    embedding = emb_text(question)
     
     res = client.search(
         collection_name="taskRAG_collection",
         anns_field="Task_dense",
         data=[embedding],
-        limit=3,
+        limit=10,  # 召回10个候选
         search_params={"metric_type": "COSINE"},
-        output_fields=["Task", "SubTasks"]
+        output_fields=["Task", "SubTasks", "Content"]
     )
- 
-    examples = []
-    for item in res[0]:
-        examples.append(f"Example Solution: {item['entity']['SubTasks']}")
-    return "\n\n".join(examples)
+    
+    if not res or not res[0]:
+        return "No relevant examples found."
+    
+    # 如果BGE可用，进行重排序
+    if BGE_AVAILABLE and len(res[0]) > 1:
+        try:
+            # 基于Content字段重排序
+            candidates = [item['entity']['Content'] for item in res[0]]
+            query_pairs = [[question, cand] for cand in candidates]
+            scores = bge_reranker.predict(query_pairs)
+            
+            # 取top-1
+            top_idx = max(range(len(scores)), key=lambda i: scores[i])
+            top_item = res[0][top_idx]
+            score = scores[top_idx]
+            
+            # 格式化返回（只返回1个例子）
+            example = f"Example Solution (Relevance: {score:.4f}):\n{top_item['entity']['SubTasks']}"
+            return example
+            
+        except Exception as e:
+            print(f"⚠️ BGE重排序失败: {e}，使用原始结果")
+    
+    # 备用：返回原始top-1
+    top_item = res[0][0]
+    example = f"Example Solution:\n{top_item['entity']['SubTasks']}"
+    return example
 
 def get_rag_examples_tool(subtask):
-    """使用混合搜索检索相关工具例子"""
+    """
+    使用混合搜索 + BGE重排序检索工具示例（返回top-1）
+    Mixed search with BGE reranking for tool examples (returns top-1)
+    """
     
     # 1、大模型初始化
     openai_client = OpenAI(
@@ -50,27 +92,27 @@ def get_rag_examples_tool(subtask):
             .embedding
         )
 
-    # 4、混合搜索参数设置
-    # 基本 ANN 搜索请求（语义相似性）
+    # 4、混合搜索参数设置（增加召回量用于重排序）
+    # Content字段的dense向量检索
     search_param_1 = {
         "data": [emb_text(subtask)],
-        "anns_field": "Subtask_dense",
+        "anns_field": "Content_dense",
         "param": {"nprobe": 10, "metric_type": "COSINE"},
-        "limit": 3,
+        "limit": 10,  # 召回10个
     }
-    # 全文搜索请求 - 工具名称
+    # 工具名称的sparse检索
     search_param_2 = {
         "data": [subtask],
         "anns_field": "Tool_sparse",
         "param": {"drop_ratio_search": 0.2},
-        "limit": 3
+        "limit": 10
     }
-    # 基本 ANN 搜索请求（语义相似性）
+    # Subtask字段的sparse检索
     search_param_3 = {
-        "data": [emb_text(subtask)],
-        "anns_field": "Tool_description_dense",
-        "param": {"nprobe": 10, "metric_type": "COSINE"},
-        "limit": 3,
+        "data": [subtask],
+        "anns_field": "Subtask_sparse",
+        "param": {"drop_ratio_search": 0.2},
+        "limit": 10
     }
 
     # 创建搜索请求
@@ -94,18 +136,47 @@ def get_rag_examples_tool(subtask):
         collection_name="toolRAG_collection",
         reqs=[request_1, request_2, request_3],
         ranker=RRFRanker,
-        limit=3,
-        output_fields=["Subtask", "Tool", "Tool_description"]
+        limit=10,  # 召回10个候选
+        output_fields=["Subtask", "Tool", "Tool_description", "Content"]
     )
-
-    # 格式化检索结果
-    examples = []
-    for item in res[0]:
-        entity = item['entity']
-        example = f"Subtask: {entity['Subtask']}\nTool: {entity['Tool']}\nDescription: {entity['Tool_description']}\n"
-        examples.append(example)
     
-    return "\n\n".join(examples)
+    if not res or not res[0]:
+        return "No relevant tool examples found."
+    
+    # 如果BGE可用，进行重排序
+    if BGE_AVAILABLE and len(res[0]) > 1:
+        try:
+            # 基于Content字段重排序
+            candidates = [item['entity']['Content'] for item in res[0]]
+            query_pairs = [[subtask, cand] for cand in candidates]
+            scores = bge_reranker.predict(query_pairs)
+            
+            # 取top-1
+            top_idx = max(range(len(scores)), key=lambda i: scores[i])
+            top_item = res[0][top_idx]
+            score = scores[top_idx]
+            entity = top_item['entity']
+            
+            # 格式化返回（只返回1个例子）
+            example = (
+                f"Tool: {entity['Tool']} (Relevance: {score:.4f})\n"
+                f"Description: {entity['Tool_description']}\n"
+                f"Application: {entity['Subtask']}"
+            )
+            return example
+            
+        except Exception as e:
+            print(f"⚠️ BGE重排序失败: {e}，使用RRF结果")
+    
+    # 备用：返回RRF top-1
+    top_item = res[0][0]
+    entity = top_item['entity']
+    example = (
+        f"Tool: {entity['Tool']}\n"
+        f"Description: {entity['Tool_description']}\n"
+        f"Application: {entity['Subtask']}"
+    )
+    return example
 
 if __name__ == "__main__":
     # 测试任务RAG检索

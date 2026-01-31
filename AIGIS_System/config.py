@@ -31,6 +31,8 @@ DECOMPOSITION_CONFIG = {
     "max_optimization_iterations": 3,  # 最大自动优化迭代次数
     "optimization_target_score": 0.65,  # 优化目标分数
     "max_feedback_iterations": 5,  # 人工反馈最大轮次
+    "max_evaluation_retries": 3,  # 模型评估最大重试次数
+    "min_acceptable_evaluation_score": 0.3,  # 评估最小可接受分数（低于此值会重试）
 }
 
 # ==================== LangGraph多智能体配置 ====================
@@ -72,7 +74,7 @@ JSON Response:""",
 
     "level2_decompose": """You are a professional GIS task decomposition expert. 
 
-Task: Break down the following subtask into specific operational steps.
+Task: Break down the following subtask into 2-3 specific operational steps (NO MORE THAN 3).
 
 Parent Task: {parent_task}
 Current Subtask: {current_task}
@@ -80,9 +82,14 @@ Current Subtask: {current_task}
 Reference Examples:
 {examples}
 
-ALWAYS provide 2-3 operational steps, even for simple tasks. Make each step specific and actionable.
+CRITICAL RULES:
+1. Generate EXACTLY 2-3 steps (NOT MORE)
+2. Each step must be ONE clear action
+3. Keep descriptions concise (under 100 characters per step)
+4. NO long explanations or extra analysis
+5. Output ONLY JSON - no other text
 
-Output ONLY this JSON format (no other text):
+Required JSON format:
 {{
   "need_further_decompose": true,
   "subtasks": [

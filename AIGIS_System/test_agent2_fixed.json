@@ -1,72 +1,62 @@
 {
-  "original_task": "Extract basic terrain slope",
+  "original_task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
   "level1_subtasks": [
     {
       "id": 1,
-      "description": "Extract DEM layer slope data"
+      "description": "Calculate mean value layer using neighborhood analysis with circle neighborhood type and size 9x9."
     },
     {
       "id": 2,
-      "description": "Calculate slope of slope layer"
+      "description": "Calculate standard deviation layer using neighborhood analysis with circle neighborhood type and size 9x9."
     },
     {
       "id": 3,
-      "description": "Find maximum elevation value in DEM"
+      "description": "Calculate slope gradient index layer using raster calculator with formula [mean value layer] / [standard deviation layer]."
     }
   ],
   "level2_subtasks": {
-    "1": [
+    "3": [
       {
-        "id": 1,
-        "description": "Load the DEM layer."
-      },
-      {
-        "id": 2,
-        "description": "Compute slope using the DEM."
-      },
-      {
-        "id": 3,
-        "description": "Classify slopes based on degrees."
+        "need_further_decompose": true,
+        "subtasks": [
+          {
+            "id": 1,
+            "description": "Use Neighborhood Analysis tool, set statistics type to 'Mean' and neighborhood type to 'Circle', size 9x9 to get mean value layer 'C'."
+          },
+          {
+            "id": 2,
+            "description": "Repeat step 1, set statistics type to 'Standard Deviation' to get standard deviation layer 'D'."
+          },
+          {
+            "id": 3,
+            "description": "Use Raster calculator with formula [C] / [D] to get slope gradient index layer."
+          }
+        ]
       }
-    ],
-    "2": [
-      {
-        "id": 1,
-        "description": "Use the Slope tool, set algorithm to 'Horn' and z factor to 1."
-      },
-      {
-        "id": 2,
-        "description": "Save output as slope gradient layer."
-      }
-    ],
-    "3": []
+    ]
   },
   "evaluation": {
-    "level1_score": 0.8999999999999999,
+    "level1_score": 0.94,
     "decomposable_tasks": [
-      {
-        "index": 0,
-        "task_id": 1,
-        "description": "Extract DEM layer slope data"
-      },
-      {
-        "index": 1,
-        "task_id": 2,
-        "description": "Calculate slope of slope layer"
-      },
       {
         "index": 2,
         "task_id": 3,
-        "description": "Find maximum elevation value in DEM"
+        "description": "Calculate slope gradient index layer using raster calculator with formula [mean value layer] / [standard deviation layer].",
+        "reason": "Multi-step process",
+        "confidence": 0.9
       }
-    ]
+    ],
+    "level2_scores": {
+      "3": 0.9
+    },
+    "level2_avg_score": 0.9
   },
   "optimization_stats": {
     "level1_iterations": 1,
     "level1_target_score": 0.65,
     "level2_threshold": 0.6,
     "total_level1_tasks": 3,
-    "total_level2_tasks": 5
+    "total_level2_tasks": 1
   },
-  "timestamp": "2026-01-28T20:27:35.683575"
+  "timestamp": "2026-01-31T15:04:26.881443"
 }

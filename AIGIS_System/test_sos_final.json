@@ -3,72 +3,79 @@
   "level1_subtasks": [
     {
       "id": 1,
-      "description": "Extract DEM layer, use Slope tool to extract slope data layer, name it 'Slope'."
+      "description": "Extract elevation deviation layer using standard deviation with circle neighborhood, size 5x5."
     },
     {
       "id": 2,
-      "description": "Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'."
+      "description": "Extract elevation deviation layer using standard deviation with square neighborhood, size 9x9."
     },
     {
       "id": 3,
-      "description": "Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer."
+      "description": "Calculate elevation deviation product layer using Raster calculator with formula [C] * [D]."
     }
   ],
   "level2_subtasks": {
     "1": [
       {
         "id": 1,
-        "description": "Extract DEM layer from the dataset."
+        "description": "Extract elevation deviation layer using standard deviation with circle neighborhood, size 5x5."
       },
       {
         "id": 2,
-        "description": "Use Slope tool to extract slope data layer from DEM."
+        "description": "Extract elevation deviation layer using standard deviation with square neighborhood, size 9x9."
       },
       {
         "id": 3,
-        "description": "Name the extracted slope layer 'SOS'."
+        "description": "Use Raster calculator with formula [C] * [D] to get elevation deviation product layer."
       }
     ],
-    "2": [
-      {
-        "id": 1,
-        "description": "Select 'Slope' layer as input for the Slope tool."
-      },
-      {
-        "id": 2,
-        "description": "Use Slope tool again to extract slope of the slope, name it 'SOS'."
-      }
-    ],
+    "2": [],
     "3": [
       {
         "id": 1,
-        "description": "Find maximum elevation value H in DEM"
+        "description": "Use Neighborhood Analysis tool, set statistics type to 'Standard Deviation' and neighborhood type to 'Circle', radius 5 to get elevation deviation layer 'C'."
       },
       {
         "id": 2,
-        "description": "Use Raster calculator with formula (H-DEM) to get inverted DEM layer"
+        "description": "Repeat step 1, set neighborhood type to 'Square', size 9x9 to get another elevation deviation layer 'D'."
+      },
+      {
+        "id": 3,
+        "description": "Use Raster calculator with formula [C] * [D] to get elevation deviation product layer."
       }
     ]
   },
   "evaluation": {
-    "level1_score": 0.8999999999999999,
+    "level1_score": 0.88,
     "decomposable_tasks": [
       {
         "index": 0,
         "task_id": 1,
-        "description": "Extract DEM layer, use Slope tool to extract slope data layer, name it 'Slope'."
+        "description": "Extract elevation deviation layer using standard deviation with circle neighborhood, size 5x5."
       },
       {
         "index": 1,
         "task_id": 2,
-        "description": "Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'."
+        "description": "Extract elevation deviation layer using standard deviation with square neighborhood, size 9x9."
       },
       {
         "index": 2,
         "task_id": 3,
-        "description": "Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer."
+        "description": "Calculate elevation deviation product layer using Raster calculator with formula [C] * [D]."
       }
-    ]
+    ],
+    "level2_scores": {
+      "1": 0.8,
+      "3": 0.9
+    },
+    "level2_avg_score": 0.8500000000000001
   },
-  "timestamp": "2026-01-28T18:53:22.913417"
+  "optimization_stats": {
+    "level1_iterations": 1,
+    "level1_target_score": 0.65,
+    "level2_threshold": 0.6,
+    "total_level1_tasks": 3,
+    "total_level2_tasks": 6
+  },
+  "timestamp": "2026-01-31T14:38:53.591262"
 }

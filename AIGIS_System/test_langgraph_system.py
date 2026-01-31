@@ -7,7 +7,7 @@ LangGraph多智能体系统 - 测试套件
 import json
 import sys
 from datetime import datetime
-from langgraph_multi_agent_system import run_multi_agent_decomposition
+from 大论文实验补齐.AIGIS_System.langgraph_multi_agent_system_agent3 import run_multi_agent_decomposition
 
 def test_basic_decomposition():
     """

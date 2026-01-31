@@ -196,36 +196,116 @@ class LocalModelManager:
             raise
 
 
-# ==================== Agent 1: Level-1 Task Decomposition (Evaluator-Optimizer) ====================
+# ==================== Agent 1: Universal Task Decomposition (Generator Only) ====================
 def level1_decompose_agent(state: AgentState, model_manager: LocalModelManager) -> AgentState:
     """
-    Agent 1: Level-1 task decomposition
-    智能体1: 一级任务分解 - 使用Evaluator-Optimizer模式，基于准确性和完整性评估
+    Agent 1: Universal task decomposition (Generator only)
+    智能体1: 通用任务分解 - 支持一级和二级分解，只负责生成，不做评估和优化
     
-    Uses Evaluator-Optimizer pattern, evaluating based on accuracy and completeness
+    Only responsible for generation, evaluation and optimization handled by Supervisor
+    Supports both level-1 and level-2 decomposition based on state
     """
     logger.info("=" * 80)
-    logger.info("🤖 Agent 1: Level-1 Task Decomposition (Evaluator-Optimizer)")
-    logger.info("=" * 80)
     
-    original_task = state["original_task"]
-    iteration = state.get("iteration_count", 0)
+    # 判断当前是一级还是二级分解
+    current_stage = state.get("next_agent", "level1_decomposer")
+    is_level2 = (current_stage == "level2_decomposer")
     
-    # Step 1: Use RAG tool to retrieve examples
-    logger.info("📚 Calling RAG tool to retrieve task examples...")
-    rag_examples = rag_retrieve_task_examples.invoke({"question": original_task})
+    if is_level2:
+        logger.info("🤖 Agent 1: Level-2 Task Decomposition (Generator)")
+        logger.info("=" * 80)
+        
+        # 二级分解：处理需要细化的一级任务
+        decomposable_tasks = state["evaluation_results"]["decomposable_tasks"]
+        level2_subtasks = {}
+        level2_iteration = state.get("level2_iteration_count", 0)
+        optimization_mode = state.get("optimization_mode", False)
+        
+        # 如果是优化模式，添加优化提示
+        optimization_hint = ""
+        if optimization_mode and level2_iteration > 0:
+            prev_scores = state.get("evaluation_results", {}).get("level2_scores", {})
+            if prev_scores:
+                optimization_hint = f"\n\n【优化要求】上一次分解的评估分数较低。请注意：\n1. 确保子任务完整覆盖父任务\n2. 子任务之间应该相互独立\n3. 保持逻辑顺序清晰\n4. 粒度适当，不要过细或过粗\n上一次分数: {prev_scores}"
+            logger.info(f"🔄 Agent1 running in optimization mode (iteration {level2_iteration})")
+        
+        for task_info in decomposable_tasks:
+            task_id = task_info["task_id"]
+            task_desc = task_info["description"]
+            
+            logger.info(f"🔄 Decomposing task: {task_id}")
+            
+            # Step 1: Use RAG tool to retrieve examples
+            logger.info("📚 Calling RAG tool for retrieval...")
+            rag_examples = rag_retrieve_task_examples.invoke({"question": task_desc})
+            
+            # Step 2: Use local model for level-2 task decomposition
+            prompt = PROMPTS.get("level2_decompose", PROMPTS["level1_decompose"]).format(
+                parent_task=state.get("original_task", ""),
+                current_task=task_desc,
+                examples=rag_examples
+            ) + optimization_hint
+            
+            # 限制生成长度，避免过度生成
+            response = model_manager.generate(prompt, max_new_tokens=300)
+            logger.info(f"📝 Agent 1 model output: {response[:300]}...")
+            
+            # Parse JSON (复用下面的解析逻辑)
+            subtasks = _parse_decomposition_json(response, task_id)
+            level2_subtasks[task_id] = subtasks
+            logger.info(f"✅ Agent 1: Generated {len(subtasks)} level-2 subtasks for {task_id}")
+        
+        # Update state
+        state["level2_subtasks"] = level2_subtasks
+        state["messages"].append(AIMessage(
+            content=f"Agent 1: Generated level-2 decomposition for {len(decomposable_tasks)} tasks"
+        ))
+        state["next_agent"] = "supervisor_level2"  # 返回 Supervisor 评估
+        
+    else:
+        logger.info("🤖 Agent 1: Level-1 Task Decomposition (Generator)")
+        logger.info("=" * 80)
+        
+        # 一级分解：处理原始任务
+        original_task = state["original_task"]
+        
+        # Step 1: Use RAG tool to retrieve examples
+        logger.info("📚 Calling RAG tool to retrieve task examples...")
+        rag_examples = rag_retrieve_task_examples.invoke({"question": original_task})
+        
+        # Step 2: Use local model for level-1 task decomposition
+        logger.info("🔄 Using local model for level-1 task decomposition...")
+        prompt = PROMPTS["level1_decompose"].format(
+            task=original_task,
+            examples=rag_examples
+        )
+        
+        response = model_manager.generate(prompt, max_new_tokens=500)
+        logger.info(f"📝 Model output: {response[:200]}...")
+        
+        # Step 3: Parse JSON result
+        level1_subtasks = _parse_decomposition_json(response, "level1")
+        
+        # Update state (no evaluation, let Supervisor handle it)
+        state["level1_subtasks"] = level1_subtasks
+        state["messages"].append(AIMessage(content=f"Agent 1: Generated {len(level1_subtasks)} level-1 subtasks"))
+        state["next_agent"] = "supervisor"  # 返回 Supervisor 进行评估
     
-    # Step 2: Use local model for level-1 task decomposition
-    logger.info("🔄 Using local model for level-1 task decomposition...")
-    prompt = PROMPTS["level1_decompose"].format(
-        task=original_task,
-        examples=rag_examples
-    )
+    return state
+
+
+def _parse_decomposition_json(response: str, context: str = "") -> List[Dict]:
+    """
+    Parse JSON from decomposition response with intelligent format detection
+    智能解析分解响应的JSON（支持数组、对象、纯文本格式）
     
-    response = model_manager.generate(prompt, max_new_tokens=500)
-    logger.info(f"📝 Model output: {response[:200]}...")
+    Args:
+        response: Model response text
+        context: Context info for logging (task_id or level)
     
-    # Step 3: Parse JSON result
+    Returns:
+        List of parsed subtasks
+    """
     try:
         # Try to extract JSON - support both object and array formats
         json_start = response.find('{')
@@ -234,7 +314,6 @@ def level1_decompose_agent(state: AgentState, model_manager: LocalModelManager) 
         # Determine which format to parse
         if array_start != -1 and (json_start == -1 or array_start < json_start):
             # Array format: [{"id": 1, ...}, {"id": 2, ...}]
-            # Find the matching closing bracket
             bracket_count = 0
             json_end = -1
             for i in range(array_start, len(response)):
@@ -248,79 +327,253 @@ def level1_decompose_agent(state: AgentState, model_manager: LocalModelManager) 
             
             if json_end > array_start:
                 json_str = response[array_start:json_end]
-                level1_subtasks = json.loads(json_str)
+                subtasks = json.loads(json_str)
+                if not isinstance(subtasks, list):
+                    subtasks = [subtasks]
+                logger.info(f"✅ Successfully parsed {len(subtasks)} subtasks (array format)")
+                return subtasks
             else:
                 raise ValueError("No matching closing bracket found")
+                
         elif json_start != -1:
             # Object format: {"subtasks": [...]}
-            json_end = response.rfind('}') + 1
+            brace_count = 0
+            json_end = json_start
+            for i in range(json_start, len(response)):
+                if response[i] == '{':
+                    brace_count += 1
+                elif response[i] == '}':
+                    brace_count -= 1
+                    if brace_count == 0:
+                        json_end = i + 1
+                        break
+            
             if json_end > json_start:
                 json_str = response[json_start:json_end]
                 result = json.loads(json_str)
-                level1_subtasks = result.get("subtasks", [])
+                # Support multiple field names
+                subtasks = result.get("subtasks") or result.get("subtask") or result.get("steps") or []
+                logger.info(f"✅ Successfully parsed {len(subtasks)} subtasks (object format)")
+                return subtasks
+            else:
+                raise ValueError("No matching closing brace found")
+        
         else:
-            raise ValueError("No valid JSON format found")
-        
-        logger.info(f"✅ Successfully parsed {len(level1_subtasks)} level-1 subtasks")
-        
+            # 备用：解析纯文本列表格式
+            logger.info("🔍 No JSON found, trying text list format")
+            import re
+            
+            # 清理多余的空白行和前缀文本
+            lines = response.strip().split('\n')
+            clean_lines = []
+            for line in lines:
+                if line.strip() and not line.strip().startswith(('Example', 'Solution', 'Output', 'Response')):
+                    clean_lines.append(line)
+            
+            cleaned_text = '\n'.join(clean_lines)
+            
+            # 匹配模式：每行一个任务项
+            pattern = r'^\s*(\d+)[\.\)]\s*(.+?)$'
+            matches = re.findall(pattern, cleaned_text, re.MULTILINE)
+            
+            if matches:
+                subtasks = [
+                    {"id": int(num), "description": desc.strip()}
+                    for num, desc in matches
+                    if desc.strip()
+                ]
+                
+                # 限制最多3个任务
+                if len(subtasks) > 3:
+                    logger.warning(f"⚠️ Parsed {len(subtasks)} subtasks, truncating to first 3")
+                    subtasks = subtasks[:3]
+                
+                logger.info(f"✅ Parsed {len(subtasks)} subtasks from text list format")
+                return subtasks
+            else:
+                logger.warning("⚠️ Failed to parse text list")
+                return []
+                
     except Exception as e:
-        logger.error(f"❌ JSON parsing failed: {e}")
-        logger.info(f"🔍 Raw response: {response[:500]}")
-        level1_subtasks = []
+        logger.error(f"❌ {context} decomposition parsing failed: {e}")
+        logger.warning(f"🔍 Raw response: {response[:500]}")
+        return []
+
+def evaluate_task_quality_by_model(subtasks: List[Dict], original_task: str, model_manager: LocalModelManager, level: str = "level1", max_retries: int = 3, min_acceptable_score: float = 0.3) -> float:
+    """
+    Evaluate task decomposition quality using model-based evaluation with retry mechanism
+    使用模型评估任务分解质量（准确性、完整性、逻辑性），支持重试机制
     
-    # Step 4: Evaluator - Evaluate accuracy and completeness
-    logger.info("📊 Evaluator: Evaluating accuracy and completeness of level-1 tasks...")
-    evaluation_score = evaluate_level1_quality(level1_subtasks, original_task)
-    logger.info(f"📈 Evaluation score: {evaluation_score:.2f}")
+    Args:
+        subtasks: List of decomposed subtasks
+        original_task: Original task description
+        model_manager: Model manager instance
+        level: "level1" or "level2" to indicate decomposition level
+        max_retries: Maximum number of evaluation attempts (default: 3)
+        min_acceptable_score: Minimum acceptable score to avoid retries (default: 0.3)
     
-    # Step 5: Optimizer - If score is insufficient, perform optimization
-    if evaluation_score < DECOMPOSITION_CONFIG["optimization_target_score"] and iteration < 2:
-        logger.warning(f"⚠️ Score {evaluation_score:.2f} below target {DECOMPOSITION_CONFIG['optimization_target_score']}")
-        logger.info("🔄 Optimizer: Entering optimization process...")
+    Returns:
+        Quality score (0-1)
+    """
+    if not subtasks:
+        return 0.0
+    
+    # Format subtasks for evaluation
+    subtasks_text = "\n".join([
+        f"{i+1}. {task.get('description', str(task))}"
+        for i, task in enumerate(subtasks)
+    ])
+    
+    all_attempts = []  # 记录所有尝试的结果
+    
+    for attempt in range(max_retries):
+        logger.info(f"🔄 Model evaluation attempt {attempt + 1}/{max_retries}...")
         
-        # Generate improvement prompt
-        improvement_prompt = f"""
-Please improve the following level-1 task decomposition. Current score: {evaluation_score:.2f}
+        # Construct evaluation prompt (add more strict requirements for retries)
+        if attempt == 0:
+            evaluation_prompt = f"""You are a professional task decomposition quality evaluator.
 
 Original Task: {original_task}
 
-Current Subtasks:
-{json.dumps(level1_subtasks, indent=2, ensure_ascii=False)}
+Decomposed Subtasks:
+{subtasks_text}
 
-Issues:
-- Completeness: Does it cover all aspects of the original task?
-- Accuracy: Are the subtasks correctly defined?
-- Independence: Are subtasks independent enough?
+Please evaluate the decomposition quality based on these criteria:
+1. **Completeness** (0-1): Do subtasks cover all aspects of the original task?
+2. **Accuracy** (0-1): Are subtasks correctly defined and relevant?
+3. **Logical Order** (0-1): Are subtasks in proper execution sequence?
+4. **Granularity** (0-1): Is the detail level appropriate for {level}?
+5. **Independence** (0-1): Are subtasks reasonably independent?
 
-Please output improved subtasks in JSON format.
-"""
-        
-        improved_response = model_manager.generate(improvement_prompt, max_new_tokens=500)
+Output ONLY a JSON object with scores:
+{{"completeness": <score>, "accuracy": <score>, "logical_order": <score>, "granularity": <score>, "independence": <score>, "total_score": <average>}}
+
+JSON:"""
+        else:
+            # 重试时添加更明确的指导
+            evaluation_prompt = f"""You are a professional task decomposition quality evaluator. This is evaluation attempt {attempt + 1}.
+
+Original Task: {original_task}
+
+Decomposed Subtasks:
+{subtasks_text}
+
+IMPORTANT: Be strict and objective in your evaluation. 
+
+Evaluate based on these criteria (0-1 score for each):
+1. **Completeness**: Do subtasks cover ALL aspects of the original task?
+2. **Accuracy**: Are subtasks correctly defined and directly relevant?
+3. **Logical Order**: Are subtasks in proper execution sequence?
+4. **Granularity**: Is the detail level appropriate for {level}?
+5. **Independence**: Are subtasks reasonably independent?
+
+Calculate total_score as the average of the 5 criteria.
+
+Output ONLY valid JSON (no extra text):
+{{"completeness": <0-1>, "accuracy": <0-1>, "logical_order": <0-1>, "granularity": <0-1>, "independence": <0-1>, "total_score": <average>}}
+
+JSON:"""
         
         try:
-            json_start = improved_response.find('{')
-            json_end = improved_response.rfind('}') + 1
-            if json_start != -1:
-                improved_result = json.loads(improved_response[json_start:json_end])
-                level1_subtasks = improved_result.get("subtasks", level1_subtasks)
-                logger.info("✅ Optimization completed")
-        except:
-            logger.warning("⚠️ Optimization failed, using original result")
+            response = model_manager.generate(evaluation_prompt, max_new_tokens=200)
+            logger.info(f"📊 Attempt {attempt + 1} response: {response[:150]}...")
+            
+            # 智能JSON提取：清理后缀噪声
+            # 常见模式: {...} ## Response: xxx 或 {...}\n\n[...] 等
+            cleaned_response = response
+            
+            # 移除常见的后缀模式
+            for suffix in ['##', '\n\n[', '\n\n**', '<|end|>', '<|eot_id|>', '[/INST]']:
+                if suffix in cleaned_response:
+                    cleaned_response = cleaned_response.split(suffix)[0]
+            
+            # Parse JSON
+            json_start = cleaned_response.find('{')
+            json_end = cleaned_response.rfind('}') + 1
+            
+            if json_start != -1 and json_end > json_start:
+                json_str = cleaned_response[json_start:json_end]
+                
+                # 尝试解析
+                try:
+                    eval_result = json.loads(json_str)
+                except json.JSONDecodeError as e:
+                    # 如果有多个JSON对象，只取第一个
+                    if json_str.count('{') > 1:
+                        brace_count = 0
+                        first_end = json_start
+                        for i, char in enumerate(json_str):
+                            if char == '{':
+                                brace_count += 1
+                            elif char == '}':
+                                brace_count -= 1
+                                if brace_count == 0:
+                                    first_end = i + 1
+                                    break
+                        eval_result = json.loads(json_str[:first_end])
+                    else:
+                        raise e
+                
+                total_score = float(eval_result.get("total_score", 0.0))
+                
+                # 验证分数范围
+                if not (0 <= total_score <= 1):
+                    logger.warning(f"⚠️ Invalid score {total_score}, normalizing to [0,1]")
+                    total_score = max(0.0, min(1.0, total_score))
+                
+                attempt_result = {
+                    "attempt": attempt + 1,
+                    "total_score": total_score,
+                    "details": eval_result
+                }
+                all_attempts.append(attempt_result)
+                
+                logger.info(f"✅ Attempt {attempt + 1} evaluation completed:")
+                logger.info(f"   - Completeness: {eval_result.get('completeness', 0):.2f}")
+                logger.info(f"   - Accuracy: {eval_result.get('accuracy', 0):.2f}")
+                logger.info(f"   - Logical Order: {eval_result.get('logical_order', 0):.2f}")
+                logger.info(f"   - Granularity: {eval_result.get('granularity', 0):.2f}")
+                logger.info(f"   - Independence: {eval_result.get('independence', 0):.2f}")
+                logger.info(f"   - Total Score: {total_score:.2f}")
+                
+                # 如果分数可接受，直接返回
+                if total_score >= min_acceptable_score:
+                    logger.info(f"✅ Score {total_score:.2f} is acceptable (>= {min_acceptable_score}), using this result")
+                    return total_score
+                else:
+                    logger.warning(f"⚠️ Score {total_score:.2f} below acceptable threshold {min_acceptable_score}, will retry if attempts remain")
+            else:
+                logger.warning(f"⚠️ Attempt {attempt + 1}: Failed to parse JSON response")
+                all_attempts.append({"attempt": attempt + 1, "error": "JSON parsing failed"})
+        
+        except json.JSONDecodeError as e:
+            logger.warning(f"⚠️ Attempt {attempt + 1}: JSON decode error - {e}")
+            all_attempts.append({"attempt": attempt + 1, "error": f"JSON decode error: {e}"})
+        
+        except Exception as e:
+            logger.warning(f"⚠️ Attempt {attempt + 1}: Evaluation error - {e}")
+            all_attempts.append({"attempt": attempt + 1, "error": str(e)})
     
-    # Update state
-    state["level1_subtasks"] = level1_subtasks
-    state["evaluation_results"] = {"level1_score": evaluation_score}
-    state["iteration_count"] = iteration + 1
-    state["messages"].append(AIMessage(content=f"Level-1 decomposition completed, {len(level1_subtasks)} subtasks, score: {evaluation_score:.2f}"))
-    state["next_agent"] = "granularity_evaluator"
+    # 所有尝试完成后，选择最佳结果
+    successful_attempts = [a for a in all_attempts if "total_score" in a]
     
-    return state
+    if successful_attempts:
+        # 取最高分的结果
+        best_result = max(successful_attempts, key=lambda x: x["total_score"])
+        logger.info(f"📊 Using best score from {len(successful_attempts)} successful attempts: {best_result['total_score']:.2f} (attempt {best_result['attempt']})")
+        return best_result["total_score"]
+    else:
+        # 所有尝试都失败，使用 fallback
+        logger.error(f"❌ All {max_retries} evaluation attempts failed, using fallback")
+        fallback_score = evaluate_task_quality_fallback(subtasks, original_task)
+        logger.info(f"📊 Fallback score: {fallback_score:.2f}")
+        return fallback_score
 
 
-def evaluate_level1_quality(subtasks: List[Dict], original_task: str) -> float:
+def evaluate_task_quality_fallback(subtasks: List[Dict], original_task: str) -> float:
     """
-    Evaluate the quality of level-1 task decomposition (accuracy and completeness)
-    评估一级任务分解的质量（准确性和完整性）
+    Fallback rule-based evaluation when model evaluation fails
+    当模型评估失败时的备用规则评估
     """
     if not subtasks:
         return 0.0
@@ -332,11 +585,11 @@ def evaluate_level1_quality(subtasks: List[Dict], original_task: str) -> float:
         score += 0.2
     
     # Check if each subtask has description
-    if all("description" in task for task in subtasks):
+    if all("description" in task or isinstance(task, dict) for task in subtasks):
         score += 0.2
     
     # Check if dependencies are defined
-    if any("dependencies" in task for task in subtasks):
+    if any("dependencies" in task for task in subtasks if isinstance(task, dict)):
         score += 0.1
     
     return min(score, 1.0)
@@ -380,8 +633,14 @@ def granularity_evaluator_agent(state: AgentState, model_manager: LocalModelMana
         # First, clean the response by removing common invalid patterns
         cleaned_response = response
         
-        # Remove lines with only dots/ellipsis (common model placeholder)
+        # 清理常见的前缀噪声模式
         import re
+        # 移除开头的代码块标记和前缀文本
+        for prefix in ["'''", '"""', '```json', '```', '- [Support]:', '[Support]:', 'Output:', 'Response:']:
+            if cleaned_response.strip().startswith(prefix):
+                cleaned_response = cleaned_response.strip()[len(prefix):].strip()
+        
+        # Remove lines with only dots/ellipsis (common model placeholder)
         cleaned_response = re.sub(r'^\s*\.{3,}.*?\n', '', cleaned_response, flags=re.MULTILINE)
         cleaned_response = re.sub(r'^\s*…+.*?\n', '', cleaned_response, flags=re.MULTILINE)
         
@@ -531,7 +790,7 @@ def granularity_evaluator_agent(state: AgentState, model_manager: LocalModelMana
     
     if decomposable_tasks:
         state["next_agent"] = "level2_decomposer"
-        logger.info(f"➡️ Routing to Agent 3: {len(decomposable_tasks)} tasks need level-2 decomposition")
+        logger.info(f"➡️ Routing to Agent 1 (level-2): {len(decomposable_tasks)} tasks need level-2 decomposition")
     else:
         state["next_agent"] = "finalize"
         logger.info("➡️ Routing to finalize: No tasks need further decomposition")
@@ -539,220 +798,123 @@ def granularity_evaluator_agent(state: AgentState, model_manager: LocalModelMana
     return state
 
 
-# ==================== Agent 3: Level-2 Task Decomposition (Evaluator-Optimizer) ====================
-def level2_decompose_agent(state: AgentState, model_manager: LocalModelManager) -> AgentState:
+# ==================== Supervisor Agent (Evaluator & Optimizer) ====================
+def supervisor_agent(state: AgentState, model_manager: LocalModelManager) -> AgentState:
     """
-    Agent 3: Level-2 task decomposition
-    智能体3: 二级任务分解 - 使用Evaluator-Optimizer模式，对可分的一级子任务进行二级拆分
+    Supervisor agent: Evaluates agent outputs and decides workflow
+    监管者智能体：评估智能体输出并决定工作流程
     
-    Uses Evaluator-Optimizer pattern to perform level-2 decomposition on decomposable level-1 subtasks
+    Responsibilities:
+    1. Evaluate Agent1's level-1 decomposition quality
+    2. Decide whether to re-run Agent1 or proceed to Agent2
+    3. Evaluate Agent3's level-2 decomposition quality (if applicable)
+    4. Orchestrate overall workflow
     """
     logger.info("=" * 80)
-    logger.info("🤖 Agent 3: Level-2 Task Decomposition (Evaluator-Optimizer)")
+    logger.info("👔 Supervisor: Evaluating and Coordinating Workflow")
     logger.info("=" * 80)
     
-    decomposable_tasks = state["evaluation_results"]["decomposable_tasks"]
-    level2_subtasks = {}
+    current_stage = state.get("next_agent", "level1_decomposer")
     
-    for task_info in decomposable_tasks:
-        task_id = task_info["task_id"]
-        task_desc = task_info["description"]
+    # ========== Stage 1: After Agent1 execution ==========
+    if current_stage == "supervisor" and "level1_subtasks" in state:
+        level1_subtasks = state["level1_subtasks"]
+        iteration = state.get("iteration_count", 0)
         
-        logger.info(f"🔄 Decomposing task: {task_id}")
-        
-        # Step 1: Use RAG tool to retrieve examples
-        logger.info("📚 Calling RAG tool for retrieval...")
-        rag_examples = rag_retrieve_task_examples.invoke({"question": task_desc})
-        
-        # Step 2: Use local model for level-2 task decomposition
-        prompt = PROMPTS.get("level2_decompose", PROMPTS["level1_decompose"]).format(
-            parent_task=state.get("original_task", ""),
-            current_task=task_desc,
-            examples=rag_examples
+        # Evaluate Agent1's output using model-based evaluation with retry
+        logger.info("📊 Supervisor: Evaluating Agent1's level-1 decomposition using model...")
+        evaluation_score = evaluate_task_quality_by_model(
+            level1_subtasks, 
+            state["original_task"],
+            model_manager,
+            level="level1",
+            max_retries=DECOMPOSITION_CONFIG["max_evaluation_retries"],
+            min_acceptable_score=DECOMPOSITION_CONFIG["min_acceptable_evaluation_score"]
         )
+        logger.info(f"📈 Final model evaluation score: {evaluation_score:.2f}")
         
-        response = model_manager.generate(prompt, max_new_tokens=500)
-        logger.info(f"📝 Agent 3 model output: {response[:300]}...")
+        state["evaluation_results"] = {"level1_score": evaluation_score}
         
-        # Step 3: Parse JSON with intelligent format detection
-        try:
-            # Detect array format [...] or object format {...}
-            array_start = response.find('[')
-            json_start = response.find('{')
+        # Decision: Optimize or proceed?
+        if evaluation_score < DECOMPOSITION_CONFIG["optimization_target_score"] and iteration < 2:
+            logger.warning(f"⚠️ Score {evaluation_score:.2f} below target {DECOMPOSITION_CONFIG['optimization_target_score']}")
+            logger.info("🔄 Supervisor Decision: Re-run Agent1 with optimization prompt")
             
-            subtasks = []
-            
-            # Check if array format appears before object format
-            if array_start != -1 and (json_start == -1 or array_start < json_start):
-                logger.info("🔍 Detected array format JSON for Level-2 decomposition")
-                # Array format: [{...}, {...}]
-                bracket_count = 0
-                array_end = array_start
-                for i in range(array_start, len(response)):
-                    if response[i] == '[':
-                        bracket_count += 1
-                    elif response[i] == ']':
-                        bracket_count -= 1
-                        if bracket_count == 0:
-                            array_end = i + 1
-                            break
-                
-                if array_end > array_start:
-                    subtasks = json.loads(response[array_start:array_end])
-                    if not isinstance(subtasks, list):
-                        subtasks = [subtasks]
-            
-            elif json_start != -1:
-                logger.info("🔍 Detected object format JSON for Level-2 decomposition")
-                # Object format: {"subtasks": [...]}
-                brace_count = 0
-                json_end = json_start
-                for i in range(json_start, len(response)):
-                    if response[i] == '{':
-                        brace_count += 1
-                    elif response[i] == '}':
-                        brace_count -= 1
-                        if brace_count == 0:
-                            json_end = i + 1
-                            break
-                
-                if json_end > json_start:
-                    result = json.loads(response[json_start:json_end])
-                    # Support multiple field names
-                    subtasks = result.get("subtasks") or result.get("subtask") or result.get("steps") or []
-            
-            if not subtasks:
-                logger.warning("⚠️ No subtasks found in response, skipping evaluation")
-            else:
-                # Step 4: Evaluator - Evaluate quality with max iterations
-                max_iterations = 2
-                current_iteration = 0
-                
-                while current_iteration < max_iterations:
-                    eval_score = evaluate_level1_quality(subtasks, task_desc)
-                    logger.info(f"📊 Level-2 evaluation score: {eval_score:.2f} (iteration {current_iteration + 1}/{max_iterations})")
-                    
-                    # Step 5: Optimizer - Perform optimization if needed
-                    if eval_score < 0.6:
-                        logger.info(f"🔄 Performing optimization (score {eval_score:.2f} < 0.6)...")
-                        
-                        improvement_prompt = f"""
-Please improve the following level-2 task decomposition. Current score: {eval_score:.2f}
-
-Parent Task: {state.get("original_task", "")}
-Current Subtask: {task_desc}
-
-Current Level-2 Steps:
-{json.dumps(subtasks, indent=2, ensure_ascii=False)}
-
-Issues to address:
-- Are the steps specific and actionable?
-- Do they cover all aspects of the subtask?
-- Are they in the correct execution order?
-
-Output improved steps in JSON format: {{"subtasks": [...]}}
-"""
-                        
-                        try:
-                            improved_response = model_manager.generate(improvement_prompt, max_new_tokens=400)
-                            logger.info(f"📝 Agent 3 optimization output: {improved_response[:300]}...")
-                            
-                            # Parse improved response
-                            array_start_opt = improved_response.find('[')
-                            json_start_opt = improved_response.find('{')
-                            
-                            optimized_subtasks = subtasks
-                            
-                            if array_start_opt != -1 and (json_start_opt == -1 or array_start_opt < json_start_opt):
-                                # Array format
-                                bracket_count = 0
-                                array_end_opt = array_start_opt
-                                for i in range(array_start_opt, len(improved_response)):
-                                    if improved_response[i] == '[':
-                                        bracket_count += 1
-                                    elif improved_response[i] == ']':
-                                        bracket_count -= 1
-                                        if bracket_count == 0:
-                                            array_end_opt = i + 1
-                                            break
-                                
-                                if array_end_opt > array_start_opt:
-                                    optimized_subtasks = json.loads(improved_response[array_start_opt:array_end_opt])
-                                    if not isinstance(optimized_subtasks, list):
-                                        optimized_subtasks = [optimized_subtasks]
-                            elif json_start_opt != -1:
-                                # Object format
-                                brace_count = 0
-                                json_end_opt = json_start_opt
-                                for i in range(json_start_opt, len(improved_response)):
-                                    if improved_response[i] == '{':
-                                        brace_count += 1
-                                    elif improved_response[i] == '}':
-                                        brace_count -= 1
-                                        if brace_count == 0:
-                                            json_end_opt = i + 1
-                                            break
-                                
-                                if json_end_opt > json_start_opt:
-                                    improved_result = json.loads(improved_response[json_start_opt:json_end_opt])
-                                    optimized_subtasks = improved_result.get("subtasks") or improved_result.get("subtask") or improved_result.get("steps") or subtasks
-                            
-                            # Re-evaluate optimized result
-                            new_score = evaluate_level1_quality(optimized_subtasks, task_desc)
-                            logger.info(f"📈 Optimized score: {new_score:.2f}")
-                            
-                            if new_score > eval_score:
-                                subtasks = optimized_subtasks
-                                logger.info("✅ Optimization successful, using improved result")
-                                if new_score >= 0.6:
-                                    logger.info("✅ Score now meets threshold, stopping optimization")
-                                    break
-                            else:
-                                logger.info("⚠️ Optimization did not improve score, keeping original")
-                            
-                            current_iteration += 1
-                            
-                        except Exception as opt_error:
-                            logger.warning(f"⚠️ Optimization failed: {opt_error}, using original result")
-                            break
-                    else:
-                        # Score meets threshold, no optimization needed
-                        logger.info("✅ Score meets threshold, no optimization needed")
+            state["iteration_count"] = iteration + 1
+            state["next_agent"] = "level1_decomposer"  # 重新执行 Agent1
+            state["optimization_mode"] = True  # 标记为优化模式
+        else:
+            logger.info("✅ Supervisor Decision: Proceed to Agent2 (Granularity Evaluation)")
+            state["iteration_count"] = iteration + 1
+            state["next_agent"] = "granularity_evaluator"
+            state["optimization_mode"] = False
+    
+    # ========== Stage 2: Initial entry point ==========
+    elif current_stage == "level1_decomposer":
+        logger.info("📍 Supervisor: Routing to Agent1 (Level-1 Decomposition)")
+        state["next_agent"] = "level1_decomposer"
+    
+    # ========== Stage 3: After Agent1 level-2 execution (if needed) ==========
+    elif current_stage == "supervisor_level2" and "level2_subtasks" in state:
+        logger.info("📊 Supervisor: Evaluating Agent1's level-2 decomposition...")
+        
+        level2_subtasks = state["level2_subtasks"]
+        level2_iteration = state.get("level2_iteration_count", 0)
+        
+        # 评估每个二级任务分解的质量
+        all_level2_scores = {}
+        total_score = 0.0
+        valid_count = 0
+        
+        for task_id, subtasks in level2_subtasks.items():
+            if subtasks:  # 只评估非空的子任务
+                # 找到对应的一级任务描述作为 original_task
+                parent_task_desc = ""
+                for task in state["level1_subtasks"]:
+                    if task.get("id") == task_id or task.get("task_id") == task_id:
+                        parent_task_desc = task.get("description", "")
                         break
-            
-            level2_subtasks[task_id] = subtasks
-            logger.info(f"✅ {task_id} decomposed into {len(subtasks)} level-2 subtasks")
+                
+                if parent_task_desc:
+                    score = evaluate_task_quality_by_model(
+                        subtasks,
+                        parent_task_desc,
+                        model_manager,
+                        level="level2",
+                        max_retries=DECOMPOSITION_CONFIG["max_evaluation_retries"],
+                        min_acceptable_score=DECOMPOSITION_CONFIG["min_acceptable_evaluation_score"]
+                    )
+                    all_level2_scores[task_id] = score
+                    total_score += score
+                    valid_count += 1
+                    logger.info(f"  - {task_id}: score = {score:.2f}")
         
-        except Exception as e:
-            logger.error(f"❌ {task_id} decomposition failed: {e}")
-            level2_subtasks[task_id] = []
+        # 计算平均分
+        avg_score = total_score / valid_count if valid_count > 0 else 0.0
+        logger.info(f"📈 Level-2 average evaluation score: {avg_score:.2f}")
+        
+        # 更新评估结果
+        state["evaluation_results"]["level2_scores"] = all_level2_scores
+        state["evaluation_results"]["level2_avg_score"] = avg_score
+        
+        # 决策：是否需要优化 level2（限制最多2次迭代，避免死锁）
+        if avg_score < DECOMPOSITION_CONFIG["optimization_target_score"] and level2_iteration < 2:
+            logger.warning(f"⚠️ Level-2 avg score {avg_score:.2f} below target {DECOMPOSITION_CONFIG['optimization_target_score']}")
+            logger.info(f"🔄 Supervisor Decision: Re-run Agent1 (level-2) with optimization prompt (iteration {level2_iteration + 1}/2)")
+            state["next_agent"] = "level2_decomposer"
+            state["level2_iteration_count"] = level2_iteration + 1
+            state["optimization_mode"] = True  # 标记为优化模式
+        else:
+            if level2_iteration >= 2:
+                logger.info(f"⏸️ Max iterations (2) reached for level-2, finalizing with score {avg_score:.2f}")
+            logger.info("✅ Supervisor Decision: Finalize results")
+            state["next_agent"] = "finalize"
+            state["optimization_mode"] = False
     
-    # Update state
-    state["level2_subtasks"] = level2_subtasks
-    state["messages"].append(AIMessage(
-        content=f"Level-2 decomposition completed, processed {len(decomposable_tasks)} tasks"
-    ))
-    state["next_agent"] = "finalize"
+    else:
+        # Default routing
+        logger.info(f"📍 Supervisor: Default routing to {current_stage}")
     
-    return state
-
-
-# ==================== Supervisor Agent ====================
-def supervisor_agent(state: AgentState) -> AgentState:
-    """
-    Supervisor agent: Coordinates the workflow of three agents
-    监管者智能体：协调三个智能体的工作流程
-    """
-    logger.info("=" * 80)
-    logger.info("👔 Supervisor: Coordinating multi-agent workflow")
-    logger.info("=" * 80)
-    
-    # Determine next step based on current state
-    next_agent = state.get("next_agent", "level1_decomposer")
-    
-    logger.info(f"📍 Current state: next_agent = {next_agent}")
-    
-    # Supervisor only makes routing decisions, actual work is done by agents
     return state
 
 
@@ -801,8 +963,10 @@ def route_agent(state: AgentState) -> str:
     
     route_map = {
         "level1_decomposer": "level1_decomposer",
+        "supervisor": "supervisor",  # 新增：返回 Supervisor
+        "supervisor_level2": "supervisor",  # 新增：level2 后返回 Supervisor
         "granularity_evaluator": "granularity_evaluator",
-        "level2_decomposer": "level2_decomposer",
+        "level2_decomposer": "level1_decomposer",  # 复用 Agent1 处理 level-2
         "finalize": "finalize",
         "END": END
     }
@@ -820,23 +984,32 @@ def create_multi_agent_graph(model_manager: LocalModelManager):
     # Create state graph
     workflow = StateGraph(AgentState)
     
-    # Add nodes
-    workflow.add_node("supervisor", supervisor_agent)
+    # Add nodes (Agent1 is reused for both level-1 and level-2)
+    workflow.add_node("supervisor", lambda state: supervisor_agent(state, model_manager))
     workflow.add_node("level1_decomposer", lambda state: level1_decompose_agent(state, model_manager))
     workflow.add_node("granularity_evaluator", lambda state: granularity_evaluator_agent(state, model_manager))
-    workflow.add_node("level2_decomposer", lambda state: level2_decompose_agent(state, model_manager))
     workflow.add_node("finalize", finalize_results)
     
     # Set entry point
     workflow.set_entry_point("supervisor")
     
-    # Add edges (workflow)
-    workflow.add_edge("supervisor", "level1_decomposer")
+    # Add edges (workflow with Supervisor control)
+    workflow.add_conditional_edges(
+        "supervisor",
+        route_agent,
+        {
+            "level1_decomposer": "level1_decomposer",
+            "granularity_evaluator": "granularity_evaluator",
+            "supervisor": "supervisor",  # 允许 Supervisor 自循环
+            "finalize": "finalize",
+            END: END
+        }
+    )
     workflow.add_conditional_edges(
         "level1_decomposer",
         route_agent,
         {
-            "granularity_evaluator": "granularity_evaluator",
+            "supervisor": "supervisor",  # Agent1 完成后返回 Supervisor（L1和L2都适用）
             END: END
         }
     )
@@ -844,15 +1017,7 @@ def create_multi_agent_graph(model_manager: LocalModelManager):
         "granularity_evaluator",
         route_agent,
         {
-            "level2_decomposer": "level2_decomposer",
-            "finalize": "finalize",
-            END: END
-        }
-    )
-    workflow.add_conditional_edges(
-        "level2_decomposer",
-        route_agent,
-        {
+            "level1_decomposer": "level1_decomposer",  # 路由到 Agent1 复用做 level-2
             "finalize": "finalize",
             END: END
         }
@@ -907,7 +1072,7 @@ def run_multi_agent_decomposition(task: str) -> Dict:
 
 # ==================== Test Entry ====================
 if __name__ == "__main__":
-    test_task = "分析某城市的人口密度分布并生成热力图"
+    test_task = "Terrain Ruggedness Index (TRI)."
     
     result = run_multi_agent_decomposition(test_task)
     
