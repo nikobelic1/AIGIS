@@ -1,0 +1,30 @@
+[
+  {
+    "algorithm_id":"native:buffer",
+    "parameter_dictionary": {
+      "INPUT": "roads.shp",
+      "DISTANCE": 50,
+      "SEGMENTS": 5,
+      "DISSOLVE": true,
+      "OUTPUT": "roads_buffer.shp"
+    }
+  },
+  {
+    "algorithm_id": "native:buffer",
+    "parameter_dictionary": {
+      "INPUT": "schools.shp",
+      "DISTANCE": 1000,
+      "SEGMENTS": 5,
+      "DISSOLVE": true,
+      "OUTPUT": "schools_buffer.shp"
+    }
+  },
+  {
+    "algorithm_id":"qgis:intersection",
+    "parameter_dictionary": {
+      "INPUT": "schools_buffer.shp",
+      "OVERLAY": "roads_buffer.shp",
+      "OUTPUT": "distance_of_schools_and_roads.shp"
+    }
+  }
+]

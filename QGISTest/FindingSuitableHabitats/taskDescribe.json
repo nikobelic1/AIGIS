@@ -1,0 +1,73 @@
+
+[
+  {
+    "Task": "Your task is to find suitable habitats for a rare fynbos plant species in and around the Cape Peninsula. Your area of investigation encompasses Cape Town and the Cape Peninsula, from Melkbosstrand in the north to Strand in the south. Botanists have provided the following preferences exhibited by the species:\n1. It grows on east-facing slopes.\n2. It grows on slopes with a gradient between 9 degrees and 30 degrees.\n3. It grows in areas that receive more than 1000 mm of annual rainfall.",
+    "SubTasks": [
+      {
+        "Task": "Hillshade calculations.",
+        "Tool": "native:hillshade",
+        "Parameters": {
+        "INPUT" : "DEM30.tif" ,
+        "Z_FACTOR" : 1 ,
+        "AZIMUTH" : 315 ,
+        "V_ANGLE" : 45 ,
+        "OUTPUT" : "hillshade.tif"
+        }
+      },
+      {
+        "Task": "Slope calculation.",
+        "Tool": "qgis:slope",
+        "Parameters": {
+          "INPUT" : "DEM30.tif" ,
+          "Z_FACTOR" : 1 ,
+          "OUTPUT" : "slope.tif"
+        }
+      },
+      {
+        "Task": "Aspect calculation.",
+        "Tool": "qgis:aspect",
+        "Parameters": {
+          "INPUT": "DEM30.tif",
+          "Z_FACTOR": 1,
+          "OUTPUT": "aspect.tif"
+        }
+      },
+      {
+        "Task": "Areas with slopes between 9 and 30 degrees are screened.",
+        "Tool": "native:rastercalc",
+          "Parameters": {
+          "LAYERS": "slope.tif",
+          "EXPRESSION": "(\"slope@1\" > 9) AND (\"slope@1\" < 30)",
+          "OUTPUT": "slope9_30.tif"
+        }
+      },
+      {
+        "Task": "Filter for areas with a slope facing east.",
+        "Tool": "native:rastercalc",
+        "Parameters": {
+          "LAYERS": "aspect.tif",
+          "EXPRESSION": "\"aspect@1\" > 45 AND \"aspect@1\" < 135",
+          "OUTPUT": "aspect45_135.tif"
+        }
+      },
+      {
+        "Task": "Screening areas with > 1000mm of rainfall.",
+        "Tool": "native:rastercalc",
+        "Parameters": {
+          "LAYERS": "Rainfall30.tif",
+          "EXPRESSION": "\"Rainfall30@1\" > 1000",
+          "OUTPUT": "rainfall_1000.tif"
+        }
+      },
+      {
+        "Task": "Merge raster files.",
+        "Tool": "native:rastercalc",
+        "Parameters": {
+          "LAYERS": ["slope9_30.tif","aspect45_135.tif","rainfall_1000.tif"] ,
+          "EXPRESSION": "\"aspect45_135@1\" * \"slope9_30@1\" * \"rainfall_1000@1\"",
+          "OUTPUT": "aspect_slope_rainfall.tif"
+        }
+      }
+    ]
+  }
+]

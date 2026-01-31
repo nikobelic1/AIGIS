@@ -1,0 +1,34 @@
+[
+  {
+    "algorithm_id":"native:shortestpathpointtopoint",
+    "parameter_dictionary": {
+      "INPUT" : "network_lines.shp" ,
+      "STRATEGY" : "0" ,
+      "START_POINT" : "-337683.4612964916741475,14891793.3248812425881624" ,
+      "END_POINT" : "-338394.3781897454755381,14891385.9418196231126785" ,
+      "OUTPUT" : "shortest_path.shp"
+    }
+  },
+  {
+    "algorithm_id": "qgis:serviceareafromlayer",
+    "parameter_dictionary": {
+      "INPUT" : "network_lines.shp" ,
+      "START_POINTS" : "network_points.shp",
+      "STRATEGY" : "0" ,
+      "TRAVEL_COST" : 250 ,
+      "OUTPUT" : "service.shp"
+    }
+  },
+  {
+    "algorithm_id":"native:shortestpathpointtopoint",
+    "parameter_dictionary": {
+      "INPUT" : "network_lines.shp" ,
+      "STRATEGY" : "1" ,
+      "START_POINT" : "-337683.4612964916741475,14891793.3248812425881624" ,
+      "END_POINT" : "-338394.3781897454755381,14891385.9418196231126785" ,
+      "SPEED_FIELD" : "speed" ,
+      "DEFAULT_SPEED" : 50 ,
+      "OUTPUT" : "fast_path.shp"
+    }
+  }
+]
