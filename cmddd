@@ -23,3 +23,7 @@ python example_usage.py 2
 cd /home/wzy/大论文实验补齐/AIGIS_System && python start_langgraph_system.py --task "Extracting basic terrain indicators, Slope of Slope (SOS)." --output test_with_stats.json
 
 /mnt/data/wzy/conda_envs/AIGIS/etc/conda/activate.d/qgis_env.sh
+
+toolCorpus 查询 → Tool 名称（忽略大小写匹配） → 找到 MCP 工具 → 调用 mcp_function_name
+
+cd /home/wzy/大论文实验补齐/AIGIS_System && python start_langgraph_system.py --task "Extracting basic terrain indicators, Slope of Slope (SOS)." --output test_with_stats.json

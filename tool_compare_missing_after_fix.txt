@@ -1,0 +1,80 @@
+Advanced Python Field Calculator
+Align raster
+Align rasters
+Bounding Boxes
+Buffer Vectors
+Calculate expression
+Collect Geometries
+Concave Hull
+Conditional branch
+Convert B3DM to GLTF
+Convert GLTF to vector features
+Convex Hull
+Create directory
+DTM filter (slope-based)
+Define Shapefile projection
+Dissolve coverage
+Distance Matrix
+Download file
+Download vector tiles
+Export atlas layout as PDF (multiple files)
+Extract Projection
+Extract Selected Features
+Extract labels
+Feature filter
+Filter by geometry type
+Filter layers by type
+Flatten Relationship
+Heatmap (Kernel Density Estimation)
+IDW interpolation
+Intersection (multiple)
+Line Density
+Line Substring
+Load layer into project
+Merge Lines
+Minimum Enclosing Circles
+Near Black
+Nearest Neighbour analysis
+Oriented Minimum Bounding Box
+Overlap Analysis
+Package Layers
+Points Displacement
+Points to Path
+Polar Plot
+Pole of Inaccessibility
+Polygons to Lines
+PostgreSQL Execute SQL
+Raise exception
+Raise message
+Raise warning
+Random Extract
+Random Selection
+Random points along line
+Raster calculator (virtual)
+Rearrange Bands
+Rectangles
+Refactor Fields
+Regular Points
+Remove_null_geometries
+Rename layer
+Round Raster
+Roundness
+Save log to file
+Service Area (from layer)
+Set project variable
+Set style for raster layer
+Set style for vector layer
+Shortest Path (layer to point)
+Shortest line between features
+Simplify coverage
+Single Sided Buffer
+Split Vector Layer
+String concatenation
+Symmetrical Difference
+TIN interpolation
+Union (multiple)
+Validate coverage
+Variable distance buffer
+Vector Information
+Zonal Statistics
+Zonal Statistics (in place)

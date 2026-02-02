@@ -1,0 +1,98 @@
+{
+  "original_task": "Terrain Ruggedness Index (TRI).",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Create a topographic position index raster."
+    },
+    {
+      "id": 2,
+      "description": "Calculate the TRI using elevation and topographic position data."
+    },
+    {
+      "id": 3,
+      "description": "Interpret the TRI raster to identify high erosion risk areas."
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "need_further_decompose": true,
+        "subtasks": [
+          {
+            "id": 1,
+            "description": "Gather topographical data."
+          },
+          {
+            "id": 2,
+            "description": "Process data to generate DEM."
+          },
+          {
+            "id": 3,
+            "description": "Calculate topographic position index."
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "description": "Create a topographic position index raster."
+      },
+      {
+        "id": 2,
+        "description": "Calculate the TRI using elevation and topographic position data."
+      }
+    ],
+    "3": [
+      {
+        "id": 1,
+        "description": "Calculate TRI raster."
+      },
+      {
+        "id": 2,
+        "description": "Identify erosion risk areas."
+      }
+    ]
+  },
+  "evaluation": {
+    "level1_score": 0.91,
+    "decomposable_tasks": [
+      {
+        "index": 0,
+        "task_id": 1,
+        "description": "Create a topographic position index raster.",
+        "reason": "Multi-step process",
+        "confidence": 0.85
+      },
+      {
+        "index": 1,
+        "task_id": 2,
+        "description": "Calculate the TRI using elevation and topographic position data.",
+        "reason": "Requires elevation and topographic position data",
+        "confidence": 0.9
+      },
+      {
+        "index": 2,
+        "task_id": 3,
+        "description": "Interpret the TRI raster to identify high erosion risk areas.",
+        "reason": "Interpretation requires domain knowledge",
+        "confidence": 0.8
+      }
+    ],
+    "level2_scores": {
+      "1": 0.81,
+      "2": 1.0,
+      "3": 0.94
+    },
+    "level2_avg_score": 0.9166666666666666
+  },
+  "optimization_stats": {
+    "level1_iterations": 1,
+    "level1_target_score": 0.65,
+    "level2_threshold": 0.6,
+    "total_level1_tasks": 3,
+    "total_level2_tasks": 5
+  },
+  "timestamp": "2026-02-02T12:08:54.969379"
+}

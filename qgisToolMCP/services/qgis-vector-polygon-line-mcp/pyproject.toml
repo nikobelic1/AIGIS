@@ -1,0 +1,23 @@
+[project]
+name = "qgis-vector-polygon-line-mcp"
+version = "0.1.0"
+description = "Polygon and line specialized operations"
+readme = "README.md"
+authors = [
+    { name = "zhaoxiang", email = "zhaoxiang2000@zju.edu.cn" }
+]
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "fastmcp>=0.2.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+qgis-vector-polygon-line-mcp = "qgis_vector_polygon_line_mcp.server:main"
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["uv_build>=0.9.22,<0.10.0"]
+build-backend = "uv_build"
