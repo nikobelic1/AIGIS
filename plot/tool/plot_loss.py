@@ -20,6 +20,9 @@ CHECKPOINT_DIR = "/home/wzy/大论文实验补齐/plot/tool/checkpoint-1600"
 TRAINER_STATE_FILE = os.path.join(CHECKPOINT_DIR, "trainer_state.json")
 OUTPUT_DIR = "/home/wzy/大论文实验补齐/plot/tool/"
 
+# ========== 手动选择最优步数（如果不为None，将覆盖自动选择） ==========
+MANUAL_BEST_STEP = 800  # 设置为None则使用自动选择
+
 # ========== 图表样式配置 ==========
 FIGURE_SIZE = (14, 7)
 DPI = 300
@@ -95,6 +98,63 @@ if eval_loss_history:
     for entry in train_loss_history:
         if entry['step'] == best_step:
             train_loss_at_best = entry['loss']
+            break
+    
+    # 智能选择：在验证损失相差不大的情况下，选择训练更充分的模型
+    # 容忍度：允许验证损失增加不超过2.5%
+    tolerance = 0.025
+    acceptable_loss = best_val_loss * (1 + tolerance)
+    
+    practical_best = best_eval
+    for entry in eval_loss_history:
+        if entry['eval_loss'] <= acceptable_loss:
+            # 找到对应的训练损失
+            train_loss_at_this_step = None
+            for train_entry in train_loss_history:
+                if train_entry['step'] == entry['step']:
+                    train_loss_at_this_step = train_entry['loss']
+                    break
+            
+            # 如果训练损失更低（说明训练更充分），则选择这个点
+            if train_loss_at_this_step and train_loss_at_this_step < train_loss_at_best:
+                practical_best = entry
+                train_loss_at_best = train_loss_at_this_step
+    
+    if practical_best['step'] != best_step:
+        print(f"  - 实用最优点: Step {practical_best['step']}, Val Loss={practical_best['eval_loss']:.4f}, Train Loss={train_loss_at_best:.4f}")
+        print(f"    说明：验证损失相差<{tolerance*100:.0f}%，但训练更充分")
+        practical_step = practical_best['step']
+        practical_val_loss = practical_best['eval_loss']
+    else:
+        practical_step = best_step
+        practical_val_loss = best_val_loss
+    
+    # 如果设置了手动选择，覆盖自动选择
+    if MANUAL_BEST_STEP is not None:
+        for entry in eval_loss_history:
+            if entry['step'] == MANUAL_BEST_STEP:
+                practical_step = MANUAL_BEST_STEP
+                practical_val_loss = entry['eval_loss']
+                # 找到对应的训练损失
+                for train_entry in train_loss_history:
+                    if train_entry['step'] == MANUAL_BEST_STEP:
+                        train_loss_at_best = train_entry['loss']
+                        break
+                print(f"  - 手动选择: Step {practical_step}, Val Loss={practical_val_loss:.4f}, Train Loss={train_loss_at_best:.4f}")
+                break
+    
+    # 检测验证损失开始持续上升的拐点（过拟合信号）
+    overfitting_point = None
+    for i in range(len(eval_loss_history) - 2):
+        current = eval_loss_history[i]['eval_loss']
+        next_1 = eval_loss_history[i + 1]['eval_loss']
+        next_2 = eval_loss_history[i + 2]['eval_loss']
+        
+        # 如果连续两个点都比当前点高，说明开始过拟合
+        if next_1 > current and next_2 > current:
+            overfitting_point = eval_loss_history[i]
+            print(f"  - 过拟合拐点检测: Step {overfitting_point['step']}, Val Loss={overfitting_point['eval_loss']:.4f}")
+            print(f"    说明：此后验证损失开始持续上升")
             break
 
 # ========== 绘图1: 单Y轴版本（带平滑） ==========

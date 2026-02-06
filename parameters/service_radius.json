@@ -1,0 +1,364 @@
+{
+  "semantic_type": "service_radius",
+  "description": "服务覆盖或影响范围的半径",
+  "version": "2.0",
+  "global_constraints": {
+    "min_value": 10,
+    "max_value": 50000,
+    "unit": "meters"
+  },
+  "scale_adaptations": {
+    "neighborhood": {
+      "description": "街区/社区尺度",
+      "factor": 0.3,
+      "range_multiplier": 0.5,
+      "reason": "街区尺度服务半径通常较小，适合步行可达范围"
+    },
+    "urban": {
+      "description": "城市尺度",
+      "factor": 1.0,
+      "range_multiplier": 1.0,
+      "reason": "城市尺度为标准参考，不调整"
+    },
+    "regional": {
+      "description": "区域尺度",
+      "factor": 2.5,
+      "range_multiplier": 3.0,
+      "reason": "区域尺度服务半径需要显著扩大"
+    },
+    "national": {
+      "description": "国家尺度",
+      "factor": 5.0,
+      "range_multiplier": 10.0,
+      "reason": "国家尺度服务半径需要极大扩大"
+    }
+  },
+  "scenario_adaptations": {
+    "urban_dense": {
+      "description": "高密度城区场景",
+      "keywords": ["城区", "市中心", "CBD", "高密度", "urban", "downtown", "central"],
+      "factor": 0.7,
+      "reason": "高密度城区服务设施密集，服务半径相应减小"
+    },
+    "suburban": {
+      "description": "郊区场景",
+      "keywords": ["郊区", "新城", "开发区", "suburban", "outskirts"],
+      "factor": 1.3,
+      "reason": "郊区设施分布稀疏，需要更大的服务覆盖"
+    },
+    "rural": {
+      "description": "乡村场景",
+      "keywords": ["乡村", "农村", "村镇", "rural", "village"],
+      "factor": 1.8,
+      "reason": "乡村地区设施更稀疏，服务半径需要显著扩大"
+    },
+    "walkable": {
+      "description": "步行可达场景",
+      "keywords": ["步行", "可达", "walkable", "pedestrian", "步行范围"],
+      "range": [200, 500],
+      "reason": "步行可达通常指5-10分钟步行距离"
+    },
+    "vehicle": {
+      "description": "车行可达场景",
+      "keywords": ["车行", "驾车", "vehicle", "driving", "车程"],
+      "range": [2000, 8000],
+      "reason": "车行可达通常指5-15分钟驾车距离"
+    }
+  },
+  "constraint_responses": {
+    "building_setback": {
+      "keywords": ["建筑退让", "退让线", "building setback", "建筑退让线", "退让距离"],
+      "action": "set_range",
+      "range": [15, 50],
+      "base_value": 30,
+      "reason": "建筑退让线通常为15-50米，用于控制建筑与道路的距离"
+    },
+    "10min_life_circle": {
+      "keywords": ["10分钟", "生活圈", "10分钟生活圈", "10min", "life circle"],
+      "action": "set_range",
+      "range": [500, 1000],
+      "base_value": 800,
+      "reason": "10分钟生活圈通常指5-10分钟步行距离，约500-1000米"
+    },
+    "avoid_overlap": {
+      "keywords": ["避免重叠", "不重叠", "avoid overlap", "no overlap"],
+      "action": "reduce",
+      "factor": 0.6,
+      "reason": "避免重叠需要缩小服务半径"
+    },
+    "avoid_too_wide": {
+      "keywords": ["避免过宽", "不要太宽", "避免缓冲区过宽", "not too wide"],
+      "action": "reduce",
+      "factor": 0.7,
+      "reason": "避免过宽需要适当缩小参数"
+    },
+    "maximize_coverage": {
+      "keywords": ["最大覆盖", "覆盖更多", "maximize coverage", "full coverage"],
+      "action": "increase",
+      "factor": 1.5,
+      "reason": "最大覆盖需要增大服务半径"
+    },
+    "fit_natural_shape": {
+      "keywords": ["贴合形态", "自然形状", "natural shape", "fit shape"],
+      "action": "adaptive",
+      "factor": 1.0,
+      "reason": "贴合自然形态，参数根据数据特征自适应"
+    },
+    "service_coverage": {
+      "keywords": ["服务覆盖", "服务范围", "service coverage", "service area"],
+      "action": "standard",
+      "factor": 1.0,
+      "reason": "标准服务覆盖分析，使用实体默认值"
+    }
+  },
+  "entity_knowledge": {
+    "transit_node": {
+      "keywords": [
+        "metro", "subway", "train station", "bus station", "transit",
+        "地铁", "地铁站", "火车站", "公交站", "轨道", "站点", "枢纽"
+      ],
+      "base_value": 800,
+      "typical_range": [500, 1200],
+      "adjustment_rules": [
+        {"if": "mode == bus", "set": 500},
+        {"if": "mode in ['metro','rail']", "set": 1000}
+      ],
+      "scenario_overrides": {
+        "walkable": {"range": [400, 800]},
+        "urban_dense": {"factor": 0.8}
+      },
+      "source": "expert_knowledge",
+      "confidence": 1.0
+    },
+    "health_facility": {
+      "keywords": [
+        "hospital", "clinic", "pharmacy", "医院", "诊所", "药店", "卫生院"
+      ],
+      "base_value": 2000,
+      "typical_range": [1500, 4000],
+      "adjustment_rules": [
+        {"if": "facility_level == city", "multiply": 2.0},
+        {"if": "facility_level == community", "multiply": 0.5}
+      ],
+      "scenario_overrides": {
+        "rural": {"range": [3000, 8000]},
+        "urban_dense": {"range": [1000, 2500]}
+      },
+      "source": "expert_knowledge",
+      "confidence": 1.0
+    },
+    "poi_service": {
+      "keywords": [
+        "school", "bank", "ATM", "shop", "restaurant",
+        "学校", "银行", "商店", "餐馆", "服务设施", "便利店"
+      ],
+      "base_value": 800,
+      "typical_range": [500, 1500],
+      "adjustment_rules": [
+        {"if": "service_type == financial", "set": 800},
+        {"if": "facility_level == city", "multiply": 1.5},
+        {"if": "constraint contains '10分钟生活圈'", "set": 800, "range": [500, 1000], "note": "10分钟生活圈通常指500-1000米步行距离"},
+        {"if": "constraint contains '步行可达'", "set": 800, "range": [500, 1000]}
+      ],
+      "scenario_overrides": {
+        "walkable": {"range": [500, 1000]},
+        "suburban": {"range": [400, 1000]},
+        "10min_life_circle": {"range": [500, 1000], "base_value": 800, "note": "10分钟生活圈通常指5-10分钟步行距离，约500-1000米"}
+      },
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "POI服务设施。10分钟生活圈通常指500-1000米步行距离"
+    },
+    "primary_road": {
+      "keywords": [
+        "primary road", "main road", "arterial", "highway",
+        "主干道", "主干路", "一级道路", "主要道路", "国道", "省道"
+      ],
+      "base_value": 150,
+      "typical_range": [100, 200],
+      "adjustment_rules": [
+        {"if": "buffer_purpose == avoid_overlap", "set": 100},
+        {"if": "buffer_purpose == influence_zone", "set": 200},
+        {"if": "constraint contains '避免缓冲区过宽'", "set": 100},
+        {"if": "constraint contains '建筑退让线'", "set": 30, "range": [15, 50], "note": "建筑退让线通常15-50米"}
+      ],
+      "constraint_overrides": {
+        "avoid_overlap": {"range": [20, 40]},
+        "avoid_too_wide": {"range": [30, 60]},
+        "building_setback": {"range": [15, 50], "base_value": 30, "note": "建筑退让线通常为15-50米"}
+      },
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "主干道路缓冲区通常用于影响分析。建筑退让线场景需要较小缓冲区（15-50米）"
+    },
+    "secondary_road": {
+      "keywords": [
+        "secondary road", "minor road", "local road",
+        "次干道", "次干路", "二级道路", "次要道路", "支路"
+      ],
+      "base_value": 30,
+      "typical_range": [20, 60],
+      "adjustment_rules": [
+        {"if": "buffer_purpose == avoid_overlap", "set": 20},
+        {"if": "constraint contains '避免缓冲区严重重叠'", "set": 30},
+        {"if": "constraint contains '避免重叠'", "set": 25}
+      ],
+      "constraint_overrides": {
+        "avoid_overlap": {"range": [15, 30]},
+        "avoid_too_wide": {"range": [20, 40]}
+      },
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "次干道路缓冲区通常更小，特别强调避免重叠"
+    },
+    "river_corridor": {
+      "keywords": [
+        "river", "stream", "waterway", "riparian",
+        "河流", "河道", "水系", "河岸带", "溪流"
+      ],
+      "base_value": 100,
+      "typical_range": [50, 200],
+      "adjustment_rules": [
+        {"if": "constraint contains '贴合自然弯曲形态'", "set": 100},
+        {"if": "buffer_purpose == ecological_buffer", "set": 150}
+      ],
+      "constraint_overrides": {
+        "fit_natural_shape": {"range": [50, 150]}
+      },
+      "source": "expert_knowledge",
+      "confidence": 0.85,
+      "notes": "河流缓冲区用于生态影响分析，通常需要贴合自然形态"
+    },
+    "green_space": {
+      "keywords": [
+        "park", "green", "recreation", "公园", "绿地", "休闲", "广场"
+      ],
+      "base_value": 500,
+      "typical_range": [300, 800],
+      "adjustment_rules": [
+        {"if": "facility_level == city", "multiply": 1.5},
+        {"if": "facility_level == community", "multiply": 0.7}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.9
+    },
+    "ecological_control_zone": {
+      "keywords": [
+        "生态控制区", "洪泛区", "滨水带", "河道管理区", "生态缓冲区",
+        "ecological zone", "flood zone", "riparian", "river management",
+        "生态红线", "保护区缓冲", "湿地保护"
+      ],
+      "base_value": 100,
+      "typical_range": [50, 300],
+      "adjustment_rules": [
+        {"if": "zone_type == flood_control", "set": 200, "range": [100, 300]},
+        {"if": "zone_type == ecological_protection", "set": 100, "range": [50, 200]},
+        {"if": "constraint contains '洪泛区'", "set": 200, "range": [100, 300]},
+        {"if": "constraint contains '生态控制'", "set": 100, "range": [50, 200]}
+      ],
+      "constraint_overrides": {
+        "flood_control": {"range": [100, 300], "base_value": 200},
+        "ecological_protection": {"range": [50, 200], "base_value": 100}
+      },
+      "source": "expert_knowledge",
+      "confidence": 0.95,
+      "notes": "生态控制区缓冲带通常较小（50-300米），用于划定保护边界，不应过大"
+    },
+    "waterway_buffer": {
+      "keywords": [
+        "河流缓冲", "水系保护", "河岸带", "水体保护",
+        "waterway buffer", "water protection", "stream buffer"
+      ],
+      "base_value": 150,
+      "typical_range": [50, 300],
+      "adjustment_rules": [
+        {"if": "purpose == flood_protection", "set": 200},
+        {"if": "purpose == ecological", "set": 100},
+        {"if": "river_grade == major", "multiply": 1.5},
+        {"if": "river_grade == minor", "multiply": 0.7}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "水系保护缓冲带根据河流等级和保护目的确定，通常50-300米"
+    },
+    "infrastructure_buffer": {
+      "keywords": [
+        "基础设施", "管线", "电力线", "高压走廊", "铁路",
+        "infrastructure", "pipeline", "power line", "railway buffer"
+      ],
+      "base_value": 50,
+      "typical_range": [20, 100],
+      "adjustment_rules": [
+        {"if": "infrastructure_type == high_voltage", "set": 80},
+        {"if": "infrastructure_type == railway", "set": 50},
+        {"if": "infrastructure_type == pipeline", "set": 30}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "基础设施缓冲区通常较小，用于安全隔离"
+    }
+  },
+  "statistical_formulas": {
+    "annd_based": {
+      "formula": "distance = k * ANND",
+      "recommended_k": 0.8,
+      "applicable_when": "entity_type == unknown",
+      "notes": "基于平均最近邻距离的统计公式，适用于服务设施类实体"
+    },
+    "annd_based_road": {
+      "formula": "distance = k * ANND",
+      "recommended_k": 0.3,
+      "applicable_when": "entity_type in ['primary_road', 'secondary_road']",
+      "notes": "道路类实体的统计公式，k值较小因为道路缓冲区通常远小于道路间距"
+    },
+    "annd_based_linear": {
+      "formula": "distance = k * ANND",
+      "recommended_k": 0.5,
+      "applicable_when": "entity_type in ['river_corridor']",
+      "notes": "线性要素（如河流）的统计公式"
+    },
+    "density_adjusted": {
+      "formula": "distance = base_value * density_factor",
+      "density_factors": {
+        "high": 0.7,
+        "medium": 1.0,
+        "low": 1.5
+      },
+      "applicable_when": "density information available",
+      "notes": "根据要素密度调整服务半径"
+    }
+  },
+  "llm_guidance": {
+    "reasoning_template": "当实体类型为{entity_type}时，基础距离为{base_value}米。如果实体类型未知，可以使用统计公式：distance = 0.8 * ANND",
+    "conflict_resolution": "优先级：任务约束 > 实体语义知识 > 统计特征 > 默认值",
+    "constraint_handling": "如果任务描述包含约束条件关键词，应优先应用对应的约束响应规则"
+  },
+  "feedback_interpretation": {
+    "_description": "反馈优化阶段的调整方向规则，用于校验VLM建议是否符合GIS原理",
+    "overlap_too_high": {
+      "keywords": ["重叠", "重叠过多", "过度重叠", "严重重叠", "overlap", "overlapping"],
+      "correct_action": "decrease",
+      "reason": "【GIS原理】缓冲区重叠是因为半径太大，减小半径可减少重叠面积"
+    },
+    "buffer_too_wide": {
+      "keywords": ["过宽", "太宽", "范围太大", "缓冲区过大", "too wide", "too large"],
+      "correct_action": "decrease",
+      "reason": "【GIS原理】缓冲区过宽需要减小半径参数"
+    },
+    "buffer_too_narrow": {
+      "keywords": ["过窄", "太窄", "范围太小", "覆盖不足", "too narrow", "insufficient coverage"],
+      "correct_action": "increase",
+      "reason": "【GIS原理】缓冲区过窄需要增大半径参数"
+    },
+    "coverage_insufficient": {
+      "keywords": ["覆盖不足", "服务不到", "遗漏", "空白区域", "未覆盖"],
+      "correct_action": "increase",
+      "reason": "【GIS原理】覆盖不足需要增大服务半径"
+    },
+    "coverage_excessive": {
+      "keywords": ["覆盖过度", "覆盖太多", "范围过大"],
+      "correct_action": "decrease",
+      "reason": "【GIS原理】覆盖过度需要减小服务半径"
+    }
+  }
+}
