@@ -1,0 +1,60 @@
+[
+  {
+    "algorithm_id":"native:hillshade",
+    "parameter_dictionary": {
+      "INPUT" : "DEM30.tif" ,
+      "Z_FACTOR" : 1 ,
+      "AZIMUTH" : 315 ,
+      "V_ANGLE" : 45 ,
+      "OUTPUT" : "hillshade.tif"
+    }
+  },
+  {
+    "algorithm_id": "qgis:slope",
+    "parameter_dictionary": {
+      "INPUT" : "DEM30.tif" ,
+      "Z_FACTOR" : 1 ,
+      "OUTPUT" : "slope.tif"
+    }
+  },
+  {
+    "algorithm_id":"qgis:aspect",
+    "parameter_dictionary": {
+      "INPUT": "DEM30.tif",
+      "Z_FACTOR": 1,
+      "OUTPUT": "aspect.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+      "LAYERS": "slope.tif",
+      "EXPRESSION": "(\"slope@1\" > 9) AND (\"slope@1\" < 30)",
+      "OUTPUT": "slope9_30.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+      "LAYERS": "aspect.tif",
+      "EXPRESSION": "\"aspect@1\" > 45 AND \"aspect@1\" < 135",
+      "OUTPUT": "aspect45_135.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+    "LAYERS": "Rainfall30.tif",
+    "EXPRESSION": "\"Rainfall30@1\" > 1000",
+    "OUTPUT": "rainfall_1000.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+    "LAYERS": ["slope9_30.tif","aspect45_135.tif","rainfall_1000.tif"] ,
+    "EXPRESSION": "\"aspect45_135@1\" * \"slope9_30@1\" * \"rainfall_1000@1\"",
+    "OUTPUT": "aspect_slope_rainfall.tif"
+    }
+  }
+]

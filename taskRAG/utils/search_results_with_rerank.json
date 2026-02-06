@@ -1,0 +1,26 @@
+[
+  {
+    "rank": 1,
+    "rerank_score": 0.9948380589485168,
+    "task_similarity": 1.0,
+    "task": "Identifying crop types using multispectral images",
+    "subtasks": "1.Acquire multispectral imagery of an agricultural area \n 2.Select relevant spectral bands for crop classification \n 3.Perform atmospheric correction of the imagery \n 4.Segment the imagery into individual fields \n 5.Apply supervised classification to identify crop types \n ",
+    "content": "Task: Identifying crop types using multispectral images\nSubTasks: 1.Acquire multispectral imagery of an agricultural area \n 2.Select relevant spectral bands for crop classification \n 3.Perform atmospheric correction of the imagery \n 4.Segment the imagery into individual fields \n 5.Apply supervised classification to identify crop types \n "
+  },
+  {
+    "rank": 2,
+    "rerank_score": 0.9879246950149536,
+    "task_similarity": 0.8753150701522827,
+    "task": "Mapping crop types using multispectral imagery",
+    "subtasks": "1.Identifying spectral signatures of different crops. \n 2.Applying supervised classification on crop images. \n 3.Training classification using labeled data. \n 4.Evaluating accuracy with ground truth data. \n ",
+    "content": "Task: Mapping crop types using multispectral imagery\nSubTasks: 1.Identifying spectral signatures of different crops. \n 2.Applying supervised classification on crop images. \n 3.Training classification using labeled data. \n 4.Evaluating accuracy with ground truth data. \n "
+  },
+  {
+    "rank": 3,
+    "rerank_score": 0.9546847939491272,
+    "task_similarity": 0.7383277416229248,
+    "task": "Map agricultural fields and crops in a rural area using multispectral imagery.",
+    "subtasks": "1.Identify the agricultural fields with clear boundaries as the region of interest. \n 2.Classify the different crops within the agricultural fields. \n ",
+    "content": "Task: Map agricultural fields and crops in a rural area using multispectral imagery.\nSubTasks: 1.Identify the agricultural fields with clear boundaries as the region of interest. \n 2.Classify the different crops within the agricultural fields. \n "
+  }
+]

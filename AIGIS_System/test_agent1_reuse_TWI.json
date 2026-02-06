@@ -1,0 +1,80 @@
+{
+  "original_task": "Calculate Topographic Wetness Index (TWI)",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Use Flow Accumulation tool to produce flow accumulation layer 'E'. "
+    },
+    {
+      "id": 2,
+      "description": "Use Slope tool to calculate slope layer 'F'. "
+    },
+    {
+      "id": 3,
+      "description": "Use Raster calculator with formula ln([E] / tan([F])) to get topographic wetness index layer. "
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "need_further_decompose": true,
+        "subtasks": [
+          {
+            "id": 1,
+            "description": "Use Flow Accumulation tool on 'DEM' raster"
+          },
+          {
+            "id": 2,
+            "description": "Set default flow direction method"
+          }
+        ]
+      }
+    ],
+    "3": [
+      {
+        "id": 1,
+        "description": "Use Flow Accumulation tool to produce flow accumulation layer 'E'."
+      },
+      {
+        "id": 2,
+        "description": "Use Slope tool to calculate slope layer 'F'."
+      },
+      {
+        "id": 3,
+        "description": "Use Raster calculator with formula ln([E] / tan([F])) to get topographic wetness index layer."
+      }
+    ]
+  },
+  "evaluation": {
+    "level1_score": 1.0,
+    "decomposable_tasks": [
+      {
+        "index": 0,
+        "task_id": 1,
+        "description": "Use Flow Accumulation tool to produce flow accumulation layer 'E'. ",
+        "reason": "Multi-step process",
+        "confidence": 0.85
+      },
+      {
+        "index": 2,
+        "task_id": 3,
+        "description": "Use Raster calculator with formula ln([E] / tan([F])) to get topographic wetness index layer. ",
+        "reason": "Requires multiple steps",
+        "confidence": 0.8
+      }
+    ],
+    "level2_scores": {
+      "1": 0.8,
+      "3": 0.9
+    },
+    "level2_avg_score": 0.8500000000000001
+  },
+  "optimization_stats": {
+    "level1_iterations": 1,
+    "level1_target_score": 0.65,
+    "level2_threshold": 0.6,
+    "total_level1_tasks": 3,
+    "total_level2_tasks": 4
+  },
+  "timestamp": "2026-01-31T15:53:17.262909"
+}

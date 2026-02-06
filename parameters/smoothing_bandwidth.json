@@ -1,0 +1,234 @@
+{
+  "semantic_type": "smoothing_bandwidth",
+  "description": "核密度估计的平滑带宽参数",
+  "global_constraints": {
+    "min_value": 300,
+    "max_value": 5000,
+    "unit": "meters"
+  },
+  "scale_adaptations": {
+    "neighborhood": {
+      "description": "街区/社区尺度",
+      "factor": 0.3,
+      "range_multiplier": 0.5,
+      "reason": "街区尺度KDE带宽较小，突出局部热点"
+    },
+    "urban": {
+      "description": "城市尺度",
+      "factor": 1.0,
+      "range_multiplier": 1.0,
+      "reason": "城市尺度为标准参考，不调整"
+    },
+    "regional": {
+      "description": "区域尺度",
+      "factor": 2.5,
+      "range_multiplier": 3.0,
+      "reason": "区域尺度KDE带宽需要显著增大，避免过度碎片化"
+    },
+    "national": {
+      "description": "国家尺度",
+      "factor": 5.0,
+      "range_multiplier": 10.0,
+      "reason": "国家尺度KDE带宽需要极大增大"
+    }
+  },
+  "entity_knowledge": {
+    "event_distribution": {
+      "keywords": [
+        "crime", "accident", "incident", "event", "事件", "事故"
+      ],
+      "base_value": 800,
+      "typical_range": [500, 1500],
+      "adjustment_rules": [
+        {"if": "event_scale == regional", "multiply": 1.5},
+        {"if": "event_scale == national", "multiply": 2.0}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0
+    },
+    "poi_density": {
+      "keywords": [
+        "restaurant", "shop", "POI", "point", "餐馆", "商店", "服务点", "ATM", "银行", "便利店"
+      ],
+      "base_value": 5000,
+      "typical_range": [2500, 10000],
+      "adjustment_rules": [
+        {"if": "density_context == high", "multiply": 0.9},
+        {"if": "density_context == low", "multiply": 1.2},
+        {"if": "spatial_scale == urban", "set": 5000, "range": [2500, 10000], "note": "城市级别POI密度分析需要大带宽"},
+        {"if": "constraint contains '避免牛眼效应'", "multiply": 2.0, "note": "避免牛眼效应需要大带宽形成连片覆盖"},
+        {"if": "constraint contains '填补空隙'", "multiply": 1.5, "note": "填补点与点之间的空隙需要较大带宽"}
+      ],
+      "scenario_overrides": {
+        "urban_scale": {"range": [2500, 10000], "base_value": 5000, "note": "城市级别需要大带宽"},
+        "avoid_bullseye": {"range": [3000, 10000], "base_value": 5000, "note": "避免牛眼效应需要大带宽"}
+      },
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "城市级别POI密度分析需要大带宽（2500-10000米）以避免牛眼效应，形成连片覆盖"
+    },
+    "sparse_public_facility": {
+      "keywords": [
+        "school", "hospital", "library", "university", "college",
+        "学校", "医院", "图书馆", "大学", "高校", "教育", "卫生院"
+      ],
+      "base_value": 3000,
+      "typical_range": [2000, 8000],
+      "adjustment_rules": [
+        {"if": "clustering_index < 0.5", "multiply": 1.3, "note": "稀疏分布需要更大带宽"},
+        {"if": "annd_m > 2000", "set_min": 2000, "note": "超稀疏点强制使用大带宽"},
+        {"if": "annd_m > 3000", "set_min": 3000, "note": "极稀疏点需要极大带宽"},
+        {"if": "constraint contains 避免零值", "multiply": 1.2, "note": "避免零值约束需增大带宽"},
+        {"if": "spatial_scale == urban", "set": 3000, "range": [2000, 8000], "note": "城市级别稀疏公共设施需要大带宽"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "稀疏公共设施（学校、医院等）需要大带宽（2000-8000米）以保证服务覆盖的连续性，避免大面积零值区域"
+    },
+    "linear_distribution": {
+      "keywords": [
+        "metro", "subway", "bus stop", "station", "transit",
+        "地铁站", "公交站", "站点", "轨道", "沿线"
+      ],
+      "base_value": 700,
+      "typical_range": [500, 1000],
+      "adjustment_rules": [
+        {"if": "constraint contains 连续", "multiply": 1.1, "note": "形成连续带状需稍大带宽"},
+        {"if": "constraint contains 带状", "multiply": 1.1, "note": "带状结构需稍大带宽"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "线性分布的交通设施点，需要适中带宽形成连续的服务带，不宜过大否则带状特征消失"
+    },
+    "shared_mobility": {
+      "keywords": [
+        "bike", "scooter", "sharing", "rental",
+        "共享单车", "共享", "租赁", "单车"
+      ],
+      "base_value": 5000,
+      "typical_range": [2000, 8000],
+      "adjustment_rules": [
+        {"if": "spatial_scale == urban", "set": 5000, "range": [2000, 8000], "note": "城市级别共享单车分析需要大带宽"},
+        {"if": "constraint contains 城市级别", "set": 5000, "range": [2000, 8000], "note": "城市级别需要大带宽"},
+        {"if": "constraint contains 碎片化", "multiply": 2.0, "note": "避免过度碎片化需显著增大带宽"},
+        {"if": "density_context == high", "multiply": 0.9, "note": "高密度区域可适当减小带宽"},
+        {"if": "constraint contains 热点", "multiply": 0.8, "note": "突出热点需要较小带宽"}
+      ],
+      "scenario_overrides": {
+        "urban_scale": {"range": [2000, 8000], "base_value": 5000, "note": "城市级别需要大带宽"},
+        "avoid_fragmentation": {"range": [3000, 8000], "base_value": 5000, "note": "避免碎片化需要大带宽"}
+      },
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "城市级别共享单车分析需要大带宽（2000-8000米）以揭示城市级别的骑行热点区域，避免过度碎片化"
+    },
+    "urban_mobility_hotspot": {
+      "keywords": [
+        "骑行热点", "出行热点", "城市骑行", "共享出行",
+        "mobility hotspot", "urban cycling", "trip hotspot",
+        "城市级热点", "骑行分布"
+      ],
+      "base_value": 5000,
+      "typical_range": [3000, 8000],
+      "adjustment_rules": [
+        {"if": "spatial_scale == urban", "set": 5000, "range": [3000, 8000]},
+        {"if": "analysis_purpose == macro_pattern", "set": 6000, "range": [4000, 8000]},
+        {"if": "analysis_purpose == local_hotspot", "set": 2000, "range": [1000, 3000]}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.95,
+      "notes": "城市级出行热点分析需要较大带宽揭示宏观分布格局"
+    },
+    "delivery_activity": {
+      "keywords": [
+        "外卖", "配送", "骑手", "快递", "即时配送",
+        "delivery", "courier", "food delivery", "express"
+      ],
+      "base_value": 3000,
+      "typical_range": [1500, 6000],
+      "adjustment_rules": [
+        {"if": "spatial_scale == urban", "set": 4000, "range": [2000, 6000]},
+        {"if": "spatial_scale == neighborhood", "set": 800, "range": [500, 1500]},
+        {"if": "analysis_purpose == service_coverage", "set": 2000}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "配送活动热点分析带宽取决于分析尺度"
+    },
+    "taxi_activity": {
+      "keywords": [
+        "出租车", "网约车", "叫车", "打车",
+        "taxi", "ride-hailing", "uber", "didi"
+      ],
+      "base_value": 4000,
+      "typical_range": [2000, 8000],
+      "adjustment_rules": [
+        {"if": "spatial_scale == urban", "set": 5000, "range": [3000, 8000]},
+        {"if": "analysis_type == pickup_hotspot", "set": 3000},
+        {"if": "analysis_type == dropoff_hotspot", "set": 3000}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "城市级出租车/网约车热点分析需要较大带宽"
+    }
+  },
+  "statistical_formulas": {
+    "annd_based": {
+      "formula": "bandwidth = k * ANND",
+      "recommended_k": 0.8,
+      "applicable_when": "always",
+      "use_as_reference": true,
+      "notes": "基于平均最近邻距离的统计公式，始终计算作为参考，与专家知识综合使用"
+    },
+    "sparse_annd_based": {
+      "formula": "bandwidth = k * ANND",
+      "recommended_k": 0.6,
+      "applicable_when": "clustering_index < 0.6",
+      "notes": "稀疏分布时使用较小k值，但ANND本身较大，结果仍会是较大带宽"
+    }
+  },
+  "adaptive_rules": {
+    "sparse_override": {
+      "condition": "clustering_index < 0.5 and annd_m > 1500",
+      "action": "set_min_bandwidth",
+      "value_formula": "max(1000, annd_m * 0.5)",
+      "priority": "high",
+      "notes": "稀疏数据强制使用基于ANND的较大带宽"
+    },
+    "dense_override": {
+      "condition": "clustering_index > 1.2 and annd_m < 500",
+      "action": "set_max_bandwidth",
+      "value_formula": "min(800, annd_m * 1.5)",
+      "priority": "high",
+      "notes": "密集数据限制带宽上限以突出热点"
+    }
+  },
+  "llm_guidance": {
+    "reasoning_template": "KDE bandwidth控制密度表面的平滑程度。当实体类型为{entity_type}时，基础带宽为{base_value}米。统计公式建议值为{statistical_value}米。对于稀疏分布(clustering_index<0.6)的数据，应优先考虑统计建议以避免大面积零值区域。",
+    "conflict_resolution": "当专家知识与统计特征差异>50%时：1)稀疏数据(clustering_index<0.6)优先统计值；2)密集数据优先专家值；3)中等密度取加权平均",
+    "constraint_priority": "约束条件'避免零值'、'最大化覆盖'应触发带宽增大；'突出热点'、'集聚区'应触发带宽减小"
+  },
+  "feedback_interpretation": {
+    "_description": "反馈优化阶段的调整方向规则，用于校验VLM建议是否符合GIS原理",
+    "over_smoothed": {
+      "keywords": ["过度平滑", "太平滑", "细节丢失", "热点不明显", "模糊", "过于均匀"],
+      "correct_action": "decrease",
+      "reason": "【GIS原理】过度平滑说明带宽太大，减小带宽可增加细节"
+    },
+    "zero_areas": {
+      "keywords": ["零值区域", "空白区域", "大面积空白", "覆盖不连续", "密度为零", "断裂"],
+      "correct_action": "increase",
+      "reason": "【GIS原理】零值区域说明带宽太小，增大带宽可使密度表面更连续"
+    },
+    "hotspots_unclear": {
+      "keywords": ["热点不清晰", "聚集不明显", "分布过于均匀"],
+      "correct_action": "decrease",
+      "reason": "【GIS原理】热点不清晰可能是带宽过大导致平滑过度"
+    },
+    "too_fragmented": {
+      "keywords": ["碎片化", "过于破碎", "噪声", "杂乱"],
+      "correct_action": "increase",
+      "reason": "【GIS原理】碎片化说明带宽太小，增大带宽可使表面更平滑"
+    }
+  }
+}

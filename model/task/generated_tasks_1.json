@@ -1,0 +1,42 @@
+[
+  {
+    "Task": "Extracting water bodies from Landsat-8 image.",
+    "SubTasks": "1.Identify water bodies using spectral bands\n2.Filter out non-water features using masking"
+  },
+  {
+    "Task": "Land use change detection. To analyze land use data (vector data) at two points in time to identify areas of change.",
+    "SubTasks": "1.Collect satellite imagery from two different years.\n2.Classify land use types for both years using supervised classification.\n3.Overlay land use classifications to detect changes."
+  },
+  {
+    "Task": "Analyze the impact of industrial pollution sources on the surrounding environment.",
+    "SubTasks": "1.Collect water samples from various locations.\n2.Test water samples for pollutants.\n3.Map pollutant concentrations.\n4.Identify pollution hotspots.\n5.Develop mitigation plans."
+  },
+  {
+    "Task": "Analyze panda distribution using density mapping and spatial analysis.",
+    "SubTasks": "1.Load panda habitat data layer.\n2.Create kernel density estimation model.\n3.Identify high-density areas.\n4.Analyze habitat fragmentation.\n5.Map potential corridors for conservation efforts."
+  },
+  {
+    "Task": "Calculate territory weight and generate density map.",
+    "SubTasks": "1.Calculate weight for each sampling point in study area.\n2.Perform kernel density analysis on study area.\n3.Convert density map units to 10 km² for study area."
+  },
+  {
+    "Task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
+    "SubTasks": "1.Use Neighborhood Analysis tool, set statistics type to 'Mean' and neighborhood type to 'Circle', size 9x9 to get mean value layer 'C'.\n2.Repeat step 1, set statistics type to 'Standard Deviation' to get standard deviation layer 'D'.\n3.Use Raster calculator with formula [C] / [D] to get slope gradient index layer."
+  },
+  {
+    "Task": "Slope of Aspect (SOA).",
+    "SubTasks": "1.Find the maximum elevation value H in the new DEM file.\n2.Use Raster calculator with formula (H-DEM) to get inverted DEM layer.\n3.Apply Aspect tool on the inverted DEM layer to extract aspect values.\n4.Calculate SOA for the inverted DEM, name it 'SOA2'.\n5.Calculate SOA for the original DEM, name it 'SOA1'."
+  },
+  {
+    "Task": "Terrain Ruggedness Index (TRI).",
+    "SubTasks": "1.Create a topographic position index raster using elevation data.\n2.Calculate the TRI using the topographic position index and elevation data.\n3.Identify areas with high erosion risk based on the TRI values."
+  },
+  {
+    "Task": "Surface Roughness.",
+    "SubTasks": "1.Select terrain layer, use Surface Roughness Calculation tool with default settings.\n2.Visualize surface roughness using the Roughness Mapping tool on the selected layer."
+  },
+  {
+    "Task": "Generate shaded contour lines from DEM data.",
+    "SubTasks": "1.Load the DEM layer.\n2.Extract aspect from DEM.\n3.Classify aspect into shaded and non-shaded areas based on light direction.\n4.Overlay shaded aspect with contour lines to generate shaded contour lines."
+  }
+]

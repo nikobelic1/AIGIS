@@ -1,0 +1,50 @@
+[
+  {
+    "algorithm_id":"qgis:slope",
+    "parameter_dictionary": {
+      "INPUT": "srtm_41_19.tif",
+      "Z_FACTOR": 1,
+      "OUTPUT": "slope.tif"
+    }
+  },
+  {
+    "algorithm_id": "qgis:aspect",
+    "parameter_dictionary": {
+      "INPUT": "srtm_41_19.tif",
+      "Z_FACTOR": 1,
+      "OUTPUT": "aspect.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+      "LAYERS" : "aspect.tif",
+      "EXPRESSION" : "\"aspect@1\" <= 90 OR \"aspect@1\" >= 270",
+      "OUTPUT" : "aspect_north.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+      "LAYERS": "slope.tif",
+      "EXPRESSION": "\"slope@1\" <= 2",
+      "OUTPUT": "slope_lte2.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+      "LAYERS": "slope.tif",
+      "EXPRESSION": "\"slope@1\" <= 5",
+      "OUTPUT": "slope_lte5.tif"
+    }
+  },
+  {
+    "algorithm_id":"native:rastercalc",
+    "parameter_dictionary": {
+      "LAYERS": ["aspect_north.tif","slope_lte2.tif","slope_lte5.tif"],
+      "EXPRESSION": "( \"aspect_north@1\" = 1 AND \"slope_lte5@1\" = 1 ) OR \"slope_lte2@1\" = 1",
+      "OUTPUT": "best_areas.tif"
+    }
+  }
+]

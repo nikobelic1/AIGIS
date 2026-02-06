@@ -1,0 +1,32 @@
+
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│                                                                              │
+│                         ▄▀▀ ▄▀█ █▀▀ ▀█▀ █▀▄▀█ █▀▀ █▀█                        │
+│                         █▀  █▀█ ▄▄█  █  █ ▀ █ █▄▄ █▀▀                        │
+│                                                                              │
+│                                                                              │
+│                                FastMCP 2.14.4                                │
+│                            https://gofastmcp.com                             │
+│                                                                              │
+│                    🖥  Server:      QGIS GDAL Raster                          │
+│                    🚀 Deploy free: https://fastmcp.cloud                     │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                          ✨ FastMCP 3.0 is coming!                           │
+│       Pin `fastmcp < 3` in production, then upgrade when you're ready.       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+[01/31/26 21:45:00] INFO     Starting MCP server 'QGIS GDAL       server.py:2580
+                             Raster' with transport 'sse' on                    
+                             http://127.0.0.1:32831/sse                         
+INFO:     Started server process [1547917]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('127.0.0.1', 32831): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+✓ Registered 40 QGIS GDAL Raster tools

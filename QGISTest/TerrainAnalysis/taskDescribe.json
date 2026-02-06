@@ -1,0 +1,61 @@
+[
+  {
+    "Task": "Calculate the slope and aspect of the raster image. Look for the best area: the slope is less than 5 degrees and the slope direction is facing north, if the slope is less than 2 degrees, the aspect is not considered.",
+    "SubTasks": [
+      {
+        "Task": "Calculate the slope.",
+        "Tool": "qgis:slope",
+        "Parameters": {
+          "INPUT": "srtm_41_19.tif",
+          "Z_FACTOR": 1,
+          "OUTPUT": "slope.tif"
+        }
+      },
+      {
+        "Task": "Calculate the aspect.",
+        "Tool": "qgis:aspect",
+        "Parameters": {
+          "INPUT": "srtm_41_19.tif",
+          "Z_FACTOR": 1,
+          "OUTPUT": "aspect.tif"
+        }
+      },
+      {
+        "Task": "Look for a north-facing slope.",
+        "Tool": "native:rastercalc",
+        "Parameters": {
+          "LAYERS" : "aspect.tif",
+          "EXPRESSION" : "\"aspect@1\" <= 90 OR \"aspect@1\" >= 270",
+          "OUTPUT" : "aspect_north.tif"
+        }
+      },
+      {
+        "Task": "Calculate the area where the slope is less than 2 degrees.",
+        "Tool": "native:rastercalc",
+        "Parameters": {
+          "LAYERS": "slope.tif",
+          "EXPRESSION": "\"slope@1\" <= 2",
+          "OUTPUT": "slope_lte2.tif"
+        }
+      },
+      {
+        "Task": "Calculate the area where the slope is less than 5 degrees.",
+        "Tool": "native:rastercalc",
+        "Parameters": {
+          "LAYERS": "slope.tif",
+          "EXPRESSION": "\"slope@1\" <= 5",
+          "OUTPUT": "slope_lte5.tif"
+        }
+      },
+      {
+        "Task": "Look for the best area: the slope is less than 5 degrees and the slope direction is facing north, if the slope is less than 2 degrees, the aspect is not considered.",
+        "Tool": "native:rastercalc",
+        "Parameters": {
+          "LAYERS": ["aspect_north.tif","slope_lte2.tif","slope_lte5.tif"],
+          "EXPRESSION": "( \"aspect_north@1\" = 1 AND \"slope_lte5@1\" = 1 ) OR \"slope_lte2@1\" = 1",
+          "OUTPUT": "best_areas.tif"
+        }
+      }
+    ]
+  }
+]

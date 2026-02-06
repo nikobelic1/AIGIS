@@ -1,0 +1,11 @@
+{
+  "main_task": "Extract building contours from remote sensing images and classify them",
+  "timestamp": "2026-01-28T13:50:08.608831",
+  "level1_subtasks": [],
+  "level2_subtasks": [],
+  "evaluation": null,
+  "optimization": null,
+  "human_feedback": null,
+  "feedback_analysis": null,
+  "error": "'NoneType' object has no attribute 'decompose_level1'"
+}

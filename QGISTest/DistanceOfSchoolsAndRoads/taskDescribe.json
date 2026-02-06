@@ -1,0 +1,39 @@
+
+[
+  {
+    "Task": "The main road is 50m, and the school is divided into a 1000m buffer zone, after which the overlap area is calculated.",
+    "SubTasks": [
+      {
+        "Task": "Calculate the buffer zone 50m from the main road.",
+        "Tool": "native:buffer",
+        "Parameters": {
+          "INPUT": "roads.shp",
+          "DISTANCE": 50,
+          "SEGMENTS": 5,
+          "DISSOLVE": true,
+          "OUTPUT": "roads_buffer.shp"
+        }
+      },
+      {
+        "Task": "Calculate the buffer zone of 1km from the school.",
+        "Tool": "native:buffer",
+        "Parameters": {
+          "INPUT": "schools.shp",
+          "DISTANCE": 1000,
+          "SEGMENTS": 5,
+          "DISSOLVE": true,
+          "OUTPUT": "schools_buffer.shp"
+        }
+      },
+      {
+        "Task": "Calculate the overlap area of the buffer zone 50m from the main road and 1km from the school.",
+        "Tool": "qgis:intersection",
+        "Parameters": {
+          "INPUT": "schools_buffer.shp",
+          "OVERLAY": "roads_buffer.shp",
+          "OUTPUT": "distance_of_schools_and_roads.shp"
+        }
+      }
+    ]
+  }
+]

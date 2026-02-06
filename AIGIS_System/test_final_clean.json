@@ -1,0 +1,96 @@
+{
+  "original_task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Calculate mean value layer using neighborhood analysis with circle neighborhood type and size 9x9."
+    },
+    {
+      "id": 2,
+      "description": "Calculate standard deviation layer using neighborhood analysis with circle neighborhood type and size 9x9."
+    },
+    {
+      "id": 3,
+      "description": "Calculate slope gradient index layer using raster calculator with formula [mean value layer] / [standard deviation layer]."
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Perform neighborhood analysis with circle neighborhood type and size 9x9"
+      },
+      {
+        "id": 2,
+        "description": "Extract mean value layer from the analysis result"
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "description": "Calculate standard deviation layer using circle neighborhood type and size 9x9"
+      },
+      {
+        "id": 2,
+        "description": "Overlay standard deviation layer with original terrain data"
+      },
+      {
+        "id": 3,
+        "description": "Analyze the overlay to identify terrain anomalies"
+      }
+    ],
+    "3": [
+      {
+        "need_further_decompose": true,
+        "subtasks": [
+          {
+            "id": 1,
+            "description": "Use Neighborhood Analysis tool, set statistics type to 'Mean' and neighborhood type to 'Circle', size 9x9 to get mean value layer 'C'."
+          },
+          {
+            "id": 2,
+            "description": "Repeat step 1, set statistics type to 'Standard Deviation' to get standard deviation layer 'D'."
+          },
+          {
+            "id": 3,
+            "description": "Use Raster calculator with formula [C] / [D] to get slope gradient index layer."
+          }
+        ]
+      }
+    ]
+  },
+  "evaluation": {
+    "level1_score": 0.94,
+    "decomposable_tasks": [
+      {
+        "index": 0,
+        "task_id": 1,
+        "description": "Calculate mean value layer using neighborhood analysis with circle neighborhood type and size 9x9."
+      },
+      {
+        "index": 1,
+        "task_id": 2,
+        "description": "Calculate standard deviation layer using neighborhood analysis with circle neighborhood type and size 9x9."
+      },
+      {
+        "index": 2,
+        "task_id": 3,
+        "description": "Calculate slope gradient index layer using raster calculator with formula [mean value layer] / [standard deviation layer]."
+      }
+    ],
+    "level2_scores": {
+      "1": 1.0,
+      "2": 0.96,
+      "3": 1.0
+    },
+    "level2_avg_score": 0.9866666666666667
+  },
+  "optimization_stats": {
+    "level1_iterations": 1,
+    "level1_target_score": 0.65,
+    "level2_threshold": 0.6,
+    "total_level1_tasks": 3,
+    "total_level2_tasks": 6
+  },
+  "timestamp": "2026-01-31T15:01:20.347652"
+}

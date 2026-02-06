@@ -1,0 +1,214 @@
+{
+  "semantic_type": "spatial_resolution",
+  "description": "栅格像元大小，决定空间精度",
+  "global_constraints": {
+    "min_value": 1,
+    "max_value": 500,
+    "unit": "meters"
+  },
+  "scale_adaptations": {
+    "neighborhood": {
+      "description": "街区/社区尺度",
+      "factor": 0.5,
+      "range_multiplier": 0.7,
+      "reason": "街区尺度需要较高分辨率以捕捉细节"
+    },
+    "urban": {
+      "description": "城市尺度",
+      "factor": 1.0,
+      "range_multiplier": 1.0,
+      "reason": "城市尺度为标准参考，不调整"
+    },
+    "regional": {
+      "description": "区域尺度",
+      "factor": 2.0,
+      "range_multiplier": 2.5,
+      "reason": "区域尺度可以使用较低分辨率"
+    },
+    "national": {
+      "description": "国家尺度",
+      "factor": 5.0,
+      "range_multiplier": 10.0,
+      "reason": "国家尺度可以使用很低分辨率"
+    }
+  },
+  "entity_knowledge": {
+    "polygon_feature": {
+      "keywords": [
+        "polygon", "area", "面", "区域", "斑块"
+      ],
+      "base_value": 30,
+      "typical_range": [10, 60],
+      "adjustment_rules": [
+        {"if": "median_area < 5000", "set": 15, "note": "中小面积要素需较小像元"},
+        {"if": "median_area > 50000", "set": 50, "note": "大面积要素可用较大像元"},
+        {"if": "constraint contains 小斑块", "multiply": 0.6, "note": "避免小斑块消失需小像元"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "通用面要素的默认规则"
+    },
+    "small_polygon": {
+      "keywords": [
+        "parking", "temple", "shrine", "booth", "kiosk",
+        "停车", "寺庙", "亭", "报亭", "小型设施", "小型建筑"
+      ],
+      "base_value": 10,
+      "typical_range": [5, 20],
+      "adjustment_rules": [
+        {"if": "median_area < 2000", "set": 8, "note": "极小面积要素需极小像元"},
+        {"if": "median_area < 1000", "set": 5, "note": "微小面积要素需最小像元"},
+        {"if": "min_feature_width_m < 30", "set_max": 10, "note": "窄要素强制小像元"},
+        {"if": "constraint contains 可识别", "multiply": 0.7, "note": "保持可识别性需小像元"},
+        {"if": "constraint contains 独立性", "multiply": 0.8, "note": "保持独立性需小像元"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "小型面要素（停车场、寺庙等）需要较小像元以保持可识别性，cell_size不应超过最小要素宽度的一半"
+    },
+    "large_polygon": {
+      "keywords": [
+        "park", "forest", "farm", "orchard", "lake",
+        "公园", "森林", "农场", "果园", "湖泊", "绿地"
+      ],
+      "base_value": 30,
+      "typical_range": [15, 60],
+      "adjustment_rules": [
+        {"if": "constraint contains 整体格局", "multiply": 1.2, "note": "突出整体格局可用较大像元"},
+        {"if": "constraint contains 边界细节", "multiply": 0.7, "note": "关注边界细节需小像元"},
+        {"if": "median_area > 100000", "set": 50, "note": "超大面积可用大像元"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "大型面要素（公园、果园等）可以使用较大像元表达整体格局"
+    },
+    "line_feature": {
+      "keywords": [
+        "line", "road", "river", "线", "道路", "河流", "管线"
+      ],
+      "base_value": 20,
+      "typical_range": [10, 50],
+      "adjustment_rules": [
+        {"if": "constraint contains 连续性", "multiply": 0.8, "note": "保持连续性需小像元"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "线要素栅格化需要保证线的连续性"
+    },
+    "transport_line": {
+      "keywords": [
+        "metro", "subway", "railway", "rail",
+        "地铁", "轨道", "铁路", "高铁线"
+      ],
+      "base_value": 25,
+      "typical_range": [15, 50],
+      "adjustment_rules": [
+        {"if": "constraint contains 连续", "multiply": 0.9, "note": "保持连续性稍减小像元"},
+        {"if": "constraint contains 走向", "multiply": 1.0, "note": "表达走向用标准像元"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "交通线路需要适中像元保持连续性和走向表达"
+    },
+    "point_feature": {
+      "keywords": [
+        "point", "点", "POI"
+      ],
+      "base_value": 25,
+      "typical_range": [15, 50],
+      "adjustment_rules": [
+        {"if": "density > 0.001", "multiply": 0.8, "note": "高密度点需小像元区分"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "点要素栅格化根据密度调整像元大小"
+    },
+    "building_polygon": {
+      "keywords": [
+        "building", "house", "structure",
+        "建筑", "房屋", "构筑物"
+      ],
+      "base_value": 15,
+      "typical_range": [5, 30],
+      "adjustment_rules": [
+        {"if": "median_area < 500", "set": 5, "note": "小型建筑需极小像元"},
+        {"if": "median_area < 2000", "set": 10, "note": "中小建筑需小像元"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "建筑物面要素通常面积较小，需要较小像元"
+    }
+  },
+  "statistical_formulas": {
+    "min_width_based": {
+      "formula": "cell_size = min_feature_width / 2",
+      "recommended_k": 0.5,
+      "applicable_when": "always",
+      "is_hard_constraint": true,
+      "notes": "【硬约束】cell_size必须小于等于最小要素尺寸的一半，否则小要素会消失"
+    },
+    "median_area_based": {
+      "formula": "cell_size = sqrt(median_area) / 5",
+      "recommended_k": 0.2,
+      "applicable_when": "geometry_type == polygon",
+      "notes": "基于中位数面积估算合适的像元大小"
+    }
+  },
+  "adaptive_rules": {
+    "small_feature_hard_constraint": {
+      "condition": "min_feature_width_m > 0 and min_feature_width_m < 100",
+      "action": "set_max_cell_size",
+      "value_formula": "min_feature_width_m / 2",
+      "priority": "critical",
+      "is_hard_constraint": true,
+      "notes": "【硬约束】小要素宽度限制cell_size上限，确保要素不消失"
+    },
+    "small_area_hard_constraint": {
+      "condition": "median_feature_area_m2 > 0 and median_feature_area_m2 < 5000",
+      "action": "set_max_cell_size",
+      "value_formula": "max(5, sqrt(median_feature_area_m2) / 3)",
+      "priority": "critical",
+      "is_hard_constraint": true,
+      "notes": "【硬约束】小面积要素限制cell_size上限"
+    },
+    "preserve_identifiability": {
+      "condition": "constraint contains 可识别 or constraint contains 独立",
+      "action": "multiply_range",
+      "value": 0.6,
+      "priority": "high",
+      "notes": "保持可识别性/独立性约束强制缩小像元范围"
+    }
+  },
+  "llm_guidance": {
+    "reasoning_template": "栅格化的cell_size决定空间精度。最小要素宽度为{min_width}米，根据硬约束cell_size必须≤{max_allowed}米。中位数面积为{median_area}平方米，建议cell_size约为{suggested}米。约束条件'{constraints}'需要{constraint_action}。",
+    "hard_constraints": [
+      "cell_size ≤ min_feature_width / 2 (确保小要素不消失)",
+      "对于小型面要素(median_area < 5000), cell_size ≤ sqrt(median_area) / 3"
+    ],
+    "conflict_resolution": "硬约束优先级最高，不可违反；约束条件次之；专家知识和统计特征最后",
+    "constraint_priority": "'保持可识别'、'避免消失'、'保持独立性'约束应触发cell_size减小；'整体格局'、'宏观分布'约束允许cell_size增大"
+  },
+  "feedback_interpretation": {
+    "_description": "反馈优化阶段的调整方向规则，用于校验VLM建议是否符合GIS原理",
+    "features_disappeared": {
+      "keywords": ["消失", "丢失", "看不到", "要素缺失", "无法识别"],
+      "correct_action": "decrease",
+      "reason": "【GIS原理】要素消失说明像元太大，减小cell_size可保留更多细节"
+    },
+    "over_fragmented": {
+      "keywords": ["过度分割", "碎片化", "破碎", "不连续"],
+      "correct_action": "increase",
+      "reason": "【GIS原理】过度分割可能是像元太小导致，适当增大cell_size"
+    },
+    "resolution_too_coarse": {
+      "keywords": ["分辨率太低", "太粗糙", "精度不足", "模糊"],
+      "correct_action": "decrease",
+      "reason": "【GIS原理】分辨率不足需要减小cell_size"
+    },
+    "data_volume_too_large": {
+      "keywords": ["数据量过大", "计算过慢", "栅格过多"],
+      "correct_action": "increase",
+      "reason": "【GIS原理】数据量过大可适当增大cell_size减少栅格数量"
+    }
+  }
+}

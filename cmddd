@@ -1,0 +1,29 @@
+docker run -d --name wzy_milvus -p 0:19530 -p 0:9091 milvusdb/milvus:latest
+
+docker run -p 57577:3000 -e MILVUS_URL=172.20.0.1:19530 zilliz/attu:v2.6
+
+docker run -d -p 57576:3000 -e MILVUS_URL=172.20.0.1:19530 --name attu zilliz/attu:v2.6
+
+conda activate /mnt/data/wzy/conda_envs/AIGIS
+
+docker images
+
+docker start attu
+
+docker stop attu
+
+
+cd /home/wzy/大论文实验补齐/AIGIS_System && python -c "
+from example_usage import example_real_model
+example_real_model()
+"
+
+python example_usage.py 2
+
+cd /home/wzy/大论文实验补齐/AIGIS_System && python start_langgraph_system.py --task "Extracting basic terrain indicators, Slope of Slope (SOS)." --output test_with_stats.json
+
+/mnt/data/wzy/conda_envs/AIGIS/etc/conda/activate.d/qgis_env.sh
+
+toolCorpus 查询 → Tool 名称（忽略大小写匹配） → 找到 MCP 工具 → 调用 mcp_function_name
+
+cd /home/wzy/大论文实验补齐/AIGIS_System && python start_langgraph_system.py --task "Extracting basic terrain indicators, Slope of Slope (SOS)." --output test_with_stats.json

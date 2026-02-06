@@ -1,0 +1,43 @@
+
+[
+  {
+    "Task": "Network analysis, calculating the shortest distance road path at two points, road information within 250m of two points, and the fastest path to reach under speed limit.",
+    "SubTasks": [
+      {
+        "Task": "Knowing the road information (location, speed limit) and the coordinate information of the two points, the shortest path between the two points is calculated.",
+        "Tool": "native:shortestpathpointtopoint",
+        "Parameters": {
+          "INPUT" : "network_lines.shp" ,
+          "STRATEGY" : "0" ,
+          "START_POINT" : "-337683.4612964916741475,14891793.3248812425881624" ,
+          "END_POINT" : "-338394.3781897454755381,14891385.9418196231126785" ,
+          "OUTPUT" : "shortest_path.shp"
+        }
+      },
+      {
+        "Task": "Information on the road that can be reached within 250m of the display point.",
+        "Tool": "qgis:serviceareafromlayer",
+        "Parameters": {
+          "INPUT" : "network_lines.shp" ,
+          "START_POINTS" : "network_points.shp",
+          "STRATEGY" : "0" ,
+          "TRAVEL_COST" : 250 ,
+          "OUTPUT" : "service.shp"
+        }
+      },
+      {
+        "Task": "If the driving speed is 50 km/h, the fastest route between the two points is calculated, taking into account the road speed limit.",
+        "Tool": "native:shortestpathpointtopoint",
+        "Parameters": {
+          "INPUT" : "network_lines.shp" ,
+          "STRATEGY" : "1" ,
+          "START_POINT" : "-337683.4612964916741475,14891793.3248812425881624" ,
+          "END_POINT" : "-338394.3781897454755381,14891385.9418196231126785" ,
+          "SPEED_FIELD" : "speed" ,
+          "DEFAULT_SPEED" : 50 ,
+          "OUTPUT" : "fast_path.shp"
+        }
+      }
+    ]
+  }
+]

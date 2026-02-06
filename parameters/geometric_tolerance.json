@@ -1,0 +1,155 @@
+{
+  "semantic_type": "geometric_tolerance",
+  "description": "几何简化或泛化的容差",
+  "global_constraints": {
+    "min_value": 0.1,
+    "max_value": 500,
+    "unit": "meters"
+  },
+  "entity_knowledge": {
+    "road_network": {
+      "keywords": [
+        "road", "street", "highway", "primary", "secondary", "tertiary",
+        "道路", "街道", "公路", "主干道", "次干道", "支路"
+      ],
+      "base_value": 15,
+      "typical_range": [10, 30],
+      "adjustment_rules": [
+        {"if": "sinuosity_index > 1.5", "multiply": 0.7, "note": "弯曲道路需小容差"},
+        {"if": "road_class == primary", "multiply": 1.2, "note": "主干道可用大容差"},
+        {"if": "road_class == secondary", "multiply": 1.0, "note": "次干道用中等容差"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "人工道路通常较规则，可以使用中等容差"
+    },
+    "river_network": {
+      "keywords": [
+        "river", "waterway", "河流", "大河", "江"
+      ],
+      "base_value": 10,
+      "typical_range": [5, 20],
+      "adjustment_rules": [
+        {"if": "sinuosity_index > 2.0", "multiply": 0.6, "note": "高弯曲度河流需小容差"},
+        {"if": "sinuosity_index > 1.5", "multiply": 0.8, "note": "中等弯曲度需较小容差"},
+        {"if": "constraint contains 自然", "multiply": 0.7, "note": "保护自然形态需小容差"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "自然河流弯曲度高，需要小容差保持自然形态"
+    },
+    "stream_network": {
+      "keywords": [
+        "stream", "creek", "brook", "小溪", "溪流", "细小水系", "支流"
+      ],
+      "base_value": 5,
+      "typical_range": [2, 10],
+      "adjustment_rules": [
+        {"if": "sinuosity_index > 1.5", "multiply": 0.6, "note": "小溪弯曲多需极小容差"},
+        {"if": "constraint contains 保守", "multiply": 0.5, "note": "保守简化需极小容差"},
+        {"if": "constraint contains 细节", "multiply": 0.6, "note": "保留细节需小容差"},
+        {"if": "feature_complexity > 0.5", "multiply": 0.7, "note": "高复杂度需小容差"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "小溪通常复杂度高、弯曲多，需要非常小的容差以保持自然细节"
+    },
+    "railway_network": {
+      "keywords": [
+        "railway", "rail", "railroad", "train", "铁路", "轨道", "铁道", "高铁"
+      ],
+      "base_value": 20,
+      "typical_range": [10, 40],
+      "adjustment_rules": [
+        {"if": "constraint contains 规则", "multiply": 1.2, "note": "保持规则性允许大容差"},
+        {"if": "sinuosity_index < 1.2", "multiply": 1.3, "note": "线型规则可用大容差"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "铁路是人工设施，线型规则，允许较大简化容差"
+    },
+    "canal_network": {
+      "keywords": [
+        "canal", "ditch", "drainage", "运河", "人工水道", "排水渠", "灌渠"
+      ],
+      "base_value": 12,
+      "typical_range": [5, 25],
+      "adjustment_rules": [
+        {"if": "sinuosity_index > 1.5", "multiply": 0.7, "note": "弯曲段需小容差"},
+        {"if": "sinuosity_index < 1.2", "multiply": 1.3, "note": "直线段可用大容差"},
+        {"if": "constraint contains 过度简化", "multiply": 0.6, "note": "避免过度简化需小容差"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 1.0,
+      "notes": "运河混合人工直线与自然弯曲，需要中等偏小的容差"
+    },
+    "coastline": {
+      "keywords": [
+        "coast", "shore", "海岸线", "岸线", "湖岸"
+      ],
+      "base_value": 15,
+      "typical_range": [5, 30],
+      "adjustment_rules": [
+        {"if": "sinuosity_index > 2.0", "multiply": 0.5, "note": "复杂海岸线需小容差"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "海岸线形态复杂，简化时需要保持特征"
+    },
+    "boundary": {
+      "keywords": [
+        "boundary", "border", "admin", "边界", "行政边界", "区划"
+      ],
+      "base_value": 20,
+      "typical_range": [10, 50],
+      "adjustment_rules": [
+        {"if": "boundary_type == natural", "multiply": 0.6, "note": "自然边界需小容差"},
+        {"if": "boundary_type == administrative", "multiply": 1.2, "note": "行政边界可用大容差"}
+      ],
+      "source": "expert_knowledge",
+      "confidence": 0.9,
+      "notes": "边界简化需要考虑是自然边界还是行政边界"
+    }
+  },
+  "statistical_formulas": {
+    "vertex_density_based": {
+      "formula": "tolerance = k / vertex_density",
+      "recommended_k": 1.0,
+      "applicable_when": "vertex_density > 0",
+      "notes": "基于节点密度的容差估算，节点越密需要越小容差"
+    },
+    "sinuosity_based": {
+      "formula": "tolerance = base_value / sinuosity_index",
+      "recommended_k": 1.0,
+      "applicable_when": "sinuosity_index > 1.0",
+      "notes": "基于弯曲度的容差估算，弯曲度越高需要越小容差"
+    }
+  },
+  "adaptive_rules": {
+    "high_complexity_override": {
+      "condition": "sinuosity_index > 1.8 or feature_complexity > 0.5",
+      "action": "set_max_tolerance",
+      "value_formula": "min(typical_max, 10)",
+      "priority": "high",
+      "notes": "高复杂度/高弯曲度线要素强制限制容差上限"
+    },
+    "conservative_constraint_override": {
+      "condition": "constraint contains 保守 or constraint contains 细节 or constraint contains 自然",
+      "action": "multiply_range",
+      "value": 0.5,
+      "priority": "high",
+      "notes": "保守简化约束强制缩小容差范围"
+    }
+  },
+  "llm_guidance": {
+    "reasoning_template": "几何简化容差控制简化程度。弯曲度指数(sinuosity_index)={sinuosity_index}，{sinuosity_desc}。当实体类型为{entity_type}时，基础容差为{base_value}米。约束条件'{constraints}'需要{constraint_action}。",
+    "sinuosity_interpretation": {
+      "low": {"range": [1.0, 1.2], "desc": "线型规则，可用较大容差"},
+      "medium": {"range": [1.2, 1.5], "desc": "中等弯曲，需中等容差"},
+      "high": {"range": [1.5, 2.0], "desc": "弯曲较多，需较小容差"},
+      "very_high": {"range": [2.0, 999], "desc": "高度弯曲，需极小容差"}
+    },
+    "conflict_resolution": "约束条件优先级最高；弯曲度约束优先于节点密度；自然线要素优先保形态，人工线要素可激进简化",
+    "constraint_priority": "'保守'、'保留细节'、'自然形态'约束应触发容差减小；'减少节点'、'规则性'约束允许容差增大"
+  }
+}

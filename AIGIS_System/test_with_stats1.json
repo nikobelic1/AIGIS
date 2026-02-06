@@ -1,0 +1,62 @@
+{
+  "original_task": "Extracting basic terrain indicators, Slope of Slope (SOS).",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Extract DEM layer slope data"
+    },
+    {
+      "id": 2,
+      "description": "Calculate slope of slope from slope data"
+    },
+    {
+      "id": 3,
+      "description": "Invert DEM layer to find maximum elevation value H"
+    },
+    {
+      "id": 4,
+      "description": "Calculate SOA for inverted DEM layer"
+    },
+    {
+      "id": 5,
+      "description": "Calculate SOA for original DEM layer"
+    },
+    {
+      "id": 6,
+      "description": "Correct SOA using Raster calculator formula"
+    },
+    {
+      "id": 7,
+      "description": "Perform Neighborhood Analysis to get maximum value layer 'A'"
+    },
+    {
+      "id": 8,
+      "description": "Perform Neighborhood Analysis to get minimum value layer 'B'"
+    },
+    {
+      "id": 9,
+      "description": "Calculate terrain ruggedness index layer using Raster calculator"
+    },
+    {
+      "id": 10,
+      "description": "Extract slope data layer from DEM"
+    },
+    {
+      "id": 11,
+      "description": "Calculate surface roughness from slope data"
+    }
+  ],
+  "level2_subtasks": {},
+  "evaluation": {
+    "level1_score": 0.7,
+    "decomposable_tasks": []
+  },
+  "optimization_stats": {
+    "level1_iterations": 1,
+    "level1_target_score": 0.65,
+    "level2_threshold": 0.6,
+    "total_level1_tasks": 11,
+    "total_level2_tasks": 0
+  },
+  "timestamp": "2026-01-28T20:37:16.932150"
+}

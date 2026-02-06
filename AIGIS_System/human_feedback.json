@@ -1,0 +1,162 @@
+[
+  {
+    "task_id": "Conduct vegetation coverage as_1769579528.434455",
+    "timestamp": "2026-01-28T13:52:08.434599",
+    "original_decomposition": [
+      {
+        "id": 1,
+        "description": "id: 1, description: Extract vegetation index layer from satellite imagery"
+      },
+      {
+        "id": 2,
+        "description": "id: 2, description: Analyze vegetation index trends over the last five years"
+      },
+      {
+        "id": 3,
+        "description": "id: 2, description: Calculate Normalized Difference Vegetation Index (NDVI) for each image"
+      },
+      {
+        "id": 4,
+        "description": "id: 3, description: Perform change detection analysis to identify vegetation changes"
+      }
+    ],
+    "user_feedback": {
+      "need_redo": true
+    },
+    "ratings": {
+      "completeness": 10,
+      "logical": 10,
+      "granularity": 10
+    }
+  },
+  {
+    "task_id": "Generate shaded contour lines _1769586113.137457",
+    "timestamp": "2026-01-28T15:41:53.137589",
+    "original_decomposition": [
+      {
+        "id": 1,
+        "description": "Load the DEM layer"
+      },
+      {
+        "id": 2,
+        "description": "Extract aspect from DEM"
+      },
+      {
+        "id": 3,
+        "description": "Classify aspect into shaded and non-shaded areas"
+      }
+    ],
+    "user_feedback": {
+      "need_redo": false
+    },
+    "ratings": {
+      "completeness": 10,
+      "logical": 10,
+      "granularity": 10
+    }
+  },
+  {
+    "task_id": "Generate shaded contour lines _1769589312.938497",
+    "timestamp": "2026-01-28T16:35:12.938634",
+    "original_decomposition": [
+      {
+        "id": 1,
+        "description": "Load the DEM layer"
+      },
+      {
+        "id": 2,
+        "description": "Extract aspect from DEM"
+      },
+      {
+        "id": 3,
+        "description": "Classify aspect into shaded and non-shaded areas"
+      }
+    ],
+    "user_feedback": {
+      "need_redo": true
+    },
+    "ratings": {
+      "completeness": 5.0,
+      "logical": 2.0,
+      "granularity": 1
+    }
+  },
+  {
+    "task_id": "Generate shaded contour lines _1769590212.212348_iter1",
+    "timestamp": "2026-01-28T16:50:12.212582",
+    "original_decomposition": [
+      {
+        "id": 1,
+        "description": "Load the DEM layer"
+      },
+      {
+        "id": 2,
+        "description": "Extract aspect from DEM"
+      },
+      {
+        "id": 3,
+        "description": "Classify aspect into shaded and non-shaded areas"
+      }
+    ],
+    "user_feedback": {
+      "need_redo": true
+    },
+    "ratings": {
+      "completeness": 2.0,
+      "logical": 5.0,
+      "granularity": 5.0
+    }
+  },
+  {
+    "task_id": "Generate shaded contour lines _1769590502.473363_iter1",
+    "timestamp": "2026-01-28T16:55:02.473610",
+    "original_decomposition": [
+      {
+        "id": 1,
+        "description": "Load the DEM layer"
+      },
+      {
+        "id": 2,
+        "description": "Extract aspect from DEM"
+      },
+      {
+        "id": 3,
+        "description": "Classify aspect into shaded and non-shaded areas"
+      }
+    ],
+    "user_feedback": {
+      "need_redo": true
+    },
+    "ratings": {
+      "completeness": 8.0,
+      "logical": 4.0,
+      "granularity": 6.0
+    }
+  },
+  {
+    "task_id": "Generate shaded contour lines _1769590699.694882_iter1",
+    "timestamp": "2026-01-28T16:58:19.695134",
+    "original_decomposition": [
+      {
+        "id": 1,
+        "description": "Load the DEM layer"
+      },
+      {
+        "id": 2,
+        "description": "Extract aspect from DEM"
+      },
+      {
+        "id": 3,
+        "description": "Classify aspect into shaded and non-shaded areas"
+      }
+    ],
+    "user_feedback": {
+      "need_redo": true
+    },
+    "ratings": {
+      "completeness": 5.0,
+      "logical": 6.0,
+      "granularity": 7.0
+    }
+  }
+]
