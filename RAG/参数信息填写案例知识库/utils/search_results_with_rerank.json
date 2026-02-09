@@ -1,0 +1,32 @@
+[
+  {
+    "rank": 1,
+    "rerank_score": 0.1912231594324112,
+    "subtask_similarity": 0.5383759140968323,
+    "Subtask": "Create a map that highlights the recreational trails and mountain biking routes within a national park, using the terrain's shaded relief to emphasize key trail features.",
+    "Tool": "Hillshade",
+    "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+    "Parameters": "{'INPUT': ['Please input DEM raster layer path'], 'Z_FACTOR': 1, 'AZIMUTH': 300, 'V_ANGLE': 40, 'OUTPUT': ['Please input output hillshade raster path']}",
+    "Reason": "Provides intuitive 3D-like basemap highlighting terrain challenges (ridges, valleys, elevation changes). AZIMUTH=300° and V_ANGLE=40° create visually effective shading, helping trail users visualize route difficulty and scenic features for recreation planning."
+  },
+  {
+    "rank": 2,
+    "rerank_score": 0.15028466284275055,
+    "subtask_similarity": 0.5530029535293579,
+    "Subtask": "Create a shaded relief map of a given DEM to visualize elevation data for cartography purposes.",
+    "Tool": "Hillshade",
+    "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+    "Parameters": "{'INPUT': ['Please input DEM raster layer path'], 'Z_FACTOR': 1, 'AZIMUTH': 300, 'V_ANGLE': 40, 'OUTPUT': ['Please input output hillshade raster path']}",
+    "Reason": "Generates aesthetic shaded relief using default illumination angles (AZIMUTH=300° from NW, V_ANGLE=40° vertical angle) to create visually appealing 3D-like terrain representation. Z_FACTOR=1 maintains natural proportions, suitable for professional cartographic products and presentations."
+  },
+  {
+    "rank": 3,
+    "rerank_score": 0.08950188010931015,
+    "subtask_similarity": 0.5724340677261353,
+    "Subtask": "Create a shaded relief map from a DEM to visualize the topography of a mountainous area.",
+    "Tool": "Relief",
+    "Tool_description": "Generate a shaded relief map from DEM to highlight terrain features visually.",
+    "Parameters": "{'INPUT': ['Please input DEM raster layer path'], 'Z_FACTOR': 1, 'AUTO_COLORS': True, 'OUTPUT': ['Please input output relief map path']}",
+    "Reason": "Generates color-coded relief map with AUTO_COLORS=true for automatic elevation classification, enhancing visual identification of terrain features and geological structures. Z_FACTOR=1 maintains natural vertical proportions for accurate topographic representation."
+  }
+]

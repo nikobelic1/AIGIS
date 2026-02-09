@@ -1,0 +1,24 @@
+{
+  "Subtask": "Areas with slopes between 9 and 30 degrees are screened.",
+  "Tool": "Raster calculator",
+  "Tool_description": "Raster calculator tool description",
+  "Parameters": {
+    "LAYERS": [
+      "path/to/input_raster.tif"
+    ],
+    "EXPRESSION": "atan(atan(sqrt(pow(x,2) + pow(y,2))) * 57.29577951308232) > 9 && atan(atan(sqrt(pow(x,2) + pow(y,2))) * 57.29577951308232) < 30",
+    "EXTENT": [
+      0,
+      0,
+      100,
+      100
+    ],
+    "CELL_SIZE": "",
+    "CRS": "EPSG:4326",
+    "CREATION_OPTIONS": "",
+    "OUTPUT": [
+      "path/to/output_slopes.tif"
+    ]
+  },
+  "Reason": "自动生成的Raster calculator参数，用于完成子任务：Areas with slopes between 9 and 30 degrees are screened."
+}

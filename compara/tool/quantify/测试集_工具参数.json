@@ -1,0 +1,318 @@
+[
+    {
+        "Subtask": "Use Raster calculator to calculate NDWI of Landsat-8 image",
+        "Tool": "Raster calculator",
+        "Tool_description": "This algorithm allows performing algebraic operations using raster layers. The resulting layer will have its values computed according to an expression. The expression can contain numerical values, operators and references to any of the layers in the current project. The following functions are also supported: sin(), cos(), tan(), atan2(), ln(), log10(). Layers are referred by their name as displayed in the layer list and the number of the band to use (based on 1), using the pattern 'layer_name@band number'. For NDWI calculation, the formula is typically (Green - NIR) / (Green + NIR).",
+        "Parameters": {
+            "EXPRESSION": "(\"landsat8@3\" - \"landsat8@5\") / (\"landsat8@3\" + \"landsat8@5\")",
+            "LAYERS": ["landsat8.tif"],
+            "CELLSIZE": 0,
+            "OUTPUT": "ndwi.tif"
+        }
+    },
+    {
+        "Subtask": "Reclassify NDWI Images, Separate bodies of water (high NDWI values) from other features",
+        "Tool": "Reclassify by table",
+        "Tool_description": "Reclassifies a raster band by assigning new class values based on the ranges specified in a fixed table. This tool is useful for separating water bodies (high NDWI values) from other features by setting threshold values to create binary or multi-class outputs.",
+        "Parameters": {
+            "INPUT_RASTER": "ndwi.tif",
+            "RASTER_BAND": 1,
+            "TABLE": ["-1.0", "0.0", "0", "0.0", "1.0", "1"],
+            "NO_DATA": -9999,
+            "OUTPUT": "water_classified.tif"
+        }
+    },
+    {
+        "Subtask": "Vectorization of water body area",
+        "Tool": "Polygonize (raster to vector)",
+        "Tool_description": "Creates vector polygons for all connected regions of pixels in the raster sharing a common pixel value. Each polygon is created with an attribute indicating the pixel value of that polygon. This tool converts raster water body areas into vector polygon features.",
+        "Parameters": {
+            "INPUT": "water_classified.tif",
+            "BAND": 1,
+            "FIELD": "DN",
+            "EIGHT_CONNECTEDNESS": false,
+            "OUTPUT": "water_bodies.shp"
+        }
+    },
+    {
+        "Subtask": "Reclassify land use data to a common classification system",
+        "Tool": "Reclassify by table",
+        "Tool_description": "Reclassifies a raster band by assigning new class values based on the ranges specified in a fixed table. This ensures that land use data from different time periods use the same classification scheme for accurate comparison.",
+        "Parameters": {
+            "INPUT_RASTER": "landuse_t1.tif",
+            "RASTER_BAND": 1,
+            "TABLE": ["1", "10", "1", "11", "20", "2", "21", "30", "3"],
+            "OUTPUT": "landuse_t1_reclassified.tif"
+        }
+    },
+    {
+        "Subtask": "Overlay land use data from two points in time to identify areas of change",
+        "Tool": "Intersection",
+        "Tool_description": "Extracts the portions of features from the input layer that overlap features in the overlay layer. This algorithm is useful for identifying areas where land use has changed by comparing two time periods. The output contains only the overlapping areas with attributes from both layers.",
+        "Parameters": {
+            "INPUT": "landuse_t1_vector.shp",
+            "OVERLAY": "landuse_t2_vector.shp",
+            "INPUT_FIELDS": [],
+            "OVERLAY_FIELDS": [],
+            "OUTPUT": "landuse_change.shp"
+        }
+    },
+    {
+        "Subtask": "Calculate area of change",
+        "Tool": "Field calculator",
+        "Tool_description": "Opens the field calculator to perform calculations on the basis of existing attribute values or defined functions. Can be used to calculate the area of polygons representing land use changes. For polygon layers, the $area variable can be used to calculate feature areas.",
+        "Parameters": {
+            "INPUT": "landuse_change.shp",
+            "FIELD_NAME": "area_km2",
+            "FIELD_TYPE": 0,
+            "FIELD_LENGTH": 10,
+            "FIELD_PRECISION": 2,
+            "FORMULA": "$area / 1000000",
+            "OUTPUT": "landuse_change_with_area.shp"
+        }
+    },
+    {
+        "Subtask": "Generate a buffer for the source of the contamination",
+        "Tool": "Buffer",
+        "Tool_description": "Creates buffer zones around vector features at a specified distance. The buffer distance is measured in the layer's units. This tool can create circular buffers around point pollution sources, or buffers along linear or polygon features. Options include dissolving overlapping buffers and customizing end cap and join styles.",
+        "Parameters": {
+            "INPUT": "pollution_sources.shp",
+            "DISTANCE": 1000,
+            "SEGMENTS": 16,
+            "END_CAP_STYLE": 0,
+            "JOIN_STYLE": 0,
+            "MITER_LIMIT": 2,
+            "DISSOLVE": true,
+            "OUTPUT": "pollution_buffer.shp"
+        }
+    },
+    {
+        "Subtask": "Overlay the buffer with environmental data (e.g. land use, water bodies) to identify areas of impact",
+        "Tool": "Intersection",
+        "Tool_description": "Extracts the portions of features from the input layer that overlap features in the overlay layer. This finds the areas where pollution buffers intersect with environmental features like land use zones or water bodies. The output contains attributes from both input layers.",
+        "Parameters": {
+            "INPUT": "environmental_features.shp",
+            "OVERLAY": "pollution_buffer.shp",
+            "INPUT_FIELDS": [],
+            "OVERLAY_FIELDS": [],
+            "OUTPUT": "impact_areas.shp"
+        }
+    },
+    {
+        "Subtask": "Calculate the area of impact",
+        "Tool": "Field calculator",
+        "Tool_description": "Opens the field calculator to perform calculations on the basis of existing attribute values or defined functions. Can calculate the total area of environmental features affected by pollution sources. The $area variable provides feature area in the layer's CRS units.",
+        "Parameters": {
+            "INPUT": "impact_areas.shp",
+            "FIELD_NAME": "impact_area",
+            "FIELD_TYPE": 0,
+            "FIELD_LENGTH": 10,
+            "FIELD_PRECISION": 2,
+            "FORMULA": "$area",
+            "OUTPUT": "impact_areas_calculated.shp"
+        }
+    },
+    {
+        "Subtask": "Set analysis environment and workspace",
+        "Tool": "Set project variable",
+        "Tool_description": "Sets a project variable that can be used throughout the QGIS project. This is useful for establishing consistent parameters and paths for the analysis workflow.",
+        "Parameters": {
+            "NAME": "workspace",
+            "VALUE": "/path/to/panda_analysis"
+        }
+    },
+
+    {
+        "Subtask": "Select DEM layer, use Slope tool to extract slope data layer, name it 'Slope'",
+        "Tool": "Slope",
+        "Tool_description": "Calculates the slope (gradient) from a digital elevation model (DEM). The slope can be expressed in degrees or percent. Options include specifying the ratio of vertical to horizontal units, computing edge values, and choosing between different calculation algorithms (Horn's formula or Zevenbergen & Thorne formula).",
+        "Parameters": {
+            "INPUT": "dem.tif",
+            "BAND": 1,
+            "SCALE": 1.0,
+            "AS_PERCENT": false,
+            "COMPUTE_EDGES": false,
+            "ZEVENBERGEN": false,
+            "OUTPUT": "slope.tif"
+        }
+    },
+    {
+        "Subtask": "Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'",
+        "Tool": "Slope",
+        "Tool_description": "Calculates the slope (gradient) from the previously generated slope raster to obtain the slope of slope (SOS). This second-order derivative helps identify changes in terrain gradient, which is useful for geomorphological analysis and terrain classification.",
+        "Parameters": {
+            "INPUT": "slope.tif",
+            "BAND": 1,
+            "SCALE": 1.0,
+            "AS_PERCENT": false,
+            "COMPUTE_EDGES": false,
+            "ZEVENBERGEN": false,
+            "OUTPUT": "sos.tif"
+        }
+    },
+    {
+        "Subtask": "Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer",
+        "Tool": "Raster calculator",
+        "Tool_description": "This algorithm allows performing algebraic operations using raster layers. To create an inverted DEM, first find the maximum elevation value, then use the expression to subtract the DEM from this maximum value, effectively flipping the elevation values.",
+        "Parameters": {
+            "EXPRESSION": "3000 - \"dem@1\"",
+            "LAYERS": ["dem.tif"],
+            "CELLSIZE": 0,
+            "OUTPUT": "dem_inverted.tif"
+        }
+    },
+    {
+        "Subtask": "Use Aspect tool on inverted DEM layer to extract aspect values",
+        "Tool": "Aspect",
+        "Tool_description": "Calculates the aspect (orientation of slope) from a digital elevation model. Aspect identifies the downslope direction of the maximum rate of change from each cell to its neighbors. Values typically range from 0-360 degrees, representing the compass direction. Options include returning trigonometric angles and handling flat areas.",
+        "Parameters": {
+            "INPUT": "dem_inverted.tif",
+            "BAND": 1,
+            "TRIG_ANGLE": false,
+            "ZERO_FLAT": false,
+            "COMPUTE_EDGES": false,
+            "ZEVENBERGEN": false,
+            "OUTPUT": "aspect_inverted.tif"
+        }
+    },
+    {
+        "Subtask": "Calculate SOA for inverted DEM, name it 'SOA2'",
+        "Tool": "Slope",
+        "Tool_description": "Calculates the slope from the aspect raster of the inverted DEM. This represents one component of the slope of aspect calculation, which measures the rate of change in terrain orientation.",
+        "Parameters": {
+            "INPUT": "aspect_inverted.tif",
+            "BAND": 1,
+            "SCALE": 1.0,
+            "AS_PERCENT": false,
+            "COMPUTE_EDGES": false,
+            "ZEVENBERGEN": false,
+            "OUTPUT": "soa2.tif"
+        }
+    },
+    {
+        "Subtask": "Calculate SOA for original DEM, name it 'SOA1'",
+        "Tool": "Slope",
+        "Tool_description": "Calculates the slope from the aspect raster of the original DEM. Combined with SOA2, this helps compute the corrected slope of aspect value.",
+        "Parameters": {
+            "INPUT": "aspect_original.tif",
+            "BAND": 1,
+            "SCALE": 1.0,
+            "AS_PERCENT": false,
+            "COMPUTE_EDGES": false,
+            "ZEVENBERGEN": false,
+            "OUTPUT": "soa1.tif"
+        }
+    },
+    {
+        "Subtask": "Use Raster calculator with formula ( ([SOA1]+[SOA2])/2 - Abs([SOA1]-[SOA2]) ) to get corrected SOA",
+        "Tool": "Raster calculator",
+        "Tool_description": "This algorithm allows performing algebraic operations using raster layers. The expression combines SOA1 and SOA2 using averaging and absolute difference operations to compute a corrected slope of aspect value that accounts for directional terrain complexity.",
+        "Parameters": {
+            "EXPRESSION": "(\"soa1@1\" + \"soa2@1\") / 2 - abs(\"soa1@1\" - \"soa2@1\")",
+            "LAYERS": ["soa1.tif", "soa2.tif"],
+            "CELLSIZE": 0,
+            "OUTPUT": "soa_corrected.tif"
+        }
+    },
+    {
+        "Subtask": "Use Neighborhood Analysis tool, set statistics type to 'Maximum' and neighborhood type to 'Rectangle', size 11x11 to get maximum value layer 'A'",
+        "Tool": "Cell statistics",
+        "Tool_description": "Computes per-cell statistics based on input raster layers. For neighborhood analysis, this tool can calculate the maximum value within a moving window (11x11 rectangular neighborhood) for each cell in the DEM, identifying local elevation maxima.",
+        "Parameters": {
+            "INPUT": ["dem.tif"],
+            "STATISTIC": 5,
+            "IGNORE_NODATA": true,
+            "REFERENCE_LAYER": "dem.tif",
+            "OUTPUT": "dem_max_11x11.tif"
+        }
+    },
+    {
+        "Subtask": "Repeat step 1, set statistics type to 'Minimum' to get minimum value layer 'B'",
+        "Tool": "Cell statistics",
+        "Tool_description": "Computes per-cell statistics based on input raster layers. Calculate the minimum value within the same 11x11 rectangular neighborhood for each cell, identifying local elevation minima.",
+        "Parameters": {
+            "INPUT": ["dem.tif"],
+            "STATISTIC": 4,
+            "IGNORE_NODATA": true,
+            "REFERENCE_LAYER": "dem.tif",
+            "OUTPUT": "dem_min_11x11.tif"
+        }
+    },
+    {
+        "Subtask": "Use Raster calculator with formula [A] - [B] to get terrain ruggedness index layer",
+        "Tool": "Raster calculator",
+        "Tool_description": "This algorithm allows performing algebraic operations using raster layers. The expression subtracts the minimum neighborhood value from the maximum neighborhood value to calculate the Terrain Ruggedness Index (TRI), which quantifies topographic heterogeneity.",
+        "Parameters": {
+            "EXPRESSION": "\"dem_max_11x11@1\" - \"dem_min_11x11@1\"",
+            "LAYERS": ["dem_max_11x11.tif", "dem_min_11x11.tif"],
+            "CELLSIZE": 0,
+            "OUTPUT": "tri.tif"
+        }
+    },
+    {
+        "Subtask": "Use Slope tool to extract slope data layer from DEM, name it 'Slope'",
+        "Tool": "Slope",
+        "Tool_description": "Calculates the slope (gradient) from a digital elevation model. The slope values are typically expressed in degrees, which will be used in the surface roughness calculation.",
+        "Parameters": {
+            "INPUT": "dem.tif",
+            "BAND": 1,
+            "SCALE": 1.0,
+            "AS_PERCENT": false,
+            "COMPUTE_EDGES": false,
+            "ZEVENBERGEN": false,
+            "OUTPUT": "slope_for_roughness.tif"
+        }
+    },
+    {
+        "Subtask": "Use Raster calculator with formula 1/Cos([Slope]*3.14159/180) to calculate surface roughness",
+        "Tool": "Raster calculator",
+        "Tool_description": "This algorithm allows performing algebraic operations using raster layers. The expression converts slope from degrees to radians and applies the cosine function to calculate surface roughness. This metric represents the ratio of actual surface area to planimetric area, with values >1 indicating rougher terrain.",
+        "Parameters": {
+            "EXPRESSION": "1 / cos(\"slope_for_roughness@1\" * 3.14159 / 180)",
+            "LAYERS": ["slope_for_roughness.tif"],
+            "CELLSIZE": 0,
+            "OUTPUT": "surface_roughness.tif"
+        }
+    },
+    {
+        "Subtask": "Extract aspect from DEM",
+        "Tool": "Aspect",
+        "Tool_description": "Calculates the aspect (orientation of slope) from a digital elevation model. Aspect identifies the compass direction that the terrain faces, which is essential for determining areas that receive different amounts of light based on the illumination direction.",
+        "Parameters": {
+            "INPUT": "dem.tif",
+            "BAND": 1,
+            "TRIG_ANGLE": false,
+            "ZERO_FLAT": false,
+            "COMPUTE_EDGES": false,
+            "ZEVENBERGEN": false,
+            "OUTPUT": "aspect_for_contour.tif"
+        }
+    },
+    {
+        "Subtask": "Classify aspect into shaded and non-shaded areas based on light direction",
+        "Tool": "Reclassify by table",
+        "Tool_description": "Reclassifies a raster band by assigning new class values based on the ranges specified in a fixed table. For shading analysis, aspect values are classified into shaded (e.g., north-facing slopes when light comes from the south) and illuminated categories based on the light source direction.",
+        "Parameters": {
+            "INPUT_RASTER": "aspect_for_contour.tif",
+            "RASTER_BAND": 1,
+            "TABLE": ["0", "90", "1", "90", "270", "0", "270", "360", "1"],
+            "NO_DATA": -9999,
+            "OUTPUT": "aspect_classified.tif"
+        }
+    },
+    {
+        "Subtask": "Combine classified aspect with elevation data to generate shaded contours",
+        "Tool": "Contour",
+        "Tool_description": "Generates vector contour lines from a DEM raster at specified elevation intervals. When combined with the aspect classification, this creates contour lines that are styled or attributed based on whether they represent shaded or illuminated terrain, producing a shaded contour map.",
+        "Parameters": {
+            "INPUT": "dem.tif",
+            "BAND": 1,
+            "INTERVAL": 50,
+            "FIELD_NAME": "ELEV",
+            "CREATE_3D": false,
+            "IGNORE_NODATA": false,
+            "OFFSET": 0,
+            "OUTPUT": "shaded_contours.shp"
+        }
+    }
+]

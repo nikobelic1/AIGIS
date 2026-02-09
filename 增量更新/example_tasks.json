@@ -1,0 +1,35 @@
+[
+  {
+    "Subtask": "过滤坡度在9到30度之间的区域",
+    "Tool": "Raster calculator",
+    "Tool_description": "QGIS中的栅格计算器是一个强大的工具，用于对栅格数据层执行高级数学运算。它允许用户组合多个栅格图层并应用各种数学函数来提取新信息或创建新的输出栅格图层。",
+    "Parameters": {
+      "LAYERS": ["path/to/slope.tif"],
+      "EXPRESSION": "(\"slope@1\" >= 9) AND (\"slope@1\" <= 30)",
+      "OUTPUT": ["path/to/output_slope_filtered.tif"]
+    },
+    "Reason": "表达式使用逻辑AND运算符过滤坡度值在9到30度之间的区域。LAYERS指定坡度栅格作为输入，输出为满足坡度条件的二进制栅格。"
+  },
+  {
+    "Subtask": "过滤东向坡面的区域",
+    "Tool": "Raster calculator",
+    "Tool_description": "QGIS中的栅格计算器是一个强大的工具，用于对栅格数据层执行高级数学运算。它允许用户组合多个栅格图层并应用各种数学函数来提取新信息或创建新的输出栅格图层。",
+    "Parameters": {
+      "LAYERS": ["path/to/aspect.tif"],
+      "EXPRESSION": "(\"aspect@1\" >= 45) AND (\"aspect@1\" <= 135)",
+      "OUTPUT": ["path/to/output_aspect_east.tif"]
+    },
+    "Reason": "过滤东向坡面（坡向值在45-135度之间），其中90度为正东方向。该范围覆盖东北到东南方向，适合分析太阳辐射暴露情况。"
+  },
+  {
+    "Subtask": "过滤年降雨量大于1000mm的区域",
+    "Tool": "Raster calculator",
+    "Tool_description": "QGIS中的栅格计算器是一个强大的工具，用于对栅格数据层执行高级数学运算。它允许用户组合多个栅格图层并应用各种数学函数来提取新信息或创建新的输出栅格图层。",
+    "Parameters": {
+      "LAYERS": ["path/to/rainfall.tif"],
+      "EXPRESSION": "\"rainfall@1\" > 1000",
+      "OUTPUT": ["path/to/output_rainfall_filtered.tif"]
+    },
+    "Reason": "过滤年降雨量超过1000mm的区域。该阈值常用于识别具有充足降水量的地区，适用于农业或生态应用，输出为满足降雨条件的二进制栅格。"
+  }
+]

@@ -27,7 +27,7 @@
   },
   "tools": [
     {
-      "Tool": "Aggregate features by grouping field",
+      "Tool": "Aggregate",
       "Tool_id": "native:aggregate",
       "mcp_function_name": "aggregate",
       "mcp_service": "qgis-vector-polygon-line-mcp",
@@ -65,7 +65,7 @@
       "type": "native"
     },
     {
-      "Tool": "Collect geometries into multipart features",
+      "Tool": "Collect geometries",
       "Tool_id": "native:collect",
       "mcp_function_name": "collect_geometries",
       "mcp_service": "qgis-vector-polygon-line-mcp",
@@ -95,7 +95,7 @@
       "type": "native"
     },
     {
-      "Tool": "Dissolve geometries based on field values",
+      "Tool": "Dissolve",
       "Tool_id": "native:dissolve",
       "mcp_function_name": "dissolve",
       "mcp_service": "qgis-vector-polygon-line-mcp",
@@ -128,7 +128,7 @@
       "type": "native"
     },
     {
-      "Tool": "Remove holes from polygon geometries",
+      "Tool": "Delete holes",
       "Tool_id": "native:deleteholes",
       "mcp_function_name": "delete_holes",
       "mcp_service": "qgis-vector-polygon-line-mcp",
@@ -158,7 +158,7 @@
       "type": "native"
     },
     {
-      "Tool": "Eliminate selected polygons by merging with neighboring features",
+      "Tool": "Eliminate selected polygons",
       "Tool_id": "qgis:eliminateselectedpolygons",
       "mcp_function_name": "eliminate_selected_polygons",
       "mcp_service": "qgis-vector-polygon-line-mcp",
@@ -188,7 +188,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Keep only N largest parts of multipart geometries",
+      "Tool": "Keep N biggest parts",
       "Tool_id": "native:keepnbiggestparts",
       "mcp_function_name": "keep_n_biggest_parts",
       "mcp_service": "qgis-vector-polygon-line-mcp",
@@ -218,7 +218,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create polygons from lines (must form closed areas)",
+      "Tool": "Polygonize",
       "Tool_id": "native:polygonize",
       "mcp_function_name": "polygonize",
       "mcp_service": "qgis-vector-polygon-line-mcp",
@@ -248,7 +248,7 @@
       "type": "native"
     },
     {
-      "Tool": "Import vector layer into PostGIS database",
+      "Tool": "Export to PostgreSQL",
       "Tool_id": "qgis:importintopostgis",
       "mcp_function_name": "import_into_postgis",
       "mcp_service": "qgis-database-network-mcp",
@@ -314,7 +314,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Import vector layer into SpatiaLite database",
+      "Tool": "Export to SpatiaLite",
       "Tool_id": "qgis:importintospatialite",
       "mcp_function_name": "import_into_spatialite",
       "mcp_service": "qgis-database-network-mcp",
@@ -368,7 +368,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Package layers into GeoPackage",
+      "Tool": "Package layers",
       "Tool_id": "native:package",
       "mcp_function_name": "package_layers",
       "mcp_service": "qgis-database-network-mcp",
@@ -403,7 +403,7 @@
       "type": "native"
     },
     {
-      "Tool": "Execute SQL in PostGIS and load result as layer",
+      "Tool": "PostgreSQL execute and load SQL",
       "Tool_id": "qgis:postgisexecuteandloadsql",
       "mcp_function_name": "postgis_execute_and_load_sql",
       "mcp_service": "qgis-database-network-mcp",
@@ -437,7 +437,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Execute SQL in PostGIS (no result)",
+      "Tool": "PostgreSQL execute SQL",
       "Tool_id": "native:postgisexecutesql",
       "mcp_function_name": "postgis_execute_sql",
       "mcp_service": "qgis-database-network-mcp",
@@ -463,7 +463,7 @@
       "type": "native"
     },
     {
-      "Tool": "Execute SQL in SpatiaLite database",
+      "Tool": "SpatiaLite execute SQL",
       "Tool_id": "native:spatialiteexecutesql",
       "mcp_function_name": "spatialite_execute_sql",
       "mcp_service": "qgis-database-network-mcp",
@@ -489,7 +489,7 @@
       "type": "native"
     },
     {
-      "Tool": "Execute SQL in registered SpatiaLite database",
+      "Tool": "SpatiaLite execute SQL (registered DB)",
       "Tool_id": "native:spatialiteexecutesqlregistered",
       "mcp_function_name": "spatialite_execute_sql_registered",
       "mcp_service": "qgis-database-network-mcp",
@@ -515,7 +515,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate service area from point on network",
+      "Tool": "Service area (from point)",
       "Tool_id": "native:serviceareafrompoint",
       "mcp_function_name": "service_area_from_point",
       "mcp_service": "qgis-database-network-mcp",
@@ -589,7 +589,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate service area from points layer",
+      "Tool": "Service area (from layer)",
       "Tool_id": "qgis:serviceareafromlayer",
       "mcp_function_name": "service_area_from_layer",
       "mcp_service": "qgis-database-network-mcp",
@@ -659,7 +659,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate shortest path between two points",
+      "Tool": "Shortest path (point to point)",
       "Tool_id": "native:shortestpathpointtopoint",
       "mcp_function_name": "shortest_path_point_to_point",
       "mcp_service": "qgis-database-network-mcp",
@@ -729,7 +729,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate shortest path from point to points layer",
+      "Tool": "Shortest path (point to layer)",
       "Tool_id": "native:shortestpathpointtolayer",
       "mcp_function_name": "shortest_path_point_to_layer",
       "mcp_service": "qgis-database-network-mcp",
@@ -799,7 +799,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate shortest path from points layer to point",
+      "Tool": "Shortest path (layer to point)",
       "Tool_id": "native:shortestpathlayertopoint",
       "mcp_function_name": "shortest_path_layer_to_point",
       "mcp_service": "qgis-database-network-mcp",
@@ -869,7 +869,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export mesh contours",
+      "Tool": "Export contours",
       "Tool_id": "native:meshcontours",
       "mcp_function_name": "mesh_contours",
       "mcp_service": "qgis-database-network-mcp",
@@ -1060,7 +1060,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export mesh cross section",
+      "Tool": "Export cross section dataset values on lines from mesh",
       "Tool_id": "native:meshexportcrosssection",
       "mcp_function_name": "mesh_export_cross_section",
       "mcp_service": "qgis-database-network-mcp",
@@ -1103,7 +1103,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export mesh time series",
+      "Tool": "Export time series values from points of a mesh dataset",
       "Tool_id": "native:meshexporttimeseries",
       "mcp_function_name": "mesh_export_timeseries",
       "mcp_service": "qgis-database-network-mcp",
@@ -1189,7 +1189,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create TIN mesh from vector layers",
+      "Tool": "TIN Mesh Creation",
       "Tool_id": "native:tinmeshcreation",
       "mcp_function_name": "tin_mesh_creation",
       "mcp_service": "qgis-database-network-mcp",
@@ -1216,7 +1216,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert GPS data file to vector layer",
+      "Tool": "Convert GPS data",
       "Tool_id": "native:convertgpsdata",
       "mcp_function_name": "convert_gps_data",
       "mcp_service": "qgis-database-network-mcp",
@@ -1276,7 +1276,7 @@
       "type": "native"
     },
     {
-      "Tool": "Download data from GPS device",
+      "Tool": "Download GPS data from device",
       "Tool_id": "native:downloadgpsdata",
       "mcp_function_name": "download_gps_data",
       "mcp_service": "qgis-database-network-mcp",
@@ -1310,7 +1310,7 @@
       "type": "native"
     },
     {
-      "Tool": "Upload data to GPS device",
+      "Tool": "Upload GPS data to device",
       "Tool_id": "native:uploadgpsdata",
       "mcp_function_name": "upload_gps_data",
       "mcp_service": "qgis-database-network-mcp",
@@ -1340,7 +1340,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export layers information to file",
+      "Tool": "Export layer(s) information",
       "Tool_id": "native:exportlayersinformation",
       "mcp_function_name": "export_layers_information",
       "mcp_service": "qgis-database-network-mcp",
@@ -1369,7 +1369,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export layers to spreadsheet (ODS/XLSX)",
+      "Tool": "Export to spreadsheet",
       "Tool_id": "native:exporttospreadsheet",
       "mcp_function_name": "export_to_spreadsheet",
       "mcp_service": "qgis-database-network-mcp",
@@ -1406,7 +1406,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create polygon from layer extent",
+      "Tool": "Extract layer extent",
       "Tool_id": "qgis:polygonfromlayerextent",
       "mcp_function_name": "polygon_from_layer_extent",
       "mcp_service": "qgis-database-network-mcp",
@@ -1436,7 +1436,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Download file from URL",
+      "Tool": "Download file via HTTP(S)",
       "Tool_id": "qgis:filedownloader",
       "mcp_function_name": "file_downloader",
       "mcp_service": "qgis-database-network-mcp",
@@ -1462,7 +1462,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create buffer around vector features using GDAL",
+      "Tool": "Buffer vectors",
       "Tool_id": "gdal:buffervectors",
       "mcp_function_name": "gdal_buffer_vectors",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1508,7 +1508,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Clip vector layer by extent using GDAL",
+      "Tool": "Clip vector by extent",
       "Tool_id": "gdal:clipvectorbyextent",
       "mcp_function_name": "gdal_clip_vector_by_extent",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1542,7 +1542,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Clip vector layer by mask polygon using GDAL",
+      "Tool": "Clip vector by mask layer",
       "Tool_id": "gdal:clipvectorbypolygon",
       "mcp_function_name": "gdal_clip_vector_by_polygon",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1576,7 +1576,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Dissolve vector features using GDAL",
+      "Tool": "Dissolve",
       "Tool_id": "gdal:dissolve",
       "mcp_function_name": "gdal_dissolve_vector",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1638,7 +1638,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create offset lines (parallel lines) using GDAL",
+      "Tool": "Offset curve",
       "Tool_id": "gdal:offsetcurve",
       "mcp_function_name": "gdal_offset_curve",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1676,7 +1676,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create one-sided buffer along line geometries using GDAL",
+      "Tool": "One side buffer",
       "Tool_id": "gdal:onesidebuffer",
       "mcp_function_name": "gdal_one_side_buffer",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1726,7 +1726,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create points at regular intervals along line geometries using GDAL",
+      "Tool": "Points along lines",
       "Tool_id": "gdal:pointsalonglines",
       "mcp_function_name": "gdal_points_along_lines",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1764,7 +1764,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Build virtual vector (VRT) from list of vector layers",
+      "Tool": "Build virtual vector",
       "Tool_id": "gdal:buildvirtualvector",
       "mcp_function_name": "gdal_build_virtual_vector",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1801,7 +1801,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Execute SQL query on vector layer using GDAL",
+      "Tool": "Execute SQL",
       "Tool_id": "gdal:executesql",
       "mcp_function_name": "gdal_execute_sql",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1839,7 +1839,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Get vector information using ogrinfo",
+      "Tool": "Vector information",
       "Tool_id": "gdal:ogrinfo",
       "mcp_function_name": "gdal_ogrinfo",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1869,7 +1869,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Import vector into PostGIS database (using available connections)",
+      "Tool": "Export to PostgreSQL (available connections)",
       "Tool_id": "gdal:importvectorintopostgisdatabaseavailableconnections",
       "mcp_function_name": "gdal_import_into_postgis_available_connections",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -1939,7 +1939,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Import vector into PostGIS database (new connection)",
+      "Tool": "Export to PostgreSQL (new connection)",
       "Tool_id": "gdal:importvectorintopostgisdatabasenewconnection",
       "mcp_function_name": "gdal_import_into_postgis_new_connection",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -2025,7 +2025,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Convert vector format using GDAL (ogr2ogr)",
+      "Tool": "Convert format",
       "Tool_id": "gdal:convertformat",
       "mcp_function_name": "gdal_convert_format",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -2059,7 +2059,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Rasterize vector layer using GDAL (create new raster)",
+      "Tool": "Rasterize (vector to raster)",
       "Tool_id": "gdal:rasterize",
       "mcp_function_name": "gdal_rasterize_vector",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -2133,7 +2133,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Rasterize vector into existing raster (modifies existing raster)",
+      "Tool": "Rasterize (overwrite with attribute)",
       "Tool_id": "gdal:rasterize_over",
       "mcp_function_name": "gdal_rasterize_over",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -2179,7 +2179,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Rasterize vector into existing raster with fixed burn value",
+      "Tool": "Rasterize (overwrite with fixed value)",
       "Tool_id": "gdal:rasterize_over_fixed_value",
       "mcp_function_name": "gdal_rasterize_over_fixed_value",
       "mcp_service": "qgis-gdal-vector-mcp",
@@ -2217,7 +2217,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate centroids of geometries",
+      "Tool": "Centroids",
       "Tool_id": "native:centroids",
       "mcp_function_name": "centroids",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2247,7 +2247,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create point guaranteed to be on surface of geometry",
+      "Tool": "Point on surface",
       "Tool_id": "native:pointonsurface",
       "mcp_function_name": "point_on_surface",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2277,7 +2277,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create points at regular intervals along line geometries",
+      "Tool": "Points along geometry",
       "Tool_id": "native:pointsalonglines",
       "mcp_function_name": "points_along_lines",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2315,7 +2315,7 @@
       "type": "native"
     },
     {
-      "Tool": "Displace overlapping points to make them visible",
+      "Tool": "Points displacement",
       "Tool_id": "native:pointsdisplacement",
       "mcp_function_name": "points_displacement",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2353,7 +2353,7 @@
       "type": "native"
     },
     {
-      "Tool": "Extract vertices from line or polygon geometries as points",
+      "Tool": "Extract vertices",
       "Tool_id": "native:extractvertices",
       "mcp_function_name": "extract_vertices",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2379,7 +2379,7 @@
       "type": "native"
     },
     {
-      "Tool": "Extract specific vertices by index from geometries",
+      "Tool": "Extract specific vertices",
       "Tool_id": "native:extractspecificvertices",
       "mcp_function_name": "extract_specific_vertices",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2409,7 +2409,7 @@
       "type": "native"
     },
     {
-      "Tool": "Remove duplicate vertices from geometries",
+      "Tool": "Remove duplicate vertices",
       "Tool_id": "native:removeduplicatevertices",
       "mcp_function_name": "remove_duplicate_vertices",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2443,7 +2443,7 @@
       "type": "native"
     },
     {
-      "Tool": "Snap point geometries to a regular grid",
+      "Tool": "Snap points to grid",
       "Tool_id": "native:snappointstogrid",
       "mcp_function_name": "snap_points_to_grid",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2485,7 +2485,7 @@
       "type": "native"
     },
     {
-      "Tool": "Snap geometries to reference layer features",
+      "Tool": "Snap geometries to layer",
       "Tool_id": "native:snapgeometries",
       "mcp_function_name": "snap_geometries",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2523,7 +2523,7 @@
       "type": "native"
     },
     {
-      "Tool": "Filter vertices by M value range",
+      "Tool": "Filter vertices by M value",
       "Tool_id": "native:filterverticesbym",
       "mcp_function_name": "filter_vertices_by_m",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2557,7 +2557,7 @@
       "type": "native"
     },
     {
-      "Tool": "Set M value for geometries",
+      "Tool": "Set M value",
       "Tool_id": "native:setmvalue",
       "mcp_function_name": "set_m_value",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2587,7 +2587,7 @@
       "type": "native"
     },
     {
-      "Tool": "Set M values from raster layer values",
+      "Tool": "Set M value from raster",
       "Tool_id": "native:setmfromraster",
       "mcp_function_name": "set_m_from_raster",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2629,7 +2629,7 @@
       "type": "native"
     },
     {
-      "Tool": "Extract M values from geometries into attributes",
+      "Tool": "Extract M values",
       "Tool_id": "native:extractmvalues",
       "mcp_function_name": "extract_m_values",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2664,7 +2664,7 @@
       "type": "native"
     },
     {
-      "Tool": "Force polygon geometries to follow right-hand rule orientation",
+      "Tool": "Force right-hand-rule",
       "Tool_id": "native:forcerhr",
       "mcp_function_name": "force_right_hand_rule",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2690,7 +2690,7 @@
       "type": "native"
     },
     {
-      "Tool": "Remove features with null or empty geometries",
+      "Tool": "Remove null geometries",
       "Tool_id": "native:removenullgeometries",
       "mcp_function_name": "remove_null_geometries",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2720,7 +2720,7 @@
       "type": "native"
     },
     {
-      "Tool": "Filter vertices by Z value range",
+      "Tool": "Filter vertices by Z value",
       "Tool_id": "native:filterverticesbyz",
       "mcp_function_name": "filter_vertices_by_z",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2754,7 +2754,7 @@
       "type": "native"
     },
     {
-      "Tool": "Set Z value for geometries",
+      "Tool": "Set Z value",
       "Tool_id": "native:setzvalue",
       "mcp_function_name": "set_z_value",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2784,7 +2784,7 @@
       "type": "native"
     },
     {
-      "Tool": "Set Z values from raster layer values (drape to DEM)",
+      "Tool": "Drape (set Z value from raster)",
       "Tool_id": "native:setzfromraster",
       "mcp_function_name": "set_z_from_raster",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2826,7 +2826,7 @@
       "type": "native"
     },
     {
-      "Tool": "Extract Z values from geometries into attributes",
+      "Tool": "Extract Z values",
       "Tool_id": "native:extractzvalues",
       "mcp_function_name": "extract_z_values",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2861,7 +2861,7 @@
       "type": "native"
     },
     {
-      "Tool": "Drop M and/or Z values from geometries",
+      "Tool": "Drop M/Z values",
       "Tool_id": "native:dropmzvalues",
       "mcp_function_name": "drop_mz_values",
       "mcp_service": "qgis-vector-geometry-vertex-mcp",
@@ -2895,7 +2895,7 @@
       "type": "native"
     },
     {
-      "Tool": "Assign projection to layer (without reprojecting)",
+      "Tool": "Assign projection",
       "Tool_id": "native:assignprojection",
       "mcp_function_name": "assign_projection",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -2925,7 +2925,7 @@
       "type": "native"
     },
     {
-      "Tool": "Define current projection for layer",
+      "Tool": "Define projection",
       "Tool_id": "qgis:definecurrentprojection",
       "mcp_function_name": "define_current_projection",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -2951,7 +2951,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Find matching CRS for layer",
+      "Tool": "Find projection",
       "Tool_id": "qgis:findprojection",
       "mcp_function_name": "find_projection",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -2977,7 +2977,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create spatial index for layer to speed up spatial queries",
+      "Tool": "Create spatial index",
       "Tool_id": "native:createspatialindex",
       "mcp_function_name": "create_spatial_index",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -2999,7 +2999,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create attribute index on field to speed up queries",
+      "Tool": "Create attribute index",
       "Tool_id": "native:createattributeindex",
       "mcp_function_name": "create_attribute_index",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3025,7 +3025,7 @@
       "type": "native"
     },
     {
-      "Tool": "Set character encoding for layer",
+      "Tool": "Set layer encoding",
       "Tool_id": "native:setlayerencoding",
       "mcp_function_name": "set_layer_encoding",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3051,7 +3051,7 @@
       "type": "native"
     },
     {
-      "Tool": "Get encoding information for shapefile",
+      "Tool": "Extract Shapefile encoding",
       "Tool_id": "native:shpencodinginfo",
       "mcp_function_name": "shapefile_encoding_info",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3073,7 +3073,7 @@
       "type": "native"
     },
     {
-      "Tool": "Repair shapefile (recreate SHX index file)",
+      "Tool": "Repair Shapefile",
       "Tool_id": "native:repairshapefile",
       "mcp_function_name": "repair_shapefile",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3099,7 +3099,7 @@
       "type": "native"
     },
     {
-      "Tool": "Geocode addresses using Nominatim service",
+      "Tool": "Batch Nominatim geocoder",
       "Tool_id": "native:batchnominatimgeocoder",
       "mcp_function_name": "batch_nominatim_geocoder",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3129,7 +3129,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert layer features to spatial bookmarks",
+      "Tool": "Convert layer to spatial bookmarks",
       "Tool_id": "native:layertobookmarks",
       "mcp_function_name": "layer_to_bookmarks",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3193,7 +3193,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export layers to DXF file",
+      "Tool": "Export layers to DXF",
       "Tool_id": "native:dxfexport",
       "mcp_function_name": "dxf_export",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3234,7 +3234,7 @@
       "type": "native"
     },
     {
-      "Tool": "Join attributes from table to vector layer by field value",
+      "Tool": "Join attributes by field value",
       "Tool_id": "native:joinattributestable",
       "mcp_function_name": "join_attributes_table",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3283,7 +3283,7 @@
       "type": "native"
     },
     {
-      "Tool": "Join attributes by spatial location",
+      "Tool": "Join attributes by location",
       "Tool_id": "native:joinattributesbylocation",
       "mcp_function_name": "join_attributes_by_location",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3335,7 +3335,7 @@
       "type": "native"
     },
     {
-      "Tool": "Join attributes by location with summary statistics",
+      "Tool": "Join attributes by location (summary)",
       "Tool_id": "qgis:joinbylocationsummary",
       "mcp_function_name": "join_by_location_summary",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3383,7 +3383,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Join attributes from nearest features",
+      "Tool": "Join attributes by nearest",
       "Tool_id": "native:joinbynearest",
       "mcp_function_name": "join_by_nearest",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3429,7 +3429,7 @@
       "type": "native"
     },
     {
-      "Tool": "Merge multiple vector layers into single layer",
+      "Tool": "Merge vector layers",
       "Tool_id": "native:mergevectorlayers",
       "mcp_function_name": "merge_vector_layers",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3462,7 +3462,7 @@
       "type": "native"
     },
     {
-      "Tool": "Flatten relationship for one-to-many joins",
+      "Tool": "Flatten relationship",
       "Tool_id": "native:flattenrelationships",
       "mcp_function_name": "flatten_relationships",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3488,7 +3488,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create point layer from geotagged photos",
+      "Tool": "Import geotagged photos",
       "Tool_id": "native:importphotos",
       "mcp_function_name": "import_photos",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3518,7 +3518,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create point layer from table with X,Y coordinates",
+      "Tool": "Create points layer from table",
       "Tool_id": "native:createpointslayerfromtable",
       "mcp_function_name": "create_points_layer_from_table",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3564,7 +3564,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create random points within specified extent",
+      "Tool": "Random points in extent",
       "Tool_id": "native:randompointsinextent",
       "mcp_function_name": "random_points_in_extent",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3602,7 +3602,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create random points within layer bounds",
+      "Tool": "Random points in layer bounds",
       "Tool_id": "qgis:randompointsinlayerbounds",
       "mcp_function_name": "random_points_in_layer_bounds",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3636,7 +3636,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create random points inside polygons",
+      "Tool": "Random points in polygons",
       "Tool_id": "native:randompointsinpolygons",
       "mcp_function_name": "random_points_in_polygons",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3674,7 +3674,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create random points inside polygons (alternative implementation)",
+      "Tool": "Random points inside polygons",
       "Tool_id": "qgis:randompointsinsidepolygons",
       "mcp_function_name": "random_points_inside_polygons",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3708,7 +3708,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create random points along lines",
+      "Tool": "Random points on lines",
       "Tool_id": "native:randompointsonlines",
       "mcp_function_name": "random_points_on_lines",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3776,7 +3776,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create regular grid of points",
+      "Tool": "Regular points",
       "Tool_id": "qgis:regularpoints",
       "mcp_function_name": "regular_points",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3818,7 +3818,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create point for each pixel in raster",
+      "Tool": "Raster pixels to points",
       "Tool_id": "native:pixelstopoints",
       "mcp_function_name": "pixels_to_points",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3852,7 +3852,7 @@
       "type": "native"
     },
     {
-      "Tool": "Generate points at pixel centroids along line",
+      "Tool": "Generate points (pixel centroids) along line",
       "Tool_id": "qgis:generatepointspixelcentroidsalongline",
       "mcp_function_name": "generate_points_pixel_centroids_along_line",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3882,7 +3882,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Generate points at pixel centroids inside polygons",
+      "Tool": "Generate points (pixel centroids) inside polygons",
       "Tool_id": "native:generatepointspixelcentroidsinsidepolygons",
       "mcp_function_name": "generate_points_pixel_centroids_inside_polygons",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3912,7 +3912,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create vector grid over specified extent",
+      "Tool": "Create grid",
       "Tool_id": "native:creategrid",
       "mcp_function_name": "create_grid",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -3962,7 +3962,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create offset line array (parallel lines)",
+      "Tool": "Array of offset (parallel) lines",
       "Tool_id": "native:arrayoffsetlines",
       "mcp_function_name": "array_offset_lines",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4008,7 +4008,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create array of translated (moved) feature copies",
+      "Tool": "Array of translated features",
       "Tool_id": "native:arraytranslatedfeatures",
       "mcp_function_name": "array_translated_features",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4054,7 +4054,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create polygon for each pixel in raster",
+      "Tool": "Raster pixels to polygons",
       "Tool_id": "native:pixelstopolygons",
       "mcp_function_name": "pixels_to_polygons",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4088,7 +4088,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert points to path (line) by connecting them in order",
+      "Tool": "Points to path",
       "Tool_id": "native:pointstopath",
       "mcp_function_name": "points_to_path",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4130,7 +4130,7 @@
       "type": "native"
     },
     {
-      "Tool": "Split vector layer into multiple layers by unique field values",
+      "Tool": "Split vector layer",
       "Tool_id": "native:splitvectorlayer",
       "mcp_function_name": "split_vector_layer",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4164,7 +4164,7 @@
       "type": "native"
     },
     {
-      "Tool": "Split features by character in field (creates multiple features)",
+      "Tool": "Split features by character",
       "Tool_id": "native:splitfeaturesbycharacter",
       "mcp_function_name": "split_features_by_character",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4198,7 +4198,7 @@
       "type": "native"
     },
     {
-      "Tool": "Reproject layer to different CRS",
+      "Tool": "Reproject layer",
       "Tool_id": "native:reprojectlayer",
       "mcp_function_name": "reproject_layer",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4228,7 +4228,7 @@
       "type": "native"
     },
     {
-      "Tool": "Remove features with duplicate geometries",
+      "Tool": "Delete duplicate geometries",
       "Tool_id": "native:deleteduplicategeometries",
       "mcp_function_name": "delete_duplicate_geometries",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4254,7 +4254,7 @@
       "type": "native"
     },
     {
-      "Tool": "Remove features with duplicate attribute values",
+      "Tool": "Delete duplicates by attribute",
       "Tool_id": "native:removeduplicatesbyattribute",
       "mcp_function_name": "remove_duplicates_by_attribute",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4287,7 +4287,7 @@
       "type": "native"
     },
     {
-      "Tool": "Drop geometries from layer (create table from layer)",
+      "Tool": "Drop geometries",
       "Tool_id": "native:dropgeometries",
       "mcp_function_name": "drop_geometries",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4313,7 +4313,7 @@
       "type": "native"
     },
     {
-      "Tool": "Sort features by expression or field",
+      "Tool": "Order by expression",
       "Tool_id": "native:orderbyexpression",
       "mcp_function_name": "order_by_expression",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4347,7 +4347,7 @@
       "type": "native"
     },
     {
-      "Tool": "Save only selected features to new layer",
+      "Tool": "Extract selected features",
       "Tool_id": "native:saveselectedfeatures",
       "mcp_function_name": "save_selected_features",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4373,7 +4373,7 @@
       "type": "native"
     },
     {
-      "Tool": "Save vector layer to file",
+      "Tool": "Save vector features to file",
       "Tool_id": "native:savefeatures",
       "mcp_function_name": "save_features",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4399,7 +4399,7 @@
       "type": "native"
     },
     {
-      "Tool": "Detect changes between two vector layers",
+      "Tool": "Detect dataset changes",
       "Tool_id": "native:detectvectorchanges",
       "mcp_function_name": "detect_vector_changes",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4444,7 +4444,7 @@
       "type": "native"
     },
     {
-      "Tool": "Truncate table (delete all features but keep structure)",
+      "Tool": "Truncate table",
       "Tool_id": "native:truncatetable",
       "mcp_function_name": "truncate_table",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4466,7 +4466,7 @@
       "type": "native"
     },
     {
-      "Tool": "Execute SQL query on vector layers",
+      "Tool": "Execute SQL",
       "Tool_id": "qgis:executesql",
       "mcp_function_name": "execute_sql",
       "mcp_service": "qgis-vector-general-creation-mcp",
@@ -4507,7 +4507,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Count number of points inside each polygon",
+      "Tool": "Count points in polygon",
       "Tool_id": "native:countpointsinpolygon",
       "mcp_function_name": "count_points_in_polygon",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4545,7 +4545,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate sum of line lengths within each polygon",
+      "Tool": "Sum line lengths",
       "Tool_id": "native:sumlinelengths",
       "mcp_function_name": "sum_line_lengths",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4583,7 +4583,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate basic statistics (min, max, mean, etc.) for numeric field",
+      "Tool": "Basic statistics for fields",
       "Tool_id": "qgis:basicstatisticsforfields",
       "mcp_function_name": "basic_statistics_for_fields",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4613,7 +4613,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate statistics on numeric field grouped by categories",
+      "Tool": "Statistics by categories",
       "Tool_id": "qgis:statisticsbycategories",
       "mcp_function_name": "statistics_by_categories",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4650,7 +4650,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "List all unique values in a field",
+      "Tool": "List unique values",
       "Tool_id": "qgis:listuniquevalues",
       "mcp_function_name": "list_unique_values",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4680,7 +4680,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate mean center (centroid) of features",
+      "Tool": "Mean coordinate(s)",
       "Tool_id": "native:meancoordinates",
       "mcp_function_name": "mean_coordinates",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4714,7 +4714,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate total climb and descent along line geometries using DEM",
+      "Tool": "Climb along line",
       "Tool_id": "qgis:climbalongline",
       "mcp_function_name": "climb_along_line",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4748,7 +4748,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Clip features from input layer using polygons from overlay layer",
+      "Tool": "Clip",
       "Tool_id": "qgis:clip",
       "mcp_function_name": "clip",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4778,7 +4778,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Extract features from input layer that don't overlap with overlay layer",
+      "Tool": "Difference",
       "Tool_id": "qgis:difference",
       "mcp_function_name": "difference",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4808,7 +4808,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Extract features that intersect with specified extent",
+      "Tool": "Extract/clip by extent",
       "Tool_id": "qgis:extractbyextent",
       "mcp_function_name": "extract_by_extent",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4842,7 +4842,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Extract overlapping portions of features from input and overlay layers",
+      "Tool": "Intersection",
       "Tool_id": "qgis:intersection",
       "mcp_function_name": "intersection",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4886,7 +4886,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create point features where lines from two layers intersect",
+      "Tool": "Line intersections",
       "Tool_id": "qgis:lineintersections",
       "mcp_function_name": "line_intersections",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4930,7 +4930,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Split polygon or line features using lines from another layer",
+      "Tool": "Split with lines",
       "Tool_id": "qgis:splitwithlines",
       "mcp_function_name": "split_with_lines",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4960,7 +4960,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create layer with non-overlapping parts from input and overlay layers",
+      "Tool": "Symmetrical difference",
       "Tool_id": "qgis:symmetricaldifference",
       "mcp_function_name": "symmetrical_difference",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -4990,7 +4990,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create layer containing all features and split overlapping areas",
+      "Tool": "Union",
       "Tool_id": "qgis:union",
       "mcp_function_name": "union",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5020,7 +5020,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate distance matrix between features",
+      "Tool": "Distance matrix",
       "Tool_id": "qgis:distancematrix",
       "mcp_function_name": "distance_matrix",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5058,7 +5058,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create hub and spoke diagram by connecting points to their nearest hub",
+      "Tool": "Join by lines (hub lines)",
       "Tool_id": "native:hublines",
       "mcp_function_name": "hub_lines",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5092,7 +5092,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create lines from points to their nearest hub point",
+      "Tool": "Distance to nearest hub (line to hub)",
       "Tool_id": "qgis:distancetonearesthublinetohub",
       "mcp_function_name": "distance_to_nearest_hub_line",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5130,7 +5130,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Add distance attributes to points for their nearest hub",
+      "Tool": "Distance to nearest hub (points)",
       "Tool_id": "qgis:distancetonearesthubpoints",
       "mcp_function_name": "distance_to_nearest_hub_points",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5168,7 +5168,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Perform nearest neighbor analysis for point patterns",
+      "Tool": "Nearest neighbour analysis",
       "Tool_id": "native:nearestneighbouranalysis",
       "mcp_function_name": "nearest_neighbour_analysis",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5190,7 +5190,7 @@
       "type": "native"
     },
     {
-      "Tool": "Density-based spatial clustering (DBSCAN) of point features",
+      "Tool": "DBSCAN clustering",
       "Tool_id": "native:dbscanclustering",
       "mcp_function_name": "dbscan_clustering",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5228,7 +5228,7 @@
       "type": "native"
     },
     {
-      "Tool": "K-means clustering of point features",
+      "Tool": "K-means clustering",
       "Tool_id": "native:kmeansclustering",
       "mcp_function_name": "kmeans_clustering",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5262,7 +5262,7 @@
       "type": "native"
     },
     {
-      "Tool": "Spatio-temporal DBSCAN clustering (ST-DBSCAN)",
+      "Tool": "ST-DBSCAN clustering",
       "Tool_id": "native:stdbscanclustering",
       "mcp_function_name": "stdbscan_clustering",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5308,7 +5308,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate overlap area and percentage between features in two layers",
+      "Tool": "Overlap analysis",
       "Tool_id": "native:calculatevectoroverlaps",
       "mcp_function_name": "calculate_vector_overlaps",
       "mcp_service": "qgis-vector-analysis-overlay-mcp",
@@ -5341,7 +5341,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create constant value raster layer",
+      "Tool": "Create constant raster layer",
       "Tool_id": "native:createconstantrasterlayer",
       "mcp_function_name": "create_constant_raster_layer",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5383,7 +5383,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from binomial distribution",
+      "Tool": "Create random raster layer (binomial distribution)",
       "Tool_id": "native:createrandombinomialrasterlayer",
       "mcp_function_name": "create_random_binomial_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5429,7 +5429,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from exponential distribution",
+      "Tool": "Create random raster layer (exponential distribution)",
       "Tool_id": "native:createrandomexponentialrasterlayer",
       "mcp_function_name": "create_random_exponential_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5471,7 +5471,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from gamma distribution",
+      "Tool": "Create random raster layer (gamma distribution)",
       "Tool_id": "native:createrandomgammarasterlayer",
       "mcp_function_name": "create_random_gamma_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5517,7 +5517,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from geometric distribution",
+      "Tool": "Create random raster layer (geometric distribution)",
       "Tool_id": "native:createrandomgeometricrasterlayer",
       "mcp_function_name": "create_random_geometric_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5559,7 +5559,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from negative binomial distribution",
+      "Tool": "Create random raster layer (negative binomial distribution)",
       "Tool_id": "native:createrandomnegativebinomialrasterlayer",
       "mcp_function_name": "create_random_negative_binomial_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5605,7 +5605,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from normal distribution",
+      "Tool": "Create random raster layer (normal distribution)",
       "Tool_id": "native:createrandomnormalrasterlayer",
       "mcp_function_name": "create_random_normal_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5651,7 +5651,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from Poisson distribution",
+      "Tool": "Create random raster layer (poisson distribution)",
       "Tool_id": "native:createrandompoissonrasterlayer",
       "mcp_function_name": "create_random_poisson_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5693,7 +5693,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create raster with random values from uniform distribution",
+      "Tool": "Create random raster layer (uniform distribution)",
       "Tool_id": "native:createrandomuniformrasterlayer",
       "mcp_function_name": "create_random_uniform_raster",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5739,7 +5739,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert vector features to raster",
+      "Tool": "Convert map to raster",
       "Tool_id": "native:rasterize",
       "mcp_function_name": "rasterize",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5797,7 +5797,7 @@
       "type": "native"
     },
     {
-      "Tool": "Fill NoData regions in raster using interpolation",
+      "Tool": "Fill NoData cells",
       "Tool_id": "native:fillnodata",
       "mcp_function_name": "fill_nodata",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5831,7 +5831,7 @@
       "type": "native"
     },
     {
-      "Tool": "Generate XYZ tiles (directory)",
+      "Tool": "Generate XYZ tiles (Directory)",
       "Tool_id": "qgis:tilesxyzdirectory",
       "mcp_function_name": "generate_xyz_tiles_directory",
       "mcp_service": "qgis-raster-tools-creation-mcp",
@@ -5947,7 +5947,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create Voronoi polygons from point features",
+      "Tool": "Voronoi polygons",
       "Tool_id": "qgis:voronoipolygons",
       "mcp_function_name": "voronoi_polygons",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -5977,7 +5977,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create Delaunay triangulation from point features",
+      "Tool": "Delaunay triangulation",
       "Tool_id": "qgis:delaunaytriangulation",
       "mcp_function_name": "delaunay_triangulation",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6003,7 +6003,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Tessellate polygon geometries into triangular facets",
+      "Tool": "Tessellate",
       "Tool_id": "native:tessellate",
       "mcp_function_name": "tessellate",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6029,7 +6029,7 @@
       "type": "native"
     },
     {
-      "Tool": "Subdivide geometries into smaller parts",
+      "Tool": "Subdivide",
       "Tool_id": "native:subdivide",
       "mcp_function_name": "subdivide",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6059,7 +6059,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate convex hull for features",
+      "Tool": "Convex hull",
       "Tool_id": "native:convexhull",
       "mcp_function_name": "convex_hull",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6089,7 +6089,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate concave hull (alpha shapes) for features",
+      "Tool": "Concave hull (by layer)",
       "Tool_id": "qgis:concavehull",
       "mcp_function_name": "concave_hull",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6127,7 +6127,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate concave hull using k-nearest neighbors algorithm",
+      "Tool": "Concave hull (k-nearest neighbor)",
       "Tool_id": "qgis:knearestconcavehull",
       "mcp_function_name": "k_nearest_concave_hull",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6157,7 +6157,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create rectangles, ovals, or diamonds from point features",
+      "Tool": "Rectangles, ovals, diamonds",
       "Tool_id": "native:rectanglesovalsdiamonds",
       "mcp_function_name": "rectangles_ovals_diamonds",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6203,7 +6203,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create transect lines at regular intervals along line features",
+      "Tool": "Transect",
       "Tool_id": "qgis:transect",
       "mcp_function_name": "transect",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6241,7 +6241,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create point layer from coordinate string",
+      "Tool": "Create layer from point",
       "Tool_id": "native:pointtolayer",
       "mcp_function_name": "point_to_layer",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6271,7 +6271,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate pole of inaccessibility (most distant point from boundary)",
+      "Tool": "Pole of inaccessibility",
       "Tool_id": "native:poleofinaccessibility",
       "mcp_function_name": "pole_of_inaccessibility",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6301,7 +6301,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create point at specified distance along line geometries",
+      "Tool": "Interpolate point on line",
       "Tool_id": "native:interpolatepoint",
       "mcp_function_name": "interpolate_point_on_line",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6331,7 +6331,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate bounding boxes for features",
+      "Tool": "Bounding boxes",
       "Tool_id": "native:boundingboxes",
       "mcp_function_name": "bounding_boxes",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6357,7 +6357,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate minimum bounding geometry for features",
+      "Tool": "Minimum bounding geometry",
       "Tool_id": "qgis:minimumboundinggeometry",
       "mcp_function_name": "minimum_bounding_geometry",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6391,7 +6391,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate minimum enclosing circle for features",
+      "Tool": "Minimum enclosing circles",
       "Tool_id": "native:minimumenclosingcircle",
       "mcp_function_name": "minimum_enclosing_circle",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6421,7 +6421,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate oriented minimum bounding box for features",
+      "Tool": "Oriented minimum bounding box",
       "Tool_id": "native:orientedminimumboundingbox",
       "mcp_function_name": "oriented_minimum_bounding_box",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6447,7 +6447,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create polygon layer from extent coordinates",
+      "Tool": "Create layer from extent",
       "Tool_id": "native:extenttolayer",
       "mcp_function_name": "extent_to_layer",
       "mcp_service": "qgis-vector-geometry-hull-bounds-mcp",
@@ -6473,7 +6473,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create bar plot from vector layer",
+      "Tool": "Bar plot",
       "Tool_id": "qgis:barplot",
       "mcp_function_name": "bar_plot",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6507,7 +6507,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create box plot from vector layer",
+      "Tool": "Box plot",
       "Tool_id": "qgis:boxplot",
       "mcp_function_name": "box_plot",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6545,7 +6545,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create mean and standard deviation plot",
+      "Tool": "Mean and standard deviation plot",
       "Tool_id": "qgis:meanandstandarddeviationplot",
       "mcp_function_name": "mean_and_std_dev_plot",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6579,7 +6579,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create polar plot from vector layer",
+      "Tool": "Polar plot",
       "Tool_id": "qgis:polarplot",
       "mcp_function_name": "polar_plot",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6613,7 +6613,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create histogram from raster layer",
+      "Tool": "Raster layer histogram",
       "Tool_id": "qgis:rasterlayerhistogram",
       "mcp_function_name": "raster_layer_histogram",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6647,7 +6647,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create histogram from vector layer field",
+      "Tool": "Vector layer histogram",
       "Tool_id": "qgis:vectorlayerhistogram",
       "mcp_function_name": "vector_layer_histogram",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6681,7 +6681,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create scatter plot from vector layer",
+      "Tool": "Vector layer scatterplot",
       "Tool_id": "qgis:vectorlayerscatterplot",
       "mcp_function_name": "vector_layer_scatterplot",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6715,7 +6715,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create 3D scatter plot from vector layer",
+      "Tool": "Vector layer scatterplot 3D",
       "Tool_id": "qgis:scatter3dplot",
       "mcp_function_name": "scatter_3d_plot",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6753,7 +6753,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate angle to nearest hub point",
+      "Tool": "Align points to features",
       "Tool_id": "native:angletonearest",
       "mcp_function_name": "angle_to_nearest_hub",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6787,7 +6787,7 @@
       "type": "native"
     },
     {
-      "Tool": "Combine multiple layer styles into single style database",
+      "Tool": "Combine style databases",
       "Tool_id": "native:combinestyles",
       "mcp_function_name": "combine_styles",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6816,7 +6816,7 @@
       "type": "native"
     },
     {
-      "Tool": "Apply categorized style from style database",
+      "Tool": "Create categorized renderer from styles",
       "Tool_id": "native:categorizeusingstyle",
       "mcp_function_name": "categorize_using_style",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6850,7 +6850,7 @@
       "type": "native"
     },
     {
-      "Tool": "Load layer style from project layer",
+      "Tool": "Create style database from project",
       "Tool_id": "native:stylefromproject",
       "mcp_function_name": "load_style_from_project",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6876,7 +6876,7 @@
       "type": "native"
     },
     {
-      "Tool": "Set layer style from file",
+      "Tool": "Set layer style",
       "Tool_id": "native:setlayerstyle",
       "mcp_function_name": "set_layer_style",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6902,7 +6902,7 @@
       "type": "native"
     },
     {
-      "Tool": "Assign colors to polygon features ensuring adjacent polygons have different colors",
+      "Tool": "Topological coloring",
       "Tool_id": "qgis:topologicalcoloring",
       "mcp_function_name": "topological_coloring",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6940,7 +6940,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Export atlas layout to images",
+      "Tool": "Export atlas layout as image",
       "Tool_id": "native:atlaslayouttoimage",
       "mcp_function_name": "atlas_layout_to_image",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -6985,7 +6985,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export atlas layout to PDF",
+      "Tool": "Export atlas layout as PDF (single file)",
       "Tool_id": "native:atlaslayouttopdf",
       "mcp_function_name": "atlas_layout_to_pdf",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -7022,7 +7022,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export print layout to image",
+      "Tool": "Export print layout as image",
       "Tool_id": "native:printlayouttoimage",
       "mcp_function_name": "print_layout_to_image",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -7067,7 +7067,7 @@
       "type": "native"
     },
     {
-      "Tool": "Export print layout to PDF",
+      "Tool": "Export print layout as PDF",
       "Tool_id": "native:printlayouttopdf",
       "mcp_function_name": "print_layout_to_pdf",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -7104,7 +7104,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create polygon layer from print layout map extent",
+      "Tool": "Print layout map extent to layer",
       "Tool_id": "native:printlayoutmapextenttolayer",
       "mcp_function_name": "print_layout_map_extent_to_layer",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -7134,7 +7134,7 @@
       "type": "native"
     },
     {
-      "Tool": "Transfer annotations from main canvas to layer",
+      "Tool": "Transfer annotations from main layer",
       "Tool_id": "native:transferannotationsfrommain",
       "mcp_function_name": "transfer_annotations_from_main",
       "mcp_service": "qgis-cartography-plots-mcp",
@@ -7156,7 +7156,7 @@
       "type": "native"
     },
     {
-      "Tool": "Offset lines by a specified distance",
+      "Tool": "Offset lines",
       "Tool_id": "native:offsetline",
       "mcp_function_name": "offset_line",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7198,7 +7198,7 @@
       "type": "native"
     },
     {
-      "Tool": "Extend line geometries by a specified amount at start and end",
+      "Tool": "Extend lines",
       "Tool_id": "native:extendlines",
       "mcp_function_name": "extend_lines",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7232,7 +7232,7 @@
       "type": "native"
     },
     {
-      "Tool": "Return the portion of a line which falls between start and end distances",
+      "Tool": "Line substring",
       "Tool_id": "native:linesubstring",
       "mcp_function_name": "line_substring",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7266,7 +7266,7 @@
       "type": "native"
     },
     {
-      "Tool": "Reverse the direction of line geometries",
+      "Tool": "Reverse line direction",
       "Tool_id": "native:reverselinedirection",
       "mcp_function_name": "reverse_line_direction",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7292,7 +7292,7 @@
       "type": "native"
     },
     {
-      "Tool": "Split line features into segments of a specified maximum length",
+      "Tool": "Split lines by maximum length",
       "Tool_id": "native:splitlinesbylength",
       "mcp_function_name": "split_lines_by_length",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7322,7 +7322,7 @@
       "type": "native"
     },
     {
-      "Tool": "Join all connected line features into single features",
+      "Tool": "Merge lines",
       "Tool_id": "native:mergelines",
       "mcp_function_name": "merge_lines",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7348,7 +7348,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create buffer around vector features",
+      "Tool": "Buffer",
       "Tool_id": "native:buffer",
       "mcp_function_name": "buffer",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7398,7 +7398,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create wedge-shaped buffers from input points",
+      "Tool": "Create wedge buffers",
       "Tool_id": "native:wedgebuffers",
       "mcp_function_name": "wedge_buffers",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7440,7 +7440,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create buffer on one side of line geometries only",
+      "Tool": "Single sided buffer",
       "Tool_id": "native:singlesidedbuffer",
       "mcp_function_name": "single_sided_buffer",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7486,7 +7486,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create buffer along lines with start and end diameters",
+      "Tool": "Tapered buffers",
       "Tool_id": "native:taperedbuffer",
       "mcp_function_name": "tapered_buffer",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7524,7 +7524,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create buffer with distance from M values stored in geometry",
+      "Tool": "Variable width buffer (by M value)",
       "Tool_id": "native:bufferbym",
       "mcp_function_name": "variable_width_buffer",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7558,7 +7558,7 @@
       "type": "native"
     },
     {
-      "Tool": "Create fixed-distance multi-ring buffers around input features",
+      "Tool": "Multi-ring buffer (constant distance)",
       "Tool_id": "native:multiringconstantbuffer",
       "mcp_function_name": "multi_ring_constant_buffer",
       "mcp_service": "qgis-vector-geometry-buffer-mcp",
@@ -7592,7 +7592,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate cell-by-cell statistics across multiple rasters",
+      "Tool": "Cell statistics",
       "Tool_id": "native:cellstatistics",
       "mcp_function_name": "cell_statistics",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7633,7 +7633,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate percentile value across raster stack",
+      "Tool": "Cell stack percentile",
       "Tool_id": "native:cellstackpercentile",
       "mcp_function_name": "cell_stack_percentile",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7670,7 +7670,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate percent rank of given value in raster stack",
+      "Tool": "Cell stack percent rank from value",
       "Tool_id": "native:cellstackpercentrankfromvalue",
       "mcp_function_name": "cell_stack_percent_rank_from_value",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7707,7 +7707,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate percent rank from raster layer values in stack",
+      "Tool": "Cell stack percentrank from raster layer",
       "Tool_id": "native:cellstackpercentrankfromrasterlayer",
       "mcp_function_name": "cell_stack_percent_rank_from_raster_layer",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7748,7 +7748,7 @@
       "type": "native"
     },
     {
-      "Tool": "Find position (index) of maximum value in raster stack",
+      "Tool": "Highest position in raster stack",
       "Tool_id": "native:highestpositioninrasterstack",
       "mcp_function_name": "highest_position_in_raster_stack",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7781,7 +7781,7 @@
       "type": "native"
     },
     {
-      "Tool": "Find position (index) of minimum value in raster stack",
+      "Tool": "Lowest position in raster stack",
       "Tool_id": "native:lowestpositioninrasterstack",
       "mcp_function_name": "lowest_position_in_raster_stack",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7814,7 +7814,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate histogram of raster values for each zone",
+      "Tool": "Zonal histogram",
       "Tool_id": "native:zonalhistogram",
       "mcp_function_name": "zonal_histogram",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7856,7 +7856,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate zonal statistics (feature-based)",
+      "Tool": "Zonal statistics",
       "Tool_id": "native:zonalstatisticsfb",
       "mcp_function_name": "zonal_statistics_fb",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7901,7 +7901,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate aspect (orientation of slope) from DEM",
+      "Tool": "Aspect",
       "Tool_id": "qgis:aspect",
       "mcp_function_name": "aspect",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7931,7 +7931,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate hillshade from DEM",
+      "Tool": "Hillshade",
       "Tool_id": "qgis:hillshade",
       "mcp_function_name": "hillshade",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -7969,7 +7969,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Generate hypsometric curves from DEM",
+      "Tool": "Hypsometric curves",
       "Tool_id": "qgis:hypsometriccurves",
       "mcp_function_name": "hypsometric_curves",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8003,7 +8003,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create relief map from DEM with shading",
+      "Tool": "Relief",
       "Tool_id": "qgis:relief",
       "mcp_function_name": "relief",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8037,7 +8037,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate terrain ruggedness index (TRI)",
+      "Tool": "Ruggedness index",
       "Tool_id": "qgis:ruggednessindex",
       "mcp_function_name": "ruggedness_index",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8067,7 +8067,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Calculate slope from DEM",
+      "Tool": "Slope",
       "Tool_id": "qgis:slope",
       "mcp_function_name": "slope",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8101,7 +8101,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Fuzzify raster using Gaussian membership function",
+      "Tool": "Fuzzify raster (gaussian membership)",
       "Tool_id": "native:fuzzifyrastergaussianmembership",
       "mcp_function_name": "fuzzify_raster_gaussian_membership",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8139,7 +8139,7 @@
       "type": "native"
     },
     {
-      "Tool": "Fuzzify raster using Large membership function",
+      "Tool": "Fuzzify raster (large membership)",
       "Tool_id": "native:fuzzifyrasterlargemembership",
       "mcp_function_name": "fuzzify_raster_large_membership",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8177,7 +8177,7 @@
       "type": "native"
     },
     {
-      "Tool": "Fuzzify raster using Linear membership function",
+      "Tool": "Fuzzify raster (linear membership)",
       "Tool_id": "native:fuzzifyrasterlinearmembership",
       "mcp_function_name": "fuzzify_raster_linear_membership",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8215,7 +8215,7 @@
       "type": "native"
     },
     {
-      "Tool": "Fuzzify raster using Near membership function",
+      "Tool": "Fuzzify raster (near membership)",
       "Tool_id": "native:fuzzifyrasternearmembership",
       "mcp_function_name": "fuzzify_raster_near_membership",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8253,7 +8253,7 @@
       "type": "native"
     },
     {
-      "Tool": "Fuzzify raster using Power membership function",
+      "Tool": "Fuzzify raster (power membership)",
       "Tool_id": "native:fuzzifyrasterpowermembership",
       "mcp_function_name": "fuzzify_raster_power_membership",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8295,7 +8295,7 @@
       "type": "native"
     },
     {
-      "Tool": "Fuzzify raster using Small membership function",
+      "Tool": "Fuzzify raster (small membership)",
       "Tool_id": "native:fuzzifyrastersmallmembership",
       "mcp_function_name": "fuzzify_raster_small_membership",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8333,7 +8333,7 @@
       "type": "native"
     },
     {
-      "Tool": "Get raster layer properties (extent, CRS, dimensions, etc.)",
+      "Tool": "Raster layer properties",
       "Tool_id": "native:rasterlayerproperties",
       "mcp_function_name": "raster_layer_properties",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8359,7 +8359,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate raster layer statistics (min, max, mean, stddev, etc.)",
+      "Tool": "Raster layer statistics",
       "Tool_id": "native:rasterlayerstatistics",
       "mcp_function_name": "raster_layer_statistics",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8389,7 +8389,7 @@
       "type": "native"
     },
     {
-      "Tool": "Get report of unique values in raster layer",
+      "Tool": "Raster layer unique values report",
       "Tool_id": "native:rasterlayeruniquevaluesreport",
       "mcp_function_name": "raster_layer_unique_values_report",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8419,7 +8419,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate zonal statistics for raster layer",
+      "Tool": "Raster layer zonal statistics",
       "Tool_id": "native:rasterlayerzonalstats",
       "mcp_function_name": "raster_layer_zonal_stats",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8449,7 +8449,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate volume between raster surface and base level",
+      "Tool": "Raster surface volume",
       "Tool_id": "native:rastersurfacevolume",
       "mcp_function_name": "raster_surface_volume",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8487,7 +8487,7 @@
       "type": "native"
     },
     {
-      "Tool": "Sample raster values at point locations",
+      "Tool": "Sample raster values",
       "Tool_id": "native:rastersampling",
       "mcp_function_name": "raster_sampling",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8521,7 +8521,7 @@
       "type": "native"
     },
     {
-      "Tool": "Reclassify raster values using lookup table",
+      "Tool": "Reclassify by table",
       "Tool_id": "native:reclassifybytable",
       "mcp_function_name": "reclassify_by_table",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8570,7 +8570,7 @@
       "type": "native"
     },
     {
-      "Tool": "Reclassify raster using table from vector layer",
+      "Tool": "Reclassify by layer",
       "Tool_id": "native:reclassifybylayer",
       "mcp_function_name": "reclassify_by_layer",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8628,7 +8628,7 @@
       "type": "native"
     },
     {
-      "Tool": "Rescale raster values to new range",
+      "Tool": "Rescale raster",
       "Tool_id": "native:rescaleraster",
       "mcp_function_name": "rescale_raster",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8666,7 +8666,7 @@
       "type": "native"
     },
     {
-      "Tool": "Round raster cell values",
+      "Tool": "Round raster",
       "Tool_id": "native:roundrastervalues",
       "mcp_function_name": "round_raster_values",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8704,7 +8704,7 @@
       "type": "native"
     },
     {
-      "Tool": "Perform raster calculations using map algebra expression",
+      "Tool": "Raster calculator",
       "Tool_id": "qgis:rastercalculator",
       "mcp_function_name": "raster_calculator",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8742,7 +8742,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Count frequency of cells equal to value raster",
+      "Tool": "Equal to frequency",
       "Tool_id": "native:equaltofrequency",
       "mcp_function_name": "equal_to_frequency",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8783,7 +8783,7 @@
       "type": "native"
     },
     {
-      "Tool": "Count frequency of cells greater than value raster",
+      "Tool": "Greater than frequency",
       "Tool_id": "native:greaterthanfrequency",
       "mcp_function_name": "greater_than_frequency",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8824,7 +8824,7 @@
       "type": "native"
     },
     {
-      "Tool": "Count frequency of cells less than value raster",
+      "Tool": "Less than frequency",
       "Tool_id": "native:lessthanfrequency",
       "mcp_function_name": "less_than_frequency",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8865,7 +8865,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate boolean AND across multiple rasters",
+      "Tool": "Raster boolean AND",
       "Tool_id": "native:rasterbooleanand",
       "mcp_function_name": "raster_boolean_and",
       "mcp_service": "qgis-raster-analysis-mcp",
@@ -8947,7 +8947,7 @@
       "type": "native"
     },
     {
-      "Tool": "Write vector tiles to MBTiles file",
+      "Tool": "Write Vector Tiles (MBTiles)",
       "Tool_id": "native:writevectortiles_mbtiles",
       "mcp_function_name": "write_vector_tiles_mbtiles",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -8988,7 +8988,7 @@
       "type": "native"
     },
     {
-      "Tool": "Write vector tiles to XYZ directory structure",
+      "Tool": "Write Vector Tiles (XYZ)",
       "Tool_id": "native:writevectortiles_xyz",
       "mcp_function_name": "write_vector_tiles_xyz",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9029,7 +9029,7 @@
       "type": "native"
     },
     {
-      "Tool": "Extract features based on attribute value",
+      "Tool": "Extract by attribute",
       "Tool_id": "qgis:extractbyattribute",
       "mcp_function_name": "extract_by_attribute",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9067,7 +9067,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Extract features matching QGIS expression",
+      "Tool": "Extract by expression",
       "Tool_id": "qgis:extractbyexpression",
       "mcp_function_name": "extract_by_expression",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9097,7 +9097,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Extract features by spatial location",
+      "Tool": "Extract by location",
       "Tool_id": "qgis:extractbylocation",
       "mcp_function_name": "extract_by_location",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9134,7 +9134,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Extract features within distance of reference features",
+      "Tool": "Extract within distance",
       "Tool_id": "native:extractwithindistance",
       "mcp_function_name": "extract_within_distance",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9168,7 +9168,7 @@
       "type": "native"
     },
     {
-      "Tool": "Randomly extract features",
+      "Tool": "Random extract",
       "Tool_id": "qgis:randomextract",
       "mcp_function_name": "random_extract",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9202,7 +9202,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Randomly extract features within subsets based on field value",
+      "Tool": "Random extract within subsets",
       "Tool_id": "qgis:randomextractwithinsubsets",
       "mcp_function_name": "random_extract_within_subsets",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9240,7 +9240,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Select features based on attribute value",
+      "Tool": "Select by attribute",
       "Tool_id": "qgis:selectbyattribute",
       "mcp_function_name": "select_by_attribute",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9278,7 +9278,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Select features matching QGIS expression",
+      "Tool": "Select by expression",
       "Tool_id": "qgis:selectbyexpression",
       "mcp_function_name": "select_by_expression",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9308,7 +9308,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Select features by spatial location",
+      "Tool": "Select by location",
       "Tool_id": "qgis:selectbylocation",
       "mcp_function_name": "select_by_location",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9345,7 +9345,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Select features within distance of reference features",
+      "Tool": "Select within distance",
       "Tool_id": "native:selectwithindistance",
       "mcp_function_name": "select_within_distance",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9379,7 +9379,7 @@
       "type": "native"
     },
     {
-      "Tool": "Randomly select features",
+      "Tool": "Random selection",
       "Tool_id": "qgis:randomselection",
       "mcp_function_name": "random_selection",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9409,7 +9409,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Randomly select features within subsets based on field value",
+      "Tool": "Random selection within subsets",
       "Tool_id": "qgis:randomselectionwithinsubsets",
       "mcp_function_name": "random_selection_within_subsets",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9443,7 +9443,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Add new field to attributes table",
+      "Tool": "Add field to attributes table",
       "Tool_id": "native:addfieldtoattributestable",
       "mcp_function_name": "add_field_to_attributes_table",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9485,7 +9485,7 @@
       "type": "native"
     },
     {
-      "Tool": "Add auto-incremental field to table",
+      "Tool": "Add autoincremental field",
       "Tool_id": "native:addautoincrementalfield",
       "mcp_function_name": "add_autoincremental_field",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9526,7 +9526,7 @@
       "type": "native"
     },
     {
-      "Tool": "Add unique index field based on unique values in another field",
+      "Tool": "Add unique value index field",
       "Tool_id": "native:adduniquevalueindexfield",
       "mcp_function_name": "add_unique_value_index_field",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9594,7 +9594,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate new field using QGIS expression",
+      "Tool": "Field calculator",
       "Tool_id": "native:fieldcalculator",
       "mcp_function_name": "field_calculator",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9640,7 +9640,7 @@
       "type": "native"
     },
     {
-      "Tool": "Calculate field using Python code",
+      "Tool": "Advanced Python field calculator",
       "Tool_id": "qgis:advancedpythonfieldcalculator",
       "mcp_function_name": "advanced_python_field_calculator",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9686,7 +9686,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Delete columns from attribute table",
+      "Tool": "Drop field(s)",
       "Tool_id": "native:deletecolumn",
       "mcp_function_name": "delete_column",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9719,7 +9719,7 @@
       "type": "native"
     },
     {
-      "Tool": "Keep only specified fields, delete all others",
+      "Tool": "Retain fields",
       "Tool_id": "native:retainfields",
       "mcp_function_name": "retain_fields",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9752,7 +9752,7 @@
       "type": "native"
     },
     {
-      "Tool": "Refactor layer fields (rename, change type, reorder)",
+      "Tool": "Refactor fields",
       "Tool_id": "native:refactorfields",
       "mcp_function_name": "refactor_fields",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9786,7 +9786,7 @@
       "type": "native"
     },
     {
-      "Tool": "Rename field in attribute table",
+      "Tool": "Rename field",
       "Tool_id": "qgis:renametablefield",
       "mcp_function_name": "rename_table_field",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9820,7 +9820,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Convert text field to float field",
+      "Tool": "Text to float",
       "Tool_id": "qgis:texttofloat",
       "mcp_function_name": "text_to_float",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9850,7 +9850,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Explode HStore field into separate fields",
+      "Tool": "Explode HStore Field",
       "Tool_id": "native:explodehstorefield",
       "mcp_function_name": "explode_hstore_field",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9880,7 +9880,7 @@
       "type": "native"
     },
     {
-      "Tool": "Extract binary data from field to files",
+      "Tool": "Extract binary field",
       "Tool_id": "native:extractbinary",
       "mcp_function_name": "extract_binary",
       "mcp_service": "qgis-vector-table-selection-mcp",
@@ -9914,7 +9914,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert raster data between formats using GDAL translate",
+      "Tool": "Translate (convert format)",
       "Tool_id": "gdal:translate",
       "mcp_function_name": "gdal_translate",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -9960,7 +9960,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Rearrange raster bands by creating new raster with selected bands",
+      "Tool": "Rearrange bands",
       "Tool_id": "gdal:rearrange_bands",
       "mcp_function_name": "gdal_rearrange_bands",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -9994,7 +9994,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Convert 24bit RGB image to 8bit paletted (pseudocolor)",
+      "Tool": "RGB to PCT",
       "Tool_id": "gdal:rgbtopct",
       "mcp_function_name": "gdal_rgb_to_pct",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10028,7 +10028,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Convert 8bit paletted image to 24bit RGB",
+      "Tool": "PCT to RGB",
       "Tool_id": "gdal:pcttorgb",
       "mcp_function_name": "gdal_pct_to_rgb",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10066,7 +10066,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Convert raster to polygon vector layer",
+      "Tool": "Polygonize (raster to vector)",
       "Tool_id": "gdal:polygonize",
       "mcp_function_name": "gdal_polygonize",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10108,7 +10108,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Export raster pixel values to XYZ ASCII file",
+      "Tool": "gdal2xyz",
       "Tool_id": "gdal:gdal2xyz",
       "mcp_function_name": "gdal_raster_to_xyz",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10146,7 +10146,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Assign projection to raster (without reprojection)",
+      "Tool": "Assign projection",
       "Tool_id": "gdal:assignprojection",
       "mcp_function_name": "gdal_assign_projection",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10172,7 +10172,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Extract projection from raster",
+      "Tool": "Extract projection",
       "Tool_id": "gdal:extractprojection",
       "mcp_function_name": "gdal_extract_projection",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10194,7 +10194,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Warp (reproject) raster to different CRS",
+      "Tool": "Warp (reproject)",
       "Tool_id": "gdal:warpreproject",
       "mcp_function_name": "gdal_warp_reproject",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10302,7 +10302,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Clip raster by mask layer (vector polygon)",
+      "Tool": "Clip raster by mask layer",
       "Tool_id": "gdal:cliprasterbymasklayer",
       "mcp_function_name": "gdal_clip_raster_by_mask_layer",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10384,7 +10384,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Extract contour lines from DEM",
+      "Tool": "Contour",
       "Tool_id": "gdal:contour",
       "mcp_function_name": "gdal_contour",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10442,7 +10442,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Extract contour polygons from DEM",
+      "Tool": "Contour Polygons",
       "Tool_id": "gdal:contour_polygon",
       "mcp_function_name": "gdal_contour_polygon",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10504,7 +10504,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate aspect from DEM using GDAL",
+      "Tool": "Aspect",
       "Tool_id": "gdal:aspect",
       "mcp_function_name": "gdal_aspect",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10554,7 +10554,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate hillshade from DEM using GDAL",
+      "Tool": "Hillshade",
       "Tool_id": "gdal:hillshade",
       "mcp_function_name": "gdal_hillshade",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10620,7 +10620,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate slope from DEM using GDAL",
+      "Tool": "Slope",
       "Tool_id": "gdal:slope",
       "mcp_function_name": "gdal_slope",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10670,7 +10670,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate terrain roughness index using GDAL",
+      "Tool": "Roughness",
       "Tool_id": "gdal:roughness",
       "mcp_function_name": "gdal_roughness",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10708,7 +10708,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate terrain ruggedness index (TRI) using GDAL",
+      "Tool": "Terrain Ruggedness Index (TRI)",
       "Tool_id": "gdal:triterrainruggednessindex",
       "mcp_function_name": "gdal_tri",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10746,7 +10746,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate topographic position index (TPI) using GDAL",
+      "Tool": "Topographic Position Index (TPI)",
       "Tool_id": "gdal:tpitopographicpositionindex",
       "mcp_function_name": "gdal_tpi",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10784,7 +10784,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Generate color relief map from DEM",
+      "Tool": "Color relief",
       "Tool_id": "gdal:colorrelief",
       "mcp_function_name": "gdal_color_relief",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10826,7 +10826,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Fill raster NoData regions by interpolation",
+      "Tool": "Fill NoData",
       "Tool_id": "gdal:fillnodata",
       "mcp_function_name": "gdal_fillnodata",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10876,7 +10876,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create raster from scattered points using moving average",
+      "Tool": "Grid (Moving average)",
       "Tool_id": "gdal:gridaverage",
       "mcp_function_name": "gdal_grid_average",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10934,7 +10934,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create raster from scattered points using data metrics",
+      "Tool": "Grid (Data metrics)",
       "Tool_id": "gdal:griddatametrics",
       "mcp_function_name": "gdal_grid_datametrics",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -10996,7 +10996,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create raster from scattered points using inverse distance to a power",
+      "Tool": "Grid (Inverse distance to a power)",
       "Tool_id": "gdal:gridinversedistance",
       "mcp_function_name": "gdal_grid_invdist",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11066,7 +11066,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create raster from scattered points using inverse distance to a power with nearest neighbor search",
+      "Tool": "Grid (IDW with nearest neighbor searching)",
       "Tool_id": "gdal:gridinversedistancenearestneighbor",
       "mcp_function_name": "gdal_grid_invdistnn",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11124,7 +11124,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create raster from scattered points using linear interpolation",
+      "Tool": "Grid (Linear)",
       "Tool_id": "gdal:gridlinear",
       "mcp_function_name": "gdal_grid_linear",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11170,7 +11170,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Create raster from scattered points using nearest neighbor",
+      "Tool": "Grid (Nearest neighbor)",
       "Tool_id": "gdal:gridnearestneighbor",
       "mcp_function_name": "gdal_grid_nearestneighbor",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11224,7 +11224,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Convert nearly black/white border pixels to exact values",
+      "Tool": "Near black",
       "Tool_id": "gdal:nearblack",
       "mcp_function_name": "gdal_nearblack",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11262,7 +11262,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate proximity (distance to nearest pixel with target value)",
+      "Tool": "Proximity (raster distance)",
       "Tool_id": "gdal:proximity",
       "mcp_function_name": "gdal_proximity",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11320,7 +11320,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Remove small raster polygons (sieve filter)",
+      "Tool": "Sieve",
       "Tool_id": "gdal:sieve",
       "mcp_function_name": "gdal_sieve",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11366,7 +11366,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Build pyramid overviews for raster",
+      "Tool": "Build overviews (pyramids)",
       "Tool_id": "gdal:overviews",
       "mcp_function_name": "gdal_build_overviews",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11404,7 +11404,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Build virtual raster (VRT) from list of rasters",
+      "Tool": "Build virtual raster",
       "Tool_id": "gdal:buildvirtualraster",
       "mcp_function_name": "gdal_build_vrt",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11465,7 +11465,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Merge multiple rasters into one",
+      "Tool": "Merge",
       "Tool_id": "gdal:merge",
       "mcp_function_name": "gdal_merge",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11518,7 +11518,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Raster calculator using GDAL (NumPy syntax)",
+      "Tool": "Raster calculator",
       "Tool_id": "gdal:rastercalculator",
       "mcp_function_name": "gdal_raster_calculator",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11612,7 +11612,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Get raster information using gdalinfo",
+      "Tool": "Raster information",
       "Tool_id": "gdal:gdalinfo",
       "mcp_function_name": "gdal_gdalinfo",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11650,7 +11650,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Retile raster into smaller tiles",
+      "Tool": "Retile",
       "Tool_id": "gdal:retile",
       "mcp_function_name": "gdal_retile",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11708,7 +11708,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Build tile index (vector) for raster datasets",
+      "Tool": "Tile index",
       "Tool_id": "gdal:tileindex",
       "mcp_function_name": "gdal_tile_index",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11753,7 +11753,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Generate tiles from raster (XYZ tiles for web mapping)",
+      "Tool": "gdal2tiles",
       "Tool_id": "gdal:gdal2tiles",
       "mcp_function_name": "gdal_gdal2tiles",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11799,7 +11799,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Perform pansharpening on multispectral image",
+      "Tool": "Pansharpening",
       "Tool_id": "gdal:pansharp",
       "mcp_function_name": "gdal_pansharp",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11837,7 +11837,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Calculate viewshed from observer point",
+      "Tool": "Viewshed",
       "Tool_id": "gdal:viewshed",
       "mcp_function_name": "gdal_viewshed",
       "mcp_service": "qgis-gdal-raster-mcp",
@@ -11891,7 +11891,7 @@
       "type": "gdal"
     },
     {
-      "Tool": "Simplify geometries using Douglas-Peucker or Visvalingam algorithm",
+      "Tool": "Simplify",
       "Tool_id": "native:simplifygeometries",
       "mcp_function_name": "simplify_geometries",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -11925,7 +11925,7 @@
       "type": "native"
     },
     {
-      "Tool": "Smooth geometries using Chaikin's algorithm",
+      "Tool": "Smooth",
       "Tool_id": "native:smoothgeometry",
       "mcp_function_name": "smooth_geometry",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -11963,7 +11963,7 @@
       "type": "native"
     },
     {
-      "Tool": "Densify geometries by adding vertices to line segments",
+      "Tool": "Densify by count",
       "Tool_id": "native:densifygeometries",
       "mcp_function_name": "densify_geometries",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -11993,7 +11993,7 @@
       "type": "native"
     },
     {
-      "Tool": "Densify geometries by adding vertices at regular intervals",
+      "Tool": "Densify by interval",
       "Tool_id": "native:densifygeometriesgivenaninterval",
       "mcp_function_name": "densify_geometries_given_an_interval",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12023,7 +12023,7 @@
       "type": "native"
     },
     {
-      "Tool": "Fix invalid geometries using GEOS makeValid() operation",
+      "Tool": "Fix geometries",
       "Tool_id": "native:fixgeometries",
       "mcp_function_name": "fix_geometries",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12049,7 +12049,7 @@
       "type": "native"
     },
     {
-      "Tool": "Orthogonalize geometries by squaring angles between edges",
+      "Tool": "Orthogonalize",
       "Tool_id": "native:orthogonalize",
       "mcp_function_name": "orthogonalize",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12083,7 +12083,7 @@
       "type": "native"
     },
     {
-      "Tool": "Apply affine transformation to geometries (scale, rotation, translation)",
+      "Tool": "Affine transform",
       "Tool_id": "native:affinetransform",
       "mcp_function_name": "affine_transform",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12145,7 +12145,7 @@
       "type": "native"
     },
     {
-      "Tool": "Rotate features by specified angle around their centroid or a specified point",
+      "Tool": "Rotate",
       "Tool_id": "native:rotatefeatures",
       "mcp_function_name": "rotate_features",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12179,7 +12179,7 @@
       "type": "native"
     },
     {
-      "Tool": "Translate (move) geometries by specified offsets",
+      "Tool": "Translate",
       "Tool_id": "native:translategeometry",
       "mcp_function_name": "translate_geometry",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12221,7 +12221,7 @@
       "type": "native"
     },
     {
-      "Tool": "Swap X and Y coordinate values in geometries",
+      "Tool": "Swap X and Y coordinates",
       "Tool_id": "native:swapxy",
       "mcp_function_name": "swap_xy",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12247,7 +12247,7 @@
       "type": "native"
     },
     {
-      "Tool": "Project point geometries by specified distance and bearing (azimuth)",
+      "Tool": "Project points (Cartesian)",
       "Tool_id": "native:projectpointcartesian",
       "mcp_function_name": "project_point_cartesian",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12281,7 +12281,7 @@
       "type": "native"
     },
     {
-      "Tool": "Split geometries at the antimeridian (180 degrees longitude)",
+      "Tool": "Geodesic line split at antimeridian",
       "Tool_id": "native:antimeridiansplit",
       "mcp_function_name": "antimeridian_split",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12307,7 +12307,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert geometries to a different type",
+      "Tool": "Convert geometry type",
       "Tool_id": "qgis:convertgeometrytype",
       "mcp_function_name": "convert_geometry_type",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12337,7 +12337,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Convert geometries to curved geometry types (compound curve, curve polygon)",
+      "Tool": "Convert to curved geometries",
       "Tool_id": "native:converttocurves",
       "mcp_function_name": "convert_to_curves",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12371,7 +12371,7 @@
       "type": "native"
     },
     {
-      "Tool": "Split multipart features into singlepart features",
+      "Tool": "Multipart to singleparts",
       "Tool_id": "native:multiparttosingleparts",
       "mcp_function_name": "multipart_to_singleparts",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12397,7 +12397,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert singlepart features to multipart features",
+      "Tool": "Promote to multipart",
       "Tool_id": "native:promotetomulti",
       "mcp_function_name": "promote_to_multi",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12423,7 +12423,7 @@
       "type": "native"
     },
     {
-      "Tool": "Convert lines to polygons",
+      "Tool": "Lines to polygons",
       "Tool_id": "qgis:linestopolygons",
       "mcp_function_name": "lines_to_polygons",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12449,7 +12449,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Convert polygons to lines",
+      "Tool": "Polygons to lines",
       "Tool_id": "native:polygonstolines",
       "mcp_function_name": "polygons_to_lines",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12475,7 +12475,7 @@
       "type": "native"
     },
     {
-      "Tool": "Returns the closure of the combinatorial boundary of geometries (topological boundary)",
+      "Tool": "Boundary",
       "Tool_id": "native:boundary",
       "mcp_function_name": "boundary",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12501,7 +12501,7 @@
       "type": "native"
     },
     {
-      "Tool": "Split multipart lines into singlepart lines and line segments",
+      "Tool": "Explode lines",
       "Tool_id": "native:explodelines",
       "mcp_function_name": "explode_lines",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12527,7 +12527,7 @@
       "type": "native"
     },
     {
-      "Tool": "Segmentize curved geometries by maximum angle between vertices",
+      "Tool": "Segmentize by maximum angle",
       "Tool_id": "native:segmentizebymaxangle",
       "mcp_function_name": "segmentize_by_max_angle",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12557,7 +12557,7 @@
       "type": "native"
     },
     {
-      "Tool": "Segmentize curved geometries by maximum distance between vertices",
+      "Tool": "Segmentize by maximum distance",
       "Tool_id": "native:segmentizebymaxdistance",
       "mcp_function_name": "segmentize_by_max_distance",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12587,7 +12587,7 @@
       "type": "native"
     },
     {
-      "Tool": "Add geometry attributes to layer (area, perimeter, length, coordinates)",
+      "Tool": "Add geometry attributes",
       "Tool_id": "qgis:exportaddgeometrycolumns",
       "mcp_function_name": "export_add_geometry_columns",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12617,7 +12617,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Check geometry validity and output valid, invalid, and error features",
+      "Tool": "Check validity",
       "Tool_id": "qgis:checkvalidity",
       "mcp_function_name": "check_validity",
       "mcp_service": "qgis-vector-geometry-transform-mcp",
@@ -12659,7 +12659,7 @@
       "type": "qgis"
     },
     {
-      "Tool": "Create or modify geometries using QGIS expressions",
+      "Tool": "Geometry by expression",
       "Tool_id": "native:geometrybyexpression",
       "mcp_function_name": "geometry_by_expression",
       "mcp_service": "qgis-vector-geometry-transform-mcp",

@@ -1,0 +1,606 @@
+[
+    {
+        "Subtask": "Analyze the orientation of hillsides for optimal placement of wind turbines in a renewable energy project.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Calculates slope orientation (0-360 degrees) to identify hillsides facing prevailing wind directions. This helps optimize wind turbine placement by locating slopes perpendicular to dominant wind patterns for maximum energy capture."
+    },
+    {
+        "Subtask": "Evaluate the potential for avalanches in mountainous regions by analyzing the slope direction and its impact on snow stability.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Identifies slope orientation which affects snow loading patterns and temperature variations. North-facing slopes (in Northern Hemisphere) retain snow longer and have different stability characteristics than south-facing slopes, critical for avalanche risk assessment."
+    },
+    {
+        "Subtask": "Assess the potential for soil erosion in a forested area and develop appropriate land management strategies.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Determines slope orientation which influences moisture retention, vegetation cover, and exposure to erosive forces (wind and rain). Different aspects experience varying erosion rates, informing targeted soil conservation measures."
+    },
+    {
+        "Subtask": "Determine suitable sites for solar panel installation by analyzing the aspect of the terrain to maximize sunlight exposure.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Calculates slope orientation to identify south-facing slopes (Northern Hemisphere) or north-facing slopes (Southern Hemisphere) that receive maximum solar radiation throughout the day, optimizing solar energy generation potential."
+    },
+    {
+        "Subtask": "Determine the direction of the steepest slope in a hydrological modeling study",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Determines downslope flow direction (0-360 degrees from north) essential for modeling surface water movement, drainage patterns, and watershed delineation in hydrological studies."
+    },
+    {
+        "Subtask": "Identify the direction of the slope to design terraces in a sustainable agriculture project for better water management.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Identifies slope direction to orient agricultural terraces perpendicular to water flow, effectively slowing runoff, reducing soil erosion, and improving water infiltration for sustainable farming practices."
+    },
+    {
+        "Subtask": "Map the potential areas prone to landslides by assessing the direction of the steepest slope and its correlation with geological structures.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Calculates slope direction to correlate with bedding plane orientations and geological fault lines. Slopes facing the same direction as dip angles are more susceptible to landslides, aiding risk assessment."
+    },
+    {
+        "Subtask": "Map the preferred orientation of slopes for the construction of ski resorts based on snow accumulation patterns.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Identifies slope orientation to locate north-facing slopes (Northern Hemisphere) that maintain better snow cover with less melting from solar exposure, ideal for ski run development and extended season operations."
+    },
+    {
+        "Subtask": "Determine the direction of water flow to plan the placement of drainage systems in an urban area.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Determines surface water flow direction to design efficient drainage infrastructure aligned with natural runoff patterns, preventing flooding and optimizing stormwater management in urban settings."
+    },
+    {
+        "Subtask": "Plan the layout of roads and trails in a national park to minimize erosion and follow the natural contours of the land.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output aspect raster path"
+        },
+        "Reason": "Maps slope direction to route trails along contour lines rather than directly up/downslope, minimizing erosion from concentrated water flow and reducing environmental impact while improving trail sustainability."
+    },
+    {
+        "Subtask": "Use the DTM filter tool to identify areas with a slope between 10% and 20% for land use planning purposes.",
+        "Tool": "DTM filter (slope-based)",
+        "Tool_description": "The DTM filter tool in QGIS is used to analyze and filter a digital terrain model based on slope criteria.",
+        "Parameters": {
+            "INPUT": "Please input point cloud or DTM raster path",
+            "OUTPUT": "Please input output filtered result path"
+        },
+        "Reason": "Filters terrain data to isolate moderately sloped areas (10-20%) suitable for development that balance accessibility with drainage while avoiding both flat flood-prone areas and steep unstable slopes."
+    },
+    {
+        "Subtask": "Assist in designing ski slopes by identifying areas with sufficient elevation and appropriate slope angles for various difficulty levels.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Creates 3D terrain visualization highlighting elevation changes and slope variations, enabling visual identification of suitable areas for beginner (gentle slopes), intermediate, and expert (steep) ski runs."
+    },
+    {
+        "Subtask": "Plan urban development by identifying areas prone to flooding using the shaded relief to determine low-lying areas and their proximity to water bodies.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Visualizes terrain relief to identify topographic depressions and low-lying areas where water naturally accumulates, helping planners avoid flood-prone zones for urban development."
+    },
+    {
+        "Subtask": "Design a hiking trail system in a mountainous region by using the shaded relief to identify the most gradual slopes for easier access.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Enhances terrain visualization with shadow effects making gentler slopes appear lighter and steep areas darker, facilitating identification of accessible routes with manageable elevation gain for hiking trails."
+    },
+    {
+        "Subtask": "Create a shaded relief map of a given DEM to visualize elevation data for cartography purposes.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Generates aesthetic shaded relief using default illumination (azimuth 300°, altitude 40°) to create visually appealing 3D-like terrain representation suitable for professional cartographic products and presentations."
+    },
+    {
+        "Subtask": "Analyze the potential locations for landslides by identifying steep slopes and areas with significant elevation changes.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Accentuates steep terrain through shadow patterns, highlighting escarpments, cliffs, and abrupt elevation changes that indicate higher landslide susceptibility for hazard assessment."
+    },
+    {
+        "Subtask": "Generate a shaded relief image of a DEM to visualize topography of a mountainous area.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Produces shaded relief emphasizing ridges and valleys through light/shadow simulation, enhancing perception of mountainous terrain morphology for topographic analysis and visualization."
+    },
+    {
+        "Subtask": "Visualize the elevation changes around a proposed dam site to assess its impact on the surrounding landscape.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Creates clear topographic visualization showing elevation transitions and terrain features around dam site, facilitating impact assessment of reservoir flooding extent and landscape alteration."
+    },
+    {
+        "Subtask": "Create a map that highlights the recreational trails and mountain biking routes within a national park, using the terrain's shaded relief to emphasize key trail features.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Provides intuitive 3D-like basemap highlighting terrain challenges (ridges, valleys, elevation changes) helping trail users visualize route difficulty and scenic features for recreation planning."
+    },
+    {
+        "Subtask": "Map the drainage patterns of a river basin using the shaded relief to show the direction of water flow based on the terrain's elevation.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Visualizes valley networks and topographic depressions where water concentrates, revealing natural drainage patterns and flow directions across the river basin landscape."
+    },
+    {
+        "Subtask": "Enhance the interpretation of archaeological survey data by overlaying site locations on a shaded relief map to identify possible natural barriers and defensive features.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Reveals topographic features (ridges, cliffs, valleys) serving as natural fortifications or barriers, helping archaeologists understand site selection and defensive strategies of ancient settlements."
+    },
+    {
+        "Subtask": "Evaluate the microclimates within a forest by analyzing the shaded relief to locate areas that are likely to have different amounts of sunlight and precipitation.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Identifies sheltered valleys versus exposed slopes through shadow patterns, indicating microclimate variations in solar radiation, temperature, and precipitation - critical for forest ecology studies."
+    },
+    {
+        "Subtask": "Assess potential solar power generation sites by identifying areas with the highest elevation and slope, suitable for maximum sunlight exposure.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output hillshade raster path"
+        },
+        "Reason": "Highlights elevated, exposed terrain receiving maximum sunlight based on simulated illumination patterns, helping identify optimal solar panel locations with minimal shading from surrounding topography."
+    },
+    {
+        "Subtask": "Identify areas with steep slopes that may be prone to landslides in a mountainous region.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Plan for the construction of roads and trails in a forested area by understanding the terrain's vertical distribution.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Evaluate the potential for hydropower generation by examining the elevation range and gradient of a river basin.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Analyze the potential for snow accumulation in different elevation bands for winter sports planning.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Create a hypsometric curve in QGIS to analyze elevation distribution in a given DEM for a specific geographic area.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Assess the drainage characteristics of a landscape using elevation distribution patterns.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Determine the proportion of flat terrain suitable for urban development in a given area.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Analyze the elevation distribution of a watershed for flood risk assessment and mitigation planning.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Investigate the impact of elevation on the distribution of plant communities in a protected area.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+        "Parameters": {
+            "INPUT_DEM": "Please input DEM raster layer path",
+            "STEP": 100,
+            "USE_PERCENTAGE": true,
+            "OUTPUT_DIRECTORY": "Please input output folder path"
+        },
+        "Reason": "Analyzes elevation distribution with STEP intervals to understand terrain morphometry. USE_PERCENTAGE=true displays area as percentages for comparative analysis across different elevation zones."
+    },
+    {
+        "Subtask": "Create a shaded relief map from a DEM to visualize the topography of a mountainous area.",
+        "Tool": "Relief",
+        "Tool_description": "Generate a shaded relief map from DEM to highlight terrain features visually.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "AUTO_COLORS": true,
+            "OUTPUT": "Please input output relief map path"
+        },
+        "Reason": "Generates color-coded relief map with AUTO_COLORS=true for automatic elevation classification, enhancing visual identification of terrain features and geological structures."
+    },
+    {
+        "Subtask": "Evaluate the potential for water runoff and erosion in an agricultural catchment area by mapping the terrain's ruggedness.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Conduct an environmental impact assessment for a proposed mining operation by analyzing how the terrain's ruggedness may affect the movement of sediment and water.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Analyze the potential for landslides and soil erosion in a mountainous region based on the terrain's ruggedness.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Map areas prone to flash floods based on the ruggedness of the terrain and the potential for rapid water flow.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Assess the impact of terrain on the distribution of hydrological features like streams and rivers in a study area.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Determine the best routes for hiking trails in a national park by considering terrain ruggedness to ensure safety and minimize environmental impact.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Evaluate the terrain ruggedness of a watershed for habitat suitability assessment.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Determine suitable habitat locations for a specific species based on the degree of terrain ruggedness within a wildlife reserve.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Use terrain ruggedness to inform the placement of wind turbines, ensuring they are in areas with minimal impact on wildlife habitats.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Evaluate the potential impact of rough terrain on the accessibility and distribution of natural resources in a remote area.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output ruggedness raster path"
+        },
+        "Reason": "Calculates terrain complexity using 3×3 window elevation variance. Higher values indicate rougher terrain affecting water flow, soil stability, accessibility, and habitat suitability."
+    },
+    {
+        "Subtask": "Map out the natural drainage paths for a proposed agricultural development to optimize irrigation and drainage systems.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Assess the most suitable locations for constructing ski slopes by considering terrain steepness and other physical features.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Determine the areas within a watershed that are most susceptible to soil erosion and sediment transport.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Evaluate the microclimate variations across a landscape by considering slope and aspect to select optimal sites for vineyards.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Plan urban expansion by considering slope gradients to minimize the impact on the natural drainage system and potential landslide risks.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Model potential water flow paths in a forest area to predict areas prone to flooding and erosion during heavy precipitation.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Analyze slope stability to identify locations with a high risk of landslides after heavy rainfall events in a mountainous region.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Generate a slope map of a given DEM to analyze terrain features and erosion patterns for land use planning.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Plan road alignments by taking into account the terrain slope to minimize construction costs and environmental impact.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+        "Parameters": {
+            "INPUT": "Please input DEM raster layer path",
+            "OUTPUT": "Please input output slope raster path"
+        },
+        "Reason": "Computes terrain steepness in degrees to identify drainage patterns, erosion risk, landslide susceptibility, and land use suitability constraints."
+    },
+    {
+        "Subtask": "Calculate the burn index for wildfire risk assessment by combining temperature and humidity data from meteorological raster layers.",
+        "Tool": "Raster calculator",
+        "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+        "Parameters": {
+            "LAYERS": [
+                "Please input raster layer paths"
+            ],
+            "EXPRESSION": "Define calculation expression based on analysis requirements",
+            "OUTPUT": "Please input output raster path"
+        },
+        "Reason": "Performs multi-layer mathematical operations to combine datasets for complex spatial analysis, creating derived layers based on user-defined expressions."
+    },
+    {
+        "Subtask": "Combine vegetation index data with soil moisture data to analyze the relationship between plant health and soil conditions in an agricultural region.",
+        "Tool": "Raster calculator",
+        "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+        "Parameters": {
+            "LAYERS": [
+                "Please input raster layer paths"
+            ],
+            "EXPRESSION": "Define calculation expression based on analysis requirements",
+            "OUTPUT": "Please input output raster path"
+        },
+        "Reason": "Performs multi-layer mathematical operations to combine datasets for complex spatial analysis, creating derived layers based on user-defined expressions."
+    },
+    {
+        "Subtask": "Create a flood hazard map by combining raster data on elevation, land use, and rainfall intensity to simulate potential inundation areas.",
+        "Tool": "Raster calculator",
+        "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+        "Parameters": {
+            "LAYERS": [
+                "Please input raster layer paths"
+            ],
+            "EXPRESSION": "Define calculation expression based on analysis requirements",
+            "OUTPUT": "Please input output raster path"
+        },
+        "Reason": "Performs multi-layer mathematical operations to combine datasets for complex spatial analysis, creating derived layers based on user-defined expressions."
+    },
+    {
+        "Subtask": "Map areas of high and low soil erosion risk by applying mathematical operations on soil texture and slope rasters.",
+        "Tool": "Raster calculator",
+        "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+        "Parameters": {
+            "LAYERS": [
+                "Please input raster layer paths"
+            ],
+            "EXPRESSION": "Define calculation expression based on analysis requirements",
+            "OUTPUT": "Please input output raster path"
+        },
+        "Reason": "Performs multi-layer mathematical operations to combine datasets for complex spatial analysis, creating derived layers based on user-defined expressions."
+    },
+    {
+        "Subtask": "Use digital elevation model (DEM) data and slope information to map the flow accumulation to identify potential stream channels in a hydrological modeling project.",
+        "Tool": "Raster calculator",
+        "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+        "Parameters": {
+            "LAYERS": [
+                "Please input raster layer paths"
+            ],
+            "EXPRESSION": "Define calculation expression based on analysis requirements",
+            "OUTPUT": "Please input output raster path"
+        },
+        "Reason": "Performs multi-layer mathematical operations to combine datasets for complex spatial analysis, creating derived layers based on user-defined expressions."
+    }
+]

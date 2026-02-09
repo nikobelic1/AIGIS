@@ -1,0 +1,47 @@
+[
+    {
+        "Subtask": "Determine the orientation and sun exposure of slopes for solar panel installation planning in a mountainous region.",
+        "Tool": "Aspect",
+        "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies."
+    },
+    {
+        "Subtask": "Map the distribution of elevation zones for agricultural land suitability analysis.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies."
+    },
+    {
+        "Subtask": "Identify areas with high terrain ruggedness that may be unsuitable for extensive urban development due to the increased cost of infrastructure.",
+        "Tool": "Ruggedness index",
+        "Tool_description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity."
+    },
+    {
+        "Subtask": "Generate a raster layer showing areas with suitable soil conditions for a specific crop by overlaying soil type, pH level, and drainage rasters.",
+        "Tool": "Raster calculator",
+        "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations."
+    },
+    {
+        "Subtask": "Conduct a preliminary assessment of the hydrogeological characteristics of a region by analyzing the elevation distribution.",
+        "Tool": "Hypsometric curves",
+        "Tool_description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies."
+    },
+    {
+        "Subtask": "Calculate slope gradients across a proposed railway route to optimize construction costs and safety measures.",
+        "Tool": "Slope",
+        "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes."
+    },
+    {
+        "Subtask": "Generate a 3D-like visualization of terrain features to support public engagement in a watershed protection plan.",
+        "Tool": "Hillshade",
+        "Tool_description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys."
+    },
+    {
+        "Subtask": "Classify point cloud data into ground and non-ground objects to separate terrain from buildings and vegetation in urban LiDAR data.",
+        "Tool": "DTM filter (slope-based)",
+        "Tool_description": "The DTM filter tool in QGIS is used to analyze and filter a digital terrain model based on slope criteria."
+    },
+    {
+        "Subtask": "Produce a visually enhanced relief map for a geological survey report highlighting fault lines and geological structures.",
+        "Tool": "Relief",
+        "Tool_description": "Generate a shaded relief map from DEM to highlight terrain features visually."
+    }
+]

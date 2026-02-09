@@ -1,0 +1,9 @@
+{
+  "total_cases": 12,
+  "valid_cases": 9,
+  "error_cases": 3,
+  "average_recall": 0.7777777777777778,
+  "average_precision": 0.20277777777777778,
+  "exact_match_count": 0,
+  "exact_match_rate": 0.0
+}

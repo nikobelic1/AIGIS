@@ -1,0 +1,130 @@
+[
+  {
+    "Subtask": "Use Raster calculator to calculate NDWI of Landsat-8 image",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Reclassify NDWI Images, Separate bodies of water (high NDWI values) from other features",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Vectorization of water body area",
+    "Tool": "Polygonize"
+  },
+  {
+    "Subtask": "Reclassify land use data to a common classification system",
+    "Tool": "Reclassify by layer"
+  },
+  {
+    "Subtask": "Overlay land use data from two points in time to identify areas of change",
+    "Tool": "Difference"
+  },
+  {
+    "Subtask": "Calculate area of change",
+    "Tool": "Change Detector"
+  },
+  {
+    "Subtask": "Generate a buffer for the source of the contamination",
+    "Tool": "Buffer Vectors"
+  },
+  {
+    "Subtask": "Overlay the buffer with environmental data (e.g. land use, water bodies) to identify areas of impact",
+    "Tool": "Clip vector by mask layer"
+  },
+  {
+    "Subtask": "Calculate the area of impact",
+    "Tool": "Buffer Vectors"
+  },
+  {
+    "Subtask": "Set analysis environment and workspace",
+    "Tool": "Project Layers"
+  },
+  {
+    "Subtask": "Load panda activity footprint data layer",
+    "Tool": "Load layer into project"
+  },
+  {
+    "Subtask": "Generate territory range using Euclidean allocation",
+    "Tool": "Proximity (raster)"
+  },
+  {
+    "Subtask": "Calculate area for each territory",
+    "Tool": "Polygonize"
+  },
+  {
+    "Subtask": "Join panda activity data with territory range data",
+    "Tool": "Clip vector by mask layer"
+  },
+  {
+    "Subtask": "Calculate weight for each sampling point",
+    "Tool": "Points along lines"
+  },
+  {
+    "Subtask": "Perform kernel density analysis",
+    "Tool": "Kernel Density Estimation"
+  },
+  {
+    "Subtask": "Convert density map units to 10 km²",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Select DEM layer, use Slope tool to extract slope data layer, name it 'Slope'",
+    "Tool": "Slope"
+  },
+  {
+    "Subtask": "Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'",
+    "Tool": "Slope"
+  },
+  {
+    "Subtask": "Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Use Aspect tool on inverted DEM layer to extract aspect values",
+    "Tool": "Aspect"
+  },
+  {
+    "Subtask": "Calculate SOA for inverted DEM, name it 'SOA2'",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Calculate SOA for original DEM, name it 'SOA1'",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Use Raster calculator with formula ( ([SOA1]+[SOA2])/2 - Abs([SOA1]-[SOA2]) ) to get corrected SOA",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Use Neighborhood Analysis tool, set statistics type to 'Maximum' and neighborhood type to 'Rectangle', size 11x11 to get maximum value layer 'A'",
+    "Tool": "Neighborhood"
+  },
+  {
+    "Subtask": "Repeat step 1, set statistics type to 'Minimum' to get minimum value layer 'B'",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Use Raster calculator with formula [A] - [B] to get terrain ruggedness index layer",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Use Slope tool to extract slope data layer from DEM, name it 'Slope'",
+    "Tool": "Slope"
+  },
+  {
+    "Subtask": "Use Raster calculator with formula 1/Cos([Slope]*3.14159/180) to calculate surface roughness",
+    "Tool": "Raster calculator"
+  },
+  {
+    "Subtask": "Extract aspect from DEM",
+    "Tool": "Aspect"
+  },
+  {
+    "Subtask": "Classify aspect into shaded and non-shaded areas based on light direction",
+    "Tool": "Slope"
+  },
+  {
+    "Subtask": "Combine classified aspect with elevation data to generate shaded contours",
+    "Tool": "Shaded Relief"
+  }
+]

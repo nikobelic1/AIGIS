@@ -37,7 +37,7 @@ slope_params = {
     "OUTPUT": os.path.join(work_dir, "slope.tif")
 }
 
-processing.run("qgis:slope", slope_params)
+processing.run("native:slope", slope_params)
 
 # 坡向计算
 aspect_params = {
@@ -46,7 +46,7 @@ aspect_params = {
     "OUTPUT": os.path.join(work_dir, "aspect.tif")
 }
 
-processing.run("qgis:aspect", aspect_params)
+processing.run("native:aspect", aspect_params)
 
 # 寻找朝北的坡向(name@1:图层名称@波段)
 north_facing_aspect_params = {

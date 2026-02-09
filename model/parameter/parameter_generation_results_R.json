@@ -1,0 +1,338 @@
+[
+  {
+    "Subtask": "Areas with slopes between 9 and 30 degrees are screened.",
+    "Tool": "Raster calculator",
+    "Tool_Description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+    "Ground_Truth_Parameters": {
+      "LAYERS": [
+        "Please input slope raster layer path"
+      ],
+      "EXPRESSION": "(\"slope@1\" >= 9) AND (\"slope@1\" <= 30)",
+      "OUTPUT": [
+        "Please input output raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "LAYERS": [
+        "path/to/slope_raster.tif"
+      ],
+      "EXPRESSION": "(\"slope@1\" >= 9) AND (\"slope@1\" <= 30)",
+      "OUTPUT": [
+        "path/to/screened_areas.tif"
+      ]
+    },
+    "Ground_Truth_Reason": "Expression filters areas with slope values between 9 and 30 degrees using logical AND operator. LAYERS specifies slope raster as input, output is a binary raster representing suitable areas meeting the slope criteria.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Use digital elevation model (DEM) data and slope information to map the flow accumulation to identify potential stream channels in a hydrological modeling project.\nTool: Raster calculator\nTool Description: The Raster calculator in QGIS is a powerful tool used for performing advan..."
+    ]
+  },
+  {
+    "Subtask": "Filter for areas with a slope facing east.",
+    "Tool": "Raster calculator",
+    "Tool_Description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+    "Ground_Truth_Parameters": {
+      "LAYERS": [
+        "Please input aspect raster layer path"
+      ],
+      "EXPRESSION": "(\"aspect@1\" >= 45) AND (\"aspect@1\" <= 135)",
+      "OUTPUT": [
+        "Please input output raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "LAYERS": [
+        "path/to/elevation_model.tif",
+        "path/to/slope_raster.tif"
+      ],
+      "EXPRESSION": "(\"elevation_model\" >= 500) AND (\"slope_raster\" <= 10)",
+      "OUTPUT": [
+        "path/to/output_raster.tif"
+      ]
+    },
+    "Ground_Truth_Reason": "Filters east-facing slopes with aspect values between 45-135 degrees (where 90 degrees is due east). This range covers northeast to southeast orientations, optimal for solar radiation exposure in the Northern Hemisphere.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Use digital elevation model (DEM) data and slope information to map the flow accumulation to identify potential stream channels in a hydrological modeling project.\nTool: Raster calculator\nTool Description: The Raster calculator in QGIS is a powerful tool used for performing advan..."
+    ]
+  },
+  {
+    "Subtask": "Screening areas with > 1000mm of rainfall.",
+    "Tool": "Raster calculator",
+    "Tool_Description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+    "Ground_Truth_Parameters": {
+      "LAYERS": [
+        "Please input rainfall raster layer path"
+      ],
+      "EXPRESSION": "\"rainfall@1\" > 1000",
+      "OUTPUT": [
+        "Please input output raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "LAYERS": [
+        "path/to/rainfall.tif",
+        "path/to/elevation.tif"
+      ],
+      "EXPRESSION": "(\"rainfall@1\" > 1000)",
+      "OUTPUT": [
+        "path/to/screening_areas.tif"
+      ]
+    },
+    "Ground_Truth_Reason": "Filters areas with annual rainfall exceeding 1000mm. This threshold is commonly used to identify regions with sufficient precipitation for agricultural or ecological applications, outputting a binary raster representing areas meeting the rainfall criteria.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Create a flood hazard map by combining raster data on elevation, land use, and rainfall intensity to simulate potential inundation areas.\nTool: Raster calculator\nTool Description: The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operation..."
+    ]
+  },
+  {
+    "Subtask": "Determine the orientation and sun exposure of slopes for solar panel installation planning in a mountainous region.",
+    "Tool": "Aspect",
+    "Tool_Description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.",
+    "Ground_Truth_Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "Z_FACTOR": 1,
+      "OUTPUT": [
+        "Please input output aspect raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT": "path/to/elevation_layer.tif",
+      "Z_FACTOR": 1,
+      "OUTPUT": "path/to/output_aspect.tif"
+    },
+    "Ground_Truth_Reason": "Calculates aspect to determine slope orientation. Z_FACTOR=1 assumes horizontal and vertical units are the same. Output raster values range from 0-360 degrees, measured clockwise from north. Analyzing aspect helps identify south-facing slopes (Northern Hemisphere) to optimize solar panel placement for maximum sun exposure.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Determine suitable sites for solar panel installation by analyzing the aspect of the terrain to maximize sunlight exposure.\nTool: Aspect\nTool Description: The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each c..."
+    ]
+  },
+  {
+    "Subtask": "Map the distribution of elevation zones for agricultural land suitability analysis.",
+    "Tool": "Hypsometric curves",
+    "Tool_Description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+    "Ground_Truth_Parameters": {
+      "INPUT_DEM": [
+        "Please input DEM raster layer path"
+      ],
+      "STEP": 100,
+      "USE_PERCENTAGE": true,
+      "OUTPUT_DIRECTORY": [
+        "Please input output directory path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT_DEM": "path/to/agricultural_land_dem.tif",
+      "STEP": 100.0,
+      "USE_PERCENTAGE": false,
+      "OUTPUT_DIRECTORY": [
+        "path/to/hypsometric_curves_output"
+      ]
+    },
+    "Ground_Truth_Reason": "STEP=100 sets 100-meter elevation intervals for statistical analysis, providing suitable resolution for agricultural zoning. USE_PERCENTAGE=true displays area distribution as percentages for each elevation band, facilitating comparative analysis of relative proportions across different elevation zones.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Investigate the impact of elevation on the distribution of plant communities in a protected area.\nTool: Hypsometric curves\nTool Description: The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It gener..."
+    ]
+  },
+  {
+    "Subtask": "Identify areas with high terrain ruggedness that may be unsuitable for extensive urban development due to the increased cost of infrastructure.",
+    "Tool": "Ruggedness index",
+    "Tool_Description": "The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or roughness within a given area. This index is used in various fields such as geomorphology, ecology, and hydrology to assess the influence of the terrain's shape on surface processes. It is often used to identify areas suitable for certain types of habitat or land use, and to analyze the impact of the terrain on water flow and sediment transport. The index is computed by analyzing the standard deviation of elevation values within a moving window across the terrain surface, with higher values indicating more rugged terrain. Typical use cases include environmental impact assessments, land planning, and scientific research requiring an understanding of terrain complexity.",
+    "Ground_Truth_Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "Z_FACTOR": 1,
+      "OUTPUT": [
+        "Please input output raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT": "path/to/elevation_raster.tif",
+      "Z_FACTOR": 1,
+      "OUTPUT": [
+        "path/to/ruggedness_index_output.tif"
+      ]
+    },
+    "Ground_Truth_Reason": "Calculates terrain ruggedness index by analyzing elevation variance within 3×3 moving windows to quantify terrain complexity. Z_FACTOR=1 ensures accurate terrain heterogeneity measurements. Higher values indicate fragmented terrain, suggesting urban development would require extensive land leveling and infrastructure investment, increasing construction costs.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Evaluate the potential impact of rough terrain on the accessibility and distribution of natural resources in a remote area.\nTool: Ruggedness index\nTool Description: The Ruggedness index tool in QGIS calculates a numerical value representing the degree of terrain ruggedness or rou..."
+    ]
+  },
+  {
+    "Subtask": "Generate a raster layer showing areas with suitable soil conditions for a specific crop by overlaying soil type, pH level, and drainage rasters.",
+    "Tool": "Raster calculator",
+    "Tool_Description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
+    "Ground_Truth_Parameters": {
+      "LAYERS": [
+        "Please input soil type raster path",
+        "Please input pH raster path",
+        "Please input drainage raster path"
+      ],
+      "EXPRESSION": "(\"soil_type@1\" = 2) AND (\"pH@1\" >= 6.0) AND (\"pH@1\" <= 7.5) AND (\"drainage@1\" == 2)",
+      "OUTPUT": [
+        "Please input output raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "LAYERS": [
+        "path/to/soil_type.tif",
+        "path/to/pH_level.tif",
+        "path/to/drainage.tif"
+      ],
+      "EXPRESSION": "\"soil_type@1\" == 1 && \"pH_level@1\" >= 6.0 && \"drainage@1\" <= 30",
+      "OUTPUT": [
+        "path/to/suitable_soil_conditions.tif"
+      ]
+    },
+    "Ground_Truth_Reason": "Multi-criteria overlay analysis for wheat cultivation suitability. Expression parameters: soil_type=2 represents loam soil (ideal texture for wheat root development and water retention), pH range 6.0-7.5 (optimal for wheat nutrient uptake - slightly acidic to neutral), drainage=2 represents well-drained soil (prevents waterlogging which inhibits wheat growth). AND operators ensure all conditions are simultaneously met. These values can be adjusted for other crops: e.g., blueberries require pH 4.5-5.5 (acidic), rice prefers poorly-drained soil (drainage=1).",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Combine vegetation index data with soil moisture data to analyze the relationship between plant health and soil conditions in an agricultural region.\nTool: Raster calculator\nTool Description: The Raster calculator in QGIS is a powerful tool used for performing advanced mathematic..."
+    ]
+  },
+  {
+    "Subtask": "Conduct a preliminary assessment of the hydrogeological characteristics of a region by analyzing the elevation distribution.",
+    "Tool": "Hypsometric curves",
+    "Tool_Description": "The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It generates a curve that shows the cumulative percentage of area versus elevation, providing insights into the terrain's vertical distribution. This tool is beneficial for understanding the morphometry of the landscape, such as identifying areas of high slope, flatlands, and the overall shape of the terrain. The output is typically a graph that can help in planning, land-use management, and hydrological studies.",
+    "Ground_Truth_Parameters": {
+      "INPUT_DEM": [
+        "Please input DEM raster layer path"
+      ],
+      "STEP": 50,
+      "USE_PERCENTAGE": true,
+      "OUTPUT_DIRECTORY": [
+        "Please input output directory path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT_DEM": "path/to/input_dem.tif",
+      "STEP": 100.0,
+      "USE_PERCENTAGE": true,
+      "OUTPUT_DIRECTORY": [
+        "path/to/output_hypsometric_curves"
+      ]
+    },
+    "Ground_Truth_Reason": "STEP=50 sets 50-meter elevation intervals, providing finer resolution for hydrogeological analysis. Elevation distribution curves reveal watershed morphological characteristics such as gentle plateaus and steep mountains, which significantly influence groundwater recharge and runoff properties.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Analyze the elevation distribution of a watershed for flood risk assessment and mitigation planning.\nTool: Hypsometric curves\nTool Description: The Hypsometric curves tool in QGIS is used to create visualizations of elevation distribution in a digital elevation model (DEM). It ge..."
+    ]
+  },
+  {
+    "Subtask": "Calculate slope gradients across a proposed railway route to optimize construction costs and safety measures.",
+    "Tool": "Slope",
+    "Tool_Description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point. The tool is commonly used in hydrology, geomorphology, and land use planning to analyze and visualize terrain features, potential water flow paths, and erosion patterns. Typical use cases include understanding natural drainage, identifying areas prone to landslides, and assessing the suitability of land for various purposes.",
+    "Ground_Truth_Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "Z_FACTOR": 1,
+      "OUTPUT": [
+        "Please input output slope raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT": "path/to/elevation_layer.tif",
+      "Z_FACTOR": 1,
+      "OUTPUT": "path/to/slope_output.tif"
+    },
+    "Ground_Truth_Reason": "Calculates slope gradients to assess terrain steepness along railway routes. Z_FACTOR=1 assumes consistent horizontal/vertical units. Output in degrees identifies steep sections requiring special engineering measures (tunnels, viaducts), optimizing construction costs and operational safety.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Plan road alignments by taking into account the terrain slope to minimize construction costs and environmental impact.\nTool: Slope\nTool Description: The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DE..."
+    ]
+  },
+  {
+    "Subtask": "Generate a 3D-like visualization of terrain features to support public engagement in a watershed protection plan.",
+    "Tool": "Hillshade",
+    "Tool_Description": "The Hillshade tool in QGIS is used to generate a shaded relief image of a digital elevation model (DEM). It simulates the illumination of the terrain based on the angle of sunlight, creating shadows and highlights that represent the elevation and slope of the terrain. This tool is often used for visualizing the topography of an area, enhancing the interpretation of elevation data, and creating more visually appealing maps. It can also be used to emphasize specific features in the landscape, such as ridges and valleys.",
+    "Ground_Truth_Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "Z_FACTOR": 1,
+      "AZIMUTH": 300,
+      "V_ANGLE": 40,
+      "OUTPUT": [
+        "Please input output hillshade raster path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT": "path/to/elevation_layer.tif",
+      "Z_FACTOR": 1,
+      "AZIMUTH": 300,
+      "V_ANGLE": 40,
+      "OUTPUT": [
+        "path/to/hillshade_output.tif"
+      ]
+    },
+    "Ground_Truth_Reason": "Generates hillshade to visualize terrain relief. Z_FACTOR=1 maintains natural vertical proportions, AZIMUTH=300° (NW illumination) and V_ANGLE=40° (vertical angle) simulate natural lighting effects, creating 3D-like visualization that helps public intuitively understand watershed topographic features.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Create a map that highlights the recreational trails and mountain biking routes within a national park, using the terrain's shaded relief to emphasize key trail features.\nTool: Hillshade\nTool Description: The Hillshade tool in QGIS is used to generate a shaded relief image of a d..."
+    ]
+  },
+  {
+    "Subtask": "Classify point cloud data into ground and non-ground objects to separate terrain from buildings and vegetation in urban LiDAR data.",
+    "Tool": "DTM filter (slope-based)",
+    "Tool_Description": "The DTM filter tool in QGIS is used to analyze and filter a digital terrain model based on slope criteria.",
+    "Ground_Truth_Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "BAND": 1,
+      "RADIUS": 5,
+      "TERRAIN_SLOPE": 30,
+      "FILTER_MODIFICATION": 0,
+      "STANDARD_DEVIATION": 0.1,
+      "OUTPUT_GROUND": [
+        "Please input output ground points path"
+      ],
+      "OUTPUT_NONGROUND": [
+        "Please input output non-ground points path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT": "path/to/input_dem.tif",
+      "BAND": 1,
+      "RADIUS": 5,
+      "TERRAIN_SLOPE": 30,
+      "FILTER_MODIFICATION": 0,
+      "STANDARD_DEVIATION": 0.1,
+      "OUTPUT_GROUND": [
+        "path/to/output_ground_points.tif"
+      ],
+      "OUTPUT_NONGROUND": [
+        "path/to/output_non_ground_points.tif"
+      ]
+    },
+    "Ground_Truth_Reason": "Slope-based DTM filtering separates ground points from non-ground points in LiDAR point clouds using Vosselman (2000) algorithm. RADIUS=5 pixels defines kernel size, TERRAIN_SLOPE=30% sets maximum expected terrain gradient for urban areas, FILTER_MODIFICATION=0 applies standard filter, STANDARD_DEVIATION=0.1 sets tolerance. This method assumes terrain changes are relatively gradual, while buildings and vegetation create steep slope changes, enabling feature classification.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Use the DTM filter tool to identify areas with a slope between 10% and 20% for land use planning purposes.\nTool: DTM filter (slope-based)\nTool Description: The DTM filter tool in QGIS is used to analyze and filter a digital terrain model based on slope criteria.\nParameters:\n\"{'IN..."
+    ]
+  },
+  {
+    "Subtask": "Produce a visually enhanced relief map for a geological survey report highlighting fault lines and geological structures.",
+    "Tool": "Relief",
+    "Tool_Description": "Generate a shaded relief map from DEM to highlight terrain features visually.",
+    "Ground_Truth_Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "Z_FACTOR": 1,
+      "AUTO_COLORS": true,
+      "OUTPUT": [
+        "Please input output relief map path"
+      ]
+    },
+    "Generated_Parameters": {
+      "INPUT": "path/to/elevation_layer.tif",
+      "Z_FACTOR": 1.0,
+      "AUTO_COLORS": false,
+      "COLORS": "Relief colors",
+      "OUTPUT": [
+        "path/to/output_relief_map.tif"
+      ],
+      "FREQUENCY_DISTRIBUTION": []
+    },
+    "Ground_Truth_Reason": "Generates relief map for geological survey report visualization. Z_FACTOR=1 maintains natural vertical proportions. AUTO_COLORS=true automatically creates color schemes based on elevation classification, enhancing terrain features to help identify fault lines and geological structures.",
+    "Examples_Used": [
+      "Example 1:\nSubtask: Create a shaded relief map from a DEM to visualize the topography of a mountainous area.\nTool: Relief\nTool Description: Generate a shaded relief map from DEM to highlight terrain features visually.\nParameters:\n\"{'INPUT': ['Please input DEM raster layer path'], 'Z_FACTOR': 1, 'AUT..."
+    ]
+  }
+]

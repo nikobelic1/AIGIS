@@ -1,0 +1,13 @@
+{
+  "total_cases": 12,
+  "valid_cases": 12,
+  "error_cases": 0,
+  "key_recall": 1.0,
+  "expression_accuracy": 0.425,
+  "path_accuracy": 0.5458333333333334,
+  "other_accuracy": 0.6875,
+  "overall_accuracy": 0.5729166666666666,
+  "expression_cases": 4,
+  "path_cases": 12,
+  "other_cases": 8
+}
