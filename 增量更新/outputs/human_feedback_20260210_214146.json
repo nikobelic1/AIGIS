@@ -1,0 +1,16 @@
+{
+  "Subtask": "Areas with slopes between 9 and 30 degrees are screened.",
+  "Tool": "Raster calculator",
+  "Tool_description": "Raster calculator tool description",
+  "Parameters": {
+    "LAYERS": [
+      "path/to/input_dem.tif",
+      "path/to/slope_raster.tif"
+    ],
+    "EXPRESSION": "(\"input_dem_slope@1\" >= 9) AND (\"input_dem_slope@1\" <= 30)",
+    "OUTPUT": [
+      "path/to/output_screened_areas.tif"
+    ]
+  },
+  "Reason": "null"
+}

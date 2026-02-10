@@ -14,20 +14,15 @@
     },
     "Generated_Parameters": {
       "LAYERS": [
-        "slope_raster.tif"
+        "path/to/input_raster.tif"
       ],
-      "EXPRESSION": "atan(0.017453292519943295 * sqrt(pow(x, 2) + pow(y, 2))) > 9 && atan(0.017453292519943295 * sqrt(pow(x, 2) + pow(y, 2))) < 30",
-      "EXTENT": [
-        -100,
-        -50,
-        200,
-        150
-      ],
-      "CELL_SIZE": "10",
+      "EXPRESSION": "atan(atan(sqrt(pow(x, 2) + pow(y, 2))) * 57.29577951308232) > 9 AND atan(atan(sqrt(pow(x, 2) + pow(y, 2))) * 57.29577951308232) < 30",
+      "EXTENT": "path/to/output_extent.shp",
+      "CELL_SIZE": "",
       "CRS": "EPSG:4326",
-      "CREATION_OPTIONS": "",
+      "CREATION_OPTIONS": "COMPRESS=LZW",
       "OUTPUT": [
-        "slope_screened.tif"
+        "path/to/calculated_raster.tif"
       ]
     },
     "Ground_Truth_Reason": "Expression filters areas with slope values between 9 and 30 degrees using logical AND operator. LAYERS specifies slope raster as input, output is a binary raster representing suitable areas meeting the slope criteria."
@@ -46,16 +41,14 @@
       ]
     },
     "Generated_Parameters": {
-      "LAYERS": [
-        "slope_raster.tif"
-      ],
-      "EXPRESSION": "(atan(0.017453292519943295 * $z) > 0.7853981633974483) && ($aspect >= 90 && $aspect < 180)",
-      "EXTENT": "-122.0 -45.0 -121.0 -44.0",
+      "LAYERS": "path/to/input_raster.tif",
+      "EXPRESSION": "atan(0.017453292519943295 * atan((tan(radians($slope)))) * -1) >= 90",
+      "EXTENT": "path/to/output_extent.shp",
       "CELL_SIZE": "",
       "CRS": "EPSG:4326",
-      "CREATION_OPTIONS": "COMPRESS=LZW",
+      "CREATION_OPTIONS": "TYPE=Float32;COMPRESS=LZW",
       "OUTPUT": [
-        "filtered_slope_east_facing.tif"
+        "path/to/calculated_raster.tif"
       ]
     },
     "Ground_Truth_Reason": "Filters east-facing slopes with aspect values between 45-135 degrees (where 90 degrees is due east). This range covers northeast to southeast orientations, optimal for solar radiation exposure in the Northern Hemisphere."
@@ -74,22 +67,8 @@
       ]
     },
     "Generated_Parameters": {
-      "LAYERS": [
-        "path/to/rainfall_data.tif"
-      ],
-      "EXPRESSION": "raster == 1000",
-      "EXTENT": [
-        -122.0,
-        -121.9,
-        37.8,
-        38.0
-      ],
-      "CELL_SIZE": "",
-      "CRS": "EPSG:4326",
-      "CREATION_OPTIONS": "COMPRESS=LZW",
-      "OUTPUT": [
-        "path/to/screened_areas.tif"
-      ]
+      "parse_error": "Invalid JSON format",
+      "raw_text": "{..}"
     },
     "Ground_Truth_Reason": "Filters areas with annual rainfall exceeding 1000mm. This threshold is commonly used to identify regions with sufficient precipitation for agricultural or ecological applications, outputting a binary raster representing areas meeting the rainfall criteria."
   },
@@ -107,10 +86,8 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_data.tif",
-      "Z_FACTOR": 0,
-      "OUTPUT": "path/to/slope_aspect_raster.tif",
-      "EXPRESSION": "atan2(deriv(y), deriv(x)) * 180 / 3.14159265359"
+      "parse_error": "Invalid JSON format",
+      "raw_text": "{..}"
     },
     "Ground_Truth_Reason": "Calculates aspect to determine slope orientation. Z_FACTOR=1 assumes horizontal and vertical units are the same. Output raster values range from 0-360 degrees, measured clockwise from north. Analyzing aspect helps identify south-facing slopes (Northern Hemisphere) to optimize solar panel placement for maximum sun exposure."
   },
@@ -122,6 +99,9 @@
       "INPUT_DEM": [
         "Please input DEM raster layer path"
       ],
+      "BOUNDARY_LAYER": [
+        "Please input boundary shpfile path"
+      ],
       "STEP": 100,
       "USE_PERCENTAGE": true,
       "OUTPUT_DIRECTORY": [
@@ -131,8 +111,8 @@
     "Generated_Parameters": {
       "INPUT_DEM": "path/to/elevation_dem.tif",
       "BOUNDARY_LAYER": "path/to/agricultural_land_boundary.shp",
-      "STEP": 50.0,
-      "USE_PERCENTAGE": true,
+      "STEP": 100.0,
+      "USE_PERCENTAGE": false,
       "OUTPUT_DIRECTORY": [
         "path/to/hypsometric_curves"
       ]
@@ -154,9 +134,11 @@
     },
     "Generated_Parameters": {
       "INPUT": "path/to/elevation_layer.tif",
-      "Z_FACTOR": 0.01,
-      "EXPRESSION": "sqrt((pow((slope),2) + pow((curvature),2)))",
-      "OUTPUT": "path/to/ruggedness_index.tif"
+      "Z_FACTOR": 0.7,
+      "OUTPUT": [
+        "path/to/ruggedness_index_output.tif"
+      ],
+      "EXPRESSION": "(sqrt((pow(gradient_x, 2) + pow(gradient_y, 2))) > 10)"
     },
     "Ground_Truth_Reason": "Calculates terrain ruggedness index by analyzing elevation variance within 3×3 moving windows to quantify terrain complexity. Z_FACTOR=1 ensures accurate terrain heterogeneity measurements. Higher values indicate fragmented terrain, suggesting urban development would require extensive land leveling and infrastructure investment, increasing construction costs."
   },
@@ -170,7 +152,7 @@
         "Please input pH raster path",
         "Please input drainage raster path"
       ],
-      "EXPRESSION": "(\"soil_type@1\" = 2) AND (\"pH@1\" >= 6.0) AND (\"pH@1\" <= 7.5) AND (\"drainage@1\" == 2)",
+      "EXPRESSION": "(\"soil_type@1\" = 2) AND (\"pH@1\" >= 6.0) AND (\"pH@1\" <= 7.5) AND (\"drainage@1\" = 2)",
       "OUTPUT": [
         "Please input output raster path"
       ]
@@ -181,13 +163,8 @@
         "pH_level.tif",
         "drainage.tif"
       ],
-      "EXPRESSION": "(soil_type == 'clay' || soil_type == 'loam') && (pH_level >= 6.0) && (drainage == 'well_drained')",
-      "EXTENT": [
-        -100.0,
-        -90.0,
-        10.0,
-        20.0
-      ],
+      "EXPRESSION": "(soil_type == 1) OR (soil_type == 2) AND (pH_level >= 6.0) AND (drainage < 10)",
+      "EXTENT": "-122.0 -45.0 -121.0 -44.0",
       "CELL_SIZE": "",
       "CRS": "EPSG:4326",
       "CREATION_OPTIONS": "COMPRESS=LZW",
@@ -205,6 +182,9 @@
       "INPUT_DEM": [
         "Please input DEM raster layer path"
       ],
+      "BOUNDARY_LAYER": [
+        "Please input boundary shpfile path"
+      ],
       "STEP": 50,
       "USE_PERCENTAGE": true,
       "OUTPUT_DIRECTORY": [
@@ -214,8 +194,8 @@
     "Generated_Parameters": {
       "INPUT_DEM": "path/to/elevation_dem.tif",
       "BOUNDARY_LAYER": "path/to/boundary.shp",
-      "STEP": 50.0,
-      "USE_PERCENTAGE": true,
+      "STEP": 100.0,
+      "USE_PERCENTAGE": false,
       "OUTPUT_DIRECTORY": [
         "path/to/hypsometric_curves"
       ]
@@ -239,8 +219,7 @@
       "INPUT": "path/to/elevation_data.tif",
       "Z_FACTOR": 1,
       "OUTPUT": [
-        "path/to/slope_output_0.tif",
-        "path/to/slope_output_1.tif"
+        "path/to/slope_output.tif"
       ]
     },
     "Ground_Truth_Reason": "Calculates slope gradients to assess terrain steepness along railway routes. Z_FACTOR=1 assumes consistent horizontal/vertical units. Output in degrees identifies steep sections requiring special engineering measures (tunnels, viaducts), optimizing construction costs and operational safety."
@@ -262,9 +241,9 @@
     },
     "Generated_Parameters": {
       "INPUT": "path/to/elevation_layer.tif",
-      "Z_FACTOR": 0.7,
+      "Z_FACTOR": 0.8,
       "AZIMUTH": 315,
-      "V_ANGLE": 45,
+      "V_ANGLE": 30,
       "OUTPUT": [
         "path/to/hillshade_output.tif"
       ]
@@ -315,12 +294,12 @@
       "INPUT": "path/to/elevation_data.tif",
       "Z_FACTOR": 10.0,
       "AUTO_COLORS": true,
-      "COLORS": "Terrain_Analysis_Colors",
+      "COLORS": "#FF0000 #00FF00 #0000FF",
       "OUTPUT": [
-        "path/to/enhanced_relief_map.tif"
+        "path/to/output_relief_map.tif"
       ],
       "FREQUENCY_DISTRIBUTION": [
-        "path/to/frequency_distribution.csv"
+        "path/to/frequency_distribution.txt"
       ]
     },
     "Ground_Truth_Reason": "Generates relief map for geological survey report visualization. Z_FACTOR=1 maintains natural vertical proportions. AUTO_COLORS=true automatically creates color schemes based on elevation classification, enhancing terrain features to help identify fault lines and geological structures."

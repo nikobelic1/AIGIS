@@ -1,13 +1,15 @@
 {
   "total_cases": 12,
-  "valid_cases": 11,
-  "error_cases": 1,
+  "valid_cases": 9,
+  "error_cases": 3,
   "key_recall": 1.0,
-  "expression_accuracy": 0.0,
-  "path_accuracy": 0.3318181818181818,
-  "other_accuracy": 0.35714285714285715,
-  "overall_accuracy": 0.27954545454545454,
-  "expression_cases": 4,
-  "path_cases": 11,
-  "other_cases": 7
+  "key_precision": 0.7447089947089948,
+  "key_f1_score": 0.8285714285714286,
+  "expression_match_score": 0.0,
+  "path_match_score": 0.43518518518518523,
+  "other_match_score": 0.3333333333333333,
+  "overall_value_match_score": 0.3287037037037037,
+  "expression_cases": 3,
+  "path_cases": 9,
+  "other_cases": 6
 }

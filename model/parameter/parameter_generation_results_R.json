@@ -18,7 +18,7 @@
       ],
       "EXPRESSION": "(\"slope@1\" >= 9) AND (\"slope@1\" <= 30)",
       "OUTPUT": [
-        "path/to/screened_areas.tif"
+        "path/to/output_raster.tif"
       ]
     },
     "Ground_Truth_Reason": "Expression filters areas with slope values between 9 and 30 degrees using logical AND operator. LAYERS specifies slope raster as input, output is a binary raster representing suitable areas meeting the slope criteria.",
@@ -96,9 +96,11 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_layer.tif",
+      "INPUT": "path/to/elevation_raster.tif",
       "Z_FACTOR": 1,
-      "OUTPUT": "path/to/output_aspect.tif"
+      "OUTPUT": [
+        "path/to/solar_aspect_output.tif"
+      ]
     },
     "Ground_Truth_Reason": "Calculates aspect to determine slope orientation. Z_FACTOR=1 assumes horizontal and vertical units are the same. Output raster values range from 0-360 degrees, measured clockwise from north. Analyzing aspect helps identify south-facing slopes (Northern Hemisphere) to optimize solar panel placement for maximum sun exposure.",
     "Examples_Used": [
@@ -113,6 +115,9 @@
       "INPUT_DEM": [
         "Please input DEM raster layer path"
       ],
+      "BOUNDARY_LAYER": [
+        "Please input boundary shpfile path"
+      ],
       "STEP": 100,
       "USE_PERCENTAGE": true,
       "OUTPUT_DIRECTORY": [
@@ -120,9 +125,10 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT_DEM": "path/to/agricultural_land_dem.tif",
+      "INPUT_DEM": "path/to/elevation_dem.tif",
+      "BOUNDARY_LAYER": "path/to/agricultural_land.shp",
       "STEP": 100.0,
-      "USE_PERCENTAGE": false,
+      "USE_PERCENTAGE": true,
       "OUTPUT_DIRECTORY": [
         "path/to/hypsometric_curves_output"
       ]
@@ -146,10 +152,10 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_raster.tif",
+      "INPUT": "path/to/elevation_data.tif",
       "Z_FACTOR": 1,
       "OUTPUT": [
-        "path/to/ruggedness_index_output.tif"
+        "path/to/ruggedness_index.tif"
       ]
     },
     "Ground_Truth_Reason": "Calculates terrain ruggedness index by analyzing elevation variance within 3×3 moving windows to quantify terrain complexity. Z_FACTOR=1 ensures accurate terrain heterogeneity measurements. Higher values indicate fragmented terrain, suggesting urban development would require extensive land leveling and infrastructure investment, increasing construction costs.",
@@ -167,7 +173,7 @@
         "Please input pH raster path",
         "Please input drainage raster path"
       ],
-      "EXPRESSION": "(\"soil_type@1\" = 2) AND (\"pH@1\" >= 6.0) AND (\"pH@1\" <= 7.5) AND (\"drainage@1\" == 2)",
+      "EXPRESSION": "(\"soil_type@1\" = 2) AND (\"pH@1\" >= 6.0) AND (\"pH@1\" <= 7.5) AND (\"drainage@1\" = 2)",
       "OUTPUT": [
         "Please input output raster path"
       ]
@@ -178,7 +184,7 @@
         "path/to/pH_level.tif",
         "path/to/drainage.tif"
       ],
-      "EXPRESSION": "\"soil_type@1\" == 1 && \"pH_level@1\" >= 6.0 && \"drainage@1\" <= 30",
+      "EXPRESSION": "(\"soil_type@1\" = 1 OR \"soil_type@1\" = 2) AND ((\"pH_level@1\" >= 6.0) AND (\"drainage@1\" <= 30))",
       "OUTPUT": [
         "path/to/suitable_soil_conditions.tif"
       ]
@@ -196,6 +202,9 @@
       "INPUT_DEM": [
         "Please input DEM raster layer path"
       ],
+      "BOUNDARY_LAYER": [
+        "Please input boundary shpfile path"
+      ],
       "STEP": 50,
       "USE_PERCENTAGE": true,
       "OUTPUT_DIRECTORY": [
@@ -203,11 +212,12 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT_DEM": "path/to/input_dem.tif",
+      "INPUT_DEM": "path/to/elevation_dem.tif",
+      "BOUNDARY_LAYER": "path/to/watershed_boundary.shp",
       "STEP": 100.0,
       "USE_PERCENTAGE": true,
       "OUTPUT_DIRECTORY": [
-        "path/to/output_hypsometric_curves"
+        "path/to/hypsometric_curves_output"
       ]
     },
     "Ground_Truth_Reason": "STEP=50 sets 50-meter elevation intervals, providing finer resolution for hydrogeological analysis. Elevation distribution curves reveal watershed morphological characteristics such as gentle plateaus and steep mountains, which significantly influence groundwater recharge and runoff properties.",
@@ -229,9 +239,11 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_layer.tif",
+      "INPUT": "path/to/elevation_data.tif",
       "Z_FACTOR": 1,
-      "OUTPUT": "path/to/slope_output.tif"
+      "OUTPUT": [
+        "path/to/slope_output.tif"
+      ]
     },
     "Ground_Truth_Reason": "Calculates slope gradients to assess terrain steepness along railway routes. Z_FACTOR=1 assumes consistent horizontal/vertical units. Output in degrees identifies steep sections requiring special engineering measures (tunnels, viaducts), optimizing construction costs and operational safety.",
     "Examples_Used": [
@@ -254,7 +266,7 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_layer.tif",
+      "INPUT": "path/to/elevation_data.tif",
       "Z_FACTOR": 1,
       "AZIMUTH": 300,
       "V_ANGLE": 40,
@@ -291,15 +303,11 @@
       "INPUT": "path/to/input_dem.tif",
       "BAND": 1,
       "RADIUS": 5,
-      "TERRAIN_SLOPE": 30,
+      "TERRAIN_SLOPE": 15,
       "FILTER_MODIFICATION": 0,
       "STANDARD_DEVIATION": 0.1,
-      "OUTPUT_GROUND": [
-        "path/to/output_ground_points.tif"
-      ],
-      "OUTPUT_NONGROUND": [
-        "path/to/output_non_ground_points.tif"
-      ]
+      "OUTPUT_GROUND": "path/to/output_ground_points.tif",
+      "OUTPUT_NONGROUND": "path/to/output_non_ground_points.tif"
     },
     "Ground_Truth_Reason": "Slope-based DTM filtering separates ground points from non-ground points in LiDAR point clouds using Vosselman (2000) algorithm. RADIUS=5 pixels defines kernel size, TERRAIN_SLOPE=30% sets maximum expected terrain gradient for urban areas, FILTER_MODIFICATION=0 applies standard filter, STANDARD_DEVIATION=0.1 sets tolerance. This method assumes terrain changes are relatively gradual, while buildings and vegetation create steep slope changes, enabling feature classification.",
     "Examples_Used": [
@@ -323,12 +331,8 @@
     "Generated_Parameters": {
       "INPUT": "path/to/elevation_layer.tif",
       "Z_FACTOR": 1.0,
-      "AUTO_COLORS": false,
-      "COLORS": "Relief colors",
-      "OUTPUT": [
-        "path/to/output_relief_map.tif"
-      ],
-      "FREQUENCY_DISTRIBUTION": []
+      "AUTO_COLORS": true,
+      "OUTPUT": "path/to/output_relief_map.tif"
     },
     "Ground_Truth_Reason": "Generates relief map for geological survey report visualization. Z_FACTOR=1 maintains natural vertical proportions. AUTO_COLORS=true automatically creates color schemes based on elevation classification, enhancing terrain features to help identify fault lines and geological structures.",
     "Examples_Used": [

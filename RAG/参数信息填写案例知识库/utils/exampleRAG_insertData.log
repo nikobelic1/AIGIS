@@ -138,3 +138,143 @@
 2026-02-09 13:00:35,338 - INFO - failed_documents: []
 2026-02-09 13:00:35,338 - INFO - success: True
 2026-02-09 13:00:35,338 - INFO - 🎉 所有文档插入成功！
+2026-02-10 19:16:54,252 - INFO - 正在初始化客户端连接...
+2026-02-10 19:16:54,283 - INFO - OpenAI客户端初始化成功
+2026-02-10 19:16:54,298 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-02-10 19:16:54,298 - INFO - 成功读取JSON文件，包含 57 个文档
+2026-02-10 19:16:54,298 - INFO - 数据样例:
+2026-02-10 19:16:54,298 - INFO - 文档 0: {'Subtask': 'Analyze the orientation of hillsides for optimal placement of wind turbines in a renewable energy project.', 'Tool': 'Aspect', 'Tool_description': "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.", 'Parameters': {'INPUT': ['Please input DEM raster layer path'], 'Z_FACTOR': 1, 'OUTPUT': ['Please input output aspect raster path']}, 'Reason': 'Calculates slope orientation (0-360 degrees) to identify hillsides facing prevailing wind directions. Z_FACTOR=1 assumes horizontal and vertical units are the same; adjust if units differ (e.g., use 0.3048 if horizontal is meters and vertical is feet). This helps optimize wind turbine placement by locating slopes that directly face dominant wind patterns for maximum wind exposure and energy capture efficiency.'}
+2026-02-10 19:16:54,298 - INFO - 文档 1: {'Subtask': 'Evaluate the potential for avalanches in mountainous regions by analyzing the slope direction and its impact on snow stability.', 'Tool': 'Aspect', 'Tool_description': "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope (maximum rate of change) from each cell to its downslope neighboring cell within a raster dataset. It determines the direction of the slope of a terrain, providing information on the orientation of the terrain's surface. This tool is typically used in geomorphological analysis and land resource planning, assisting in various applications such as hydrological modeling, soil erosion assessment, and slope stability studies.", 'Parameters': {'INPUT': ['Please input DEM raster layer path'], 'Z_FACTOR': 1, 'OUTPUT': ['Please input output aspect raster path']}, 'Reason': 'Identifies slope orientation which affects snow loading patterns and temperature variations. Z_FACTOR=1 maintains standard vertical exaggeration for accurate aspect calculation. North-facing slopes (in Northern Hemisphere) retain snow longer and have different stability characteristics than south-facing slopes, critical for avalanche risk assessment.'}
+2026-02-10 19:16:54,300 - INFO - 开始处理 57 个文档...
+2026-02-10 19:16:55,555 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:55,959 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:56,439 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:56,862 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:57,263 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:57,669 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:58,270 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:58,940 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:59,348 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:16:59,762 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:00,261 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:00,867 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:01,270 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:02,645 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:03,159 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:03,690 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:04,095 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:04,674 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:05,072 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:05,478 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:06,102 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:06,626 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:07,254 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:07,926 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:08,330 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:08,736 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:09,335 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:09,904 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:10,500 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:10,966 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:11,477 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:12,320 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:12,720 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:13,130 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:13,704 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:14,196 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:14,609 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:15,013 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:15,630 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:16,306 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:16,891 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:17,814 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:18,398 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:18,796 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:19,200 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:19,810 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:20,214 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:20,737 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:21,147 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:21,747 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:22,209 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:22,635 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:23,040 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:23,699 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:24,103 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:24,704 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:25,287 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:25,778 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:26,272 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:26,672 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:27,070 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:27,786 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:28,186 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:28,787 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:29,195 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:29,802 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:30,203 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:30,611 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:31,103 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:31,511 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:31,913 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:32,322 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:33,012 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:33,563 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:33,968 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:34,372 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:34,780 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:35,425 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:35,834 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:36,436 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:36,903 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:37,305 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:37,894 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:38,840 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:39,422 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:39,876 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:40,393 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:41,007 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:41,608 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:42,015 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:43,154 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:44,195 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:44,659 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:45,267 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:45,679 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:46,083 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:46,631 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:47,048 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:47,449 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:47,850 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:49,263 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:50,109 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:50,743 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:51,278 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:51,677 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:54,887 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:55,291 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:55,911 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:56,333 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:57,027 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:57,611 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:58,098 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:58,512 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:59,590 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-02-10 19:17:59,593 - INFO - 开始批量插入 57 个文档...
+2026-02-10 19:18:00,039 - INFO - 批次 1: 成功插入 20 个文档
+2026-02-10 19:18:00,286 - INFO - 批次 2: 成功插入 20 个文档
+2026-02-10 19:18:00,509 - INFO - 批次 3: 成功插入 17 个文档
+2026-02-10 19:18:00,510 - INFO - === 批量插入完成 ===
+2026-02-10 19:18:00,511 - INFO - 总文档数: 57
+2026-02-10 19:18:00,511 - INFO - 处理文档数: 57
+2026-02-10 19:18:00,511 - INFO - 成功插入数: 57
+2026-02-10 19:18:00,511 - INFO - 失败文档数: 0
+2026-02-10 19:18:00,511 - INFO - 失败批次数: 0
+2026-02-10 19:18:00,514 - INFO - === 最终插入结果 ===
+2026-02-10 19:18:00,515 - INFO - total_documents: 57
+2026-02-10 19:18:00,515 - INFO - processed_documents: 57
+2026-02-10 19:18:00,515 - INFO - inserted_documents: 57
+2026-02-10 19:18:00,515 - INFO - failed_batches: 0
+2026-02-10 19:18:00,515 - INFO - failed_documents: []
+2026-02-10 19:18:00,515 - INFO - success: True
+2026-02-10 19:18:00,515 - INFO - 🎉 所有文档插入成功！

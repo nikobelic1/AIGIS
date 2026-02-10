@@ -383,6 +383,9 @@
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
             ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
+            ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
             "OUTPUT_DIRECTORY": [
@@ -398,6 +401,9 @@
         "Parameters": {
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
+            ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
             ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
@@ -415,6 +421,9 @@
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
             ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
+            ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
             "OUTPUT_DIRECTORY": [
@@ -430,6 +439,9 @@
         "Parameters": {
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
+            ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
             ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
@@ -447,6 +459,9 @@
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
             ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
+            ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
             "OUTPUT_DIRECTORY": [
@@ -462,6 +477,9 @@
         "Parameters": {
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
+            ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
             ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
@@ -480,6 +498,9 @@
                 "Please input DEM raster layer path"
             ],
             "STEP": 100,
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
+            ],
             "USE_PERCENTAGE": true,
             "OUTPUT_DIRECTORY": [
                 "Please input output folder path"
@@ -494,6 +515,9 @@
         "Parameters": {
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
+            ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
             ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
@@ -510,6 +534,9 @@
         "Parameters": {
             "INPUT_DEM": [
                 "Please input DEM raster layer path"
+            ],
+            "BOUNDARY_LAYER": [
+                "Please input boundary shpfile path"
             ],
             "STEP": 100,
             "USE_PERCENTAGE": true,
