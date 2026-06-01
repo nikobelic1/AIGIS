@@ -25,7 +25,7 @@ result = processing.run("qgis:hypsometriccurves", {
     "INPUT_DEM": "dem_terrain.tif",
     "BOUNDARY_LAYER": "boundary.shp",
     "STEP": 100,
-    "USE_PERCENTAGE": True,
+    "USE_PERCENTAGE": False,
     "OUTPUT_DIRECTORY": work_dir
 })
 

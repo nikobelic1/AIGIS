@@ -4,7 +4,7 @@
 MODEL_CONFIG = {
     "model_path": "/mnt/data/Model/Meta-Llama-3.1-8B-Instruct",
     "lora_path": "/mnt/data/Model/Finetuning/llama-3-checkpoint-1600",
-    "device": 2,
+    "device": 6,
     "torch_dtype": "bfloat16",
 }
 
@@ -26,7 +26,7 @@ RAG_CONFIG = {
 TOOL_SELECTION_CONFIG = {
     "s_match_threshold": 0.8,    # 适配性阈值
     "max_iterations": 3,          # 最大迭代次数
-    "qgis_tools_path": "../model/parameter/data/qgis_tools_simplified.json",
+    "qgis_tools_path": "/home/wzy/大论文实验补齐/model/parameter/data/qgis_tools_simplified.json",
 }
 
 # ==================== Prompt 模板 ====================

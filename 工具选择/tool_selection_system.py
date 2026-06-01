@@ -6,6 +6,7 @@ import json
 import logging
 import gc
 import re
+import difflib
 from typing import Dict, List, Optional, Literal
 from datetime import datetime
 
@@ -101,15 +102,28 @@ class LocalModelManager:
 
 
 # ==================== QGIS 工具列表加载 ====================
-def _load_qgis_tool_names() -> set:
+def _load_qgis_tools() -> tuple:
     path = TOOL_SELECTION_CONFIG["qgis_tools_path"]
     with open(path, "r", encoding="utf-8") as f:
         tools = json.load(f)
-    return {t["displayName"] for t in tools}
+    names = {t["displayName"] for t in tools}
+    data = {
+        t["displayName"]: {
+            "shortDescription": t.get("shortDescription", ""),
+            "group": t.get("group", ""),
+        }
+        for t in tools
+    }
+    return names, data
 
 
-QGIS_TOOL_NAMES: set = _load_qgis_tool_names()
+QGIS_TOOL_NAMES, QGIS_TOOL_DATA = _load_qgis_tools()
 logger.info(f"✅ 加载 QGIS 工具列表，共 {len(QGIS_TOOL_NAMES)} 个工具")
+
+
+# ==================== 模糊匹配候选工具 ====================
+def _fuzzy_candidates(tool_name: str, n: int = 3) -> List[str]:
+    return difflib.get_close_matches(tool_name, QGIS_TOOL_NAMES, n=n, cutoff=0.3)
 
 
 # ==================== JSON 解析工具函数 ====================
@@ -217,10 +231,21 @@ def _build_feedback(
     parts = []
 
     if s_valid == 0:
-        parts.append(
-            f"The tool name '{generated_tool}' does not exist in the QGIS tool list. "
-            "Please generate a valid QGIS tool name."
-        )
+        candidates = _fuzzy_candidates(generated_tool)
+        if candidates:
+            candidate_lines = "\n".join(
+                f"  - \"{c}\" [{QGIS_TOOL_DATA[c]['group']}]: {QGIS_TOOL_DATA[c]['shortDescription']}"
+                for c in candidates
+            )
+            parts.append(
+                f"The tool name '{generated_tool}' does not exist in the QGIS tool list. "
+                f"Please select from these similar valid tools:\n{candidate_lines}"
+            )
+        else:
+            parts.append(
+                f"The tool name '{generated_tool}' does not exist in the QGIS tool list. "
+                "Please generate a valid QGIS tool name."
+            )
 
     threshold = TOOL_SELECTION_CONFIG["s_match_threshold"]
 
@@ -488,7 +513,42 @@ def run_batch_evaluation(
 if __name__ == "__main__":
     import sys
 
-    test_file = sys.argv[1] if len(sys.argv) > 1 else "../model/tool/test_unified.json"
-    output_file = sys.argv[2] if len(sys.argv) > 2 else f"results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    # 用法1: python3 tool_selection_system.py
+    #         → 交互模式，输入单条 subtask
+    # 用法2: python3 tool_selection_system.py "subtask text"
+    #         → 单条模式，直接输出结果
+    # 用法3: python3 tool_selection_system.py test.json output.json
+    #         → 批量模式，读文件跑所有 subtask
 
-    run_batch_evaluation(test_file, output_file)
+    model_manager = LocalModelManager()
+
+    if len(sys.argv) == 1:
+        # 交互模式
+        print("GIS Tool Selection System (Evaluator-Optimizer)")
+        print("输入 subtask 后回车，输入 'quit' 退出\n")
+        while True:
+            subtask = input("Enter subtask: ").strip()
+            if subtask.lower() in ("quit", "exit", "q"):
+                break
+            if not subtask:
+                continue
+            result = run_single(subtask, model_manager)
+            print(f"\n✅ Final Tool : {result['final_tool']}")
+            print(f"   Iterations : {result['iterations']}")
+            print(f"   Passed     : {result['passed']}")
+            print(f"   S_match    : {result['s_match']:.2f}  S_valid: {result['s_valid']}\n")
+
+    elif len(sys.argv) == 2 and not sys.argv[1].endswith(".json"):
+        # 单条模式：python3 tool_selection_system.py "subtask text"
+        subtask = sys.argv[1]
+        result = run_single(subtask, model_manager)
+        print(f"\n✅ Final Tool : {result['final_tool']}")
+        print(f"   Iterations : {result['iterations']}")
+        print(f"   Passed     : {result['passed']}")
+        print(f"   S_match    : {result['s_match']:.2f}  S_valid: {result['s_valid']}")
+
+    else:
+        # 批量模式：python3 tool_selection_system.py test.json [output.json]
+        test_file = sys.argv[1]
+        output_file = sys.argv[2] if len(sys.argv) > 2 else f"results_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        run_batch_evaluation(test_file, output_file, model_manager)

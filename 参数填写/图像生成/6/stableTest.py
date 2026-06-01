@@ -23,7 +23,7 @@ os.chdir(work_dir)
 # 计算地形粗糙度指数
 result = processing.run("qgis:ruggednessindex", {
     "INPUT": "dem_terrain.tif",
-    "Z_FACTOR": 1,
+    "Z_FACTOR": 0.7,
     "OUTPUT": "ruggedness.tif"
 })
 

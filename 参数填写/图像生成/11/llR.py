@@ -24,7 +24,7 @@ result = processing.run("native:dtmslopebasedfilter", {
     "INPUT": "dem_terrain.tif",
     "BAND": 1,
     "RADIUS": 5,
-    "TERRAIN_SLOPE": 45,
+    "TERRAIN_SLOPE": 15,
     "FILTER_MODIFICATION": 0,
     "STANDARD_DEVIATION": 0.1,
     "OUTPUT_GROUND": "ground_pointsLLR.tif",
