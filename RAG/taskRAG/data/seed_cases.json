@@ -1,0 +1,77 @@
+[
+  {
+    "Task": "Classifying urban areas from satellite imagery",
+    "SubTasks": "1.Initialize satellite image of a city \n 2.Normalize the image using DNB \n 3.Apply spectral unmixing to identify urban materials \n 4.Segment the urban areas using image segmentation algorithms \n 5.Merge connected urban patches \n ",
+    "subtask_count": 5
+  },
+  {
+    "Task": "Identifying crop types using multispectral images",
+    "SubTasks": "1.Acquire multispectral imagery of an agricultural area \n 2.Select relevant spectral bands for crop classification \n 3.Perform atmospheric correction of the imagery \n 4.Segment the imagery into individual fields \n 5.Apply supervised classification to identify crop types \n ",
+    "subtask_count": 5
+  },
+  {
+    "Task": "Analyzing forest cover change over time",
+    "SubTasks": "1.Acquire satellite imagery from two different time periods \n 2.Align and co-register the images to the same projection \n 3.Calculate Normalized Difference Vegetation Index (NDVI) for both periods \n 4.Identify areas of forest cover using thresholding \n 5.Quantify the change in forest cover between the two periods \n ",
+    "subtask_count": 5
+  },
+  {
+    "Task": "Monitoring glacier retreat using satellite data",
+    "SubTasks": "1.Acquire satellite imagery of the glacier from two different years \n 2.Use image processing techniques to mask out non-glacial areas \n 3.Compare the glacier extents between the two images \n 4.Calculate the rate of retreat of the glacier \n 5.Assess the impact of retreat on regional water resources \n ",
+    "subtask_count": 5
+  },
+  {
+    "Task": "Mapping flood extents using synthetic aperture radar (SAR) data",
+    "SubTasks": "1.Acquire SAR data in both dry and flood conditions \n 2.Filter the SAR data to remove speckle noise \n 3.Identify water surfaces using polarimetric decomposition \n 4.Classify the image to separate flood extents from non-flood areas \n 5.Generate a flood extent map for disaster management \n ",
+    "subtask_count": 5
+  },
+  {
+    "Task": "Urban sprawl analysis",
+    "SubTasks": "1.Compile urban land use maps for different time periods. \n 2.Identify urban areas using remote sensing data. \n 3.Analyze the growth patterns of urban areas. \n ",
+    "subtask_count": 3
+  },
+  {
+    "Task": "Wildlife habitat mapping",
+    "SubTasks": "13.Identify key wildlife habitats. \n 14.Assess habitat fragmentation. \n 15.Propose conservation strategies. \n ",
+    "subtask_count": 3
+  },
+  {
+    "Task": "Watershed Delineation",
+    "SubTasks": "1.Use Flow direction tool to determine flow direction in the DEM, name it 'Flow Direction'. \n 2.Use Watershed tool to delineate watershed based on flow direction, name it 'Watershed'. \n ",
+    "subtask_count": 2
+  },
+  {
+    "Task": "Landslide Susceptibility Mapping",
+    "SubTasks": "1.Collect historical landslide data and geological information. \n 2.Develop a landslide susceptibility model using GIS tools. \n 3.Overlay susceptibility zones with land use data to identify high-risk areas. \n 4.Consult with local authorities to validate the model. \n 5.Prepare a report with recommendations for landslide risk mitigation. \n ",
+    "subtask_count": 5
+  },
+  {
+    "Task": "Soil erosion assessment",
+    "SubTasks": "1.Determine the rate of soil erosion in agricultural lands. \n 2.Examine the impact of soil erosion on crop productivity. \n 3.Propose soil conservation measures. \n ",
+    "subtask_count": 3
+  },
+  {
+    "Task": "Coastal erosion monitoring",
+    "SubTasks": "1.Collect historical data on coastal line changes. \n 2.Map current coastal line and compare with historical data. \n 3.Identify the rate and areas of coastal erosion. \n ",
+    "subtask_count": 3
+  },
+  {
+    "Task": "Traffic flow analysis",
+    "SubTasks": "1.Collect traffic data from city sensors. \n 2.Map traffic flow patterns. \n 3.Identify congestion hotspots. \n ",
+    "subtask_count": 3
+  },
+  {
+    "Task": "Agricultural Land Suitability Analysis",
+    "SubTasks": "1.Collect soil quality data for agricultural regions. \n 2.Evaluate land suitability for different crops. \n ",
+    "subtask_count": 2
+  },
+  {
+    "Task": "Determine Slope Steepness",
+    "SubTasks": "1.Use the Slope tool on the 'Topography' raster with a resolution of 30 meters to obtain the slope degree raster. \n 2.Apply a Threshold tool on the slope degree raster to classify slopes into steep (>15 degrees) and gentle (<15 degrees) categories. \n ",
+    "subtask_count": 2
+  },
+  {
+    "Task": "Urban Heat Island Analysis",
+    "SubTasks": "1.Use Land cover classification tool to differentiate urban areas from rural areas, name it 'Urban Classification'. \n 2.Use Temperature tool to extract temperature data layer from satellite images, name it 'Temperature'. \n 3.Use Raster calculator with formula (Temperature - Rural Temperature) to calculate urban heat island effect. \n ",
+    "subtask_count": 3
+  }
+]

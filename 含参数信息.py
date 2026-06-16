@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""
+为已分解并选好工具的 GIS 任务自动填写工具参数。
+
+用法:
+    python3 generate_parameters.py <flattened.json> <ts_output.json> [--output results.json]
+
+示例:
+    python3 generate_parameters.py 阿萨姆_flattened.json 阿萨姆_ts_output.json
+    python3 generate_parameters.py 菲波_flattened.json 菲波_ts_output.json
+"""
+
+import json
+import sys
+import os
+import re
+import gc
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
+from pymilvus import MilvusClient, AnnSearchRequest, Function, FunctionType
+from openai import OpenAI
+from sentence_transformers import CrossEncoder
+
+# ==================== 配置 ====================
+MODEL_PATH = "/mnt/data/Model/Meta-Llama-3.1-8B-Instruct"
+DEVICE = 6  # GPU device
+
+TOOLS_FILE = "/home/wzy/大论文实验补齐/model/parameter/data/qgis_tools_filtered.json"
+
+# RAG (参数填写案例知识库)
+MILVUS_URI = "http://10.195.196.211:19530"
+MILVUS_DB = "exampleRAG"
+MILVUS_COLLECTION = "exampleRAG_collection"
+OPENAI_BASE_URL = "https://yunwu.ai/v1"
+OPENAI_API_KEY = "sk-5ETFYf2Kqak97BwHEjfrcu4aj8LGQrovGmtaRGVn27AKuDsf"
+EMBEDDING_MODEL = "text-embedding-3-small"
+RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
+RERANKER_DEVICE = "cuda:3"
+
+RAG_RECALL_LIMIT = 20
+RAG_TOP_K = 1
+
+
+# ==================== 初始化 ====================
+def init_model():
+    """加载基模型（无需微调，参数填写用基模型即可）"""
+    print("📦 加载基模型...")
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, padding_side="left", trust_remote_code=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL_PATH, device_map={"": DEVICE}, torch_dtype=torch.bfloat16, trust_remote_code=True
+    )
+    set_seed(2024)
+    model.eval()
+    print("✅ 基模型加载完成")
+    return tokenizer, model
+
+
+def init_rag():
+    """初始化 RAG 客户端 + BGE 重排序器"""
+    print("📦 初始化 RAG 客户端...")
+    openai_client = OpenAI(base_url=OPENAI_BASE_URL, api_key=OPENAI_API_KEY)
+    milvus_client = MilvusClient(uri=MILVUS_URI, db_name=MILVUS_DB)
+    reranker = CrossEncoder(RERANKER_MODEL, max_length=512, device=RERANKER_DEVICE)
+    print("✅ RAG 客户端初始化完成")
+    return openai_client, milvus_client, reranker
+
+
+def load_tool_library():
+    """加载工具参数定义库"""
+    with open(TOOLS_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    algorithms = data.get("algorithms", data) if isinstance(data, dict) else data
+
+    tool_map = {}
+    for tool in algorithms:
+        name = tool.get("displayName", "")
+        if name:
+            if name not in tool_map or tool.get("id", "").startswith("native:"):
+                tool_map[name] = tool
+    print(f"✅ 工具库加载完成，共 {len(tool_map)} 个工具")
+    return tool_map
+
+
+# 纯噪声参数（GDAL 命令行透传、内部选项），绝不出现在提示词中
+_NOISE_PARAMS = {
+    "OPTIONS", "CREATION_OPTIONS", "EXTRA", "NO_MASK", "MASK_LAYER",
+    "INPUT_FIELDS", "OVERLAY_FIELDS", "OVERLAY_FIELDS_PREFIX",
+    "SEPARATE_DISJOINT", "GRID_SIZE", "SORT_EXPRESSION", "SORT_ASCENDING",
+    "SORT_NULLS_FIRST", "GROUP_FIELDS", "MODULUS",
+}
+
+
+def get_tool_params(tool_name, tool_map):
+    """获取工具的核心参数字典。过滤掉噪声参数，只保留用户可设置的参数。"""
+    aliases = {
+        "Select by expression": "Extract by expression",
+    }
+    resolved = aliases.get(tool_name, tool_name)
+    tool = tool_map.get(resolved)
+    if tool:
+        params = {}
+        for p in tool.get("parameters", []):
+            name = p["name"]
+            if name in _NOISE_PARAMS:
+                continue
+            params[name] = {
+                "description": p.get("description", ""),
+                "type": p.get("type", ""),
+            }
+        return params, resolved
+    print(f"⚠️ 未找到工具: {tool_name}")
+    return {}, tool_name
+
+
+# ==================== RAG 检索 ====================
+def emb_text(text, client):
+    """生成文本嵌入"""
+    return client.embeddings.create(input=text, model=EMBEDDING_MODEL).data[0].embedding
+
+
+def get_parameter_examples(subtask, tool_name, openai_client, milvus_client, reranker, top_k=1):
+    """混合检索 → 按工具名严格过滤 → BGE 重排序 → 返回 top_k"""
+    try:
+        search_param_1 = {
+            "data": [tool_name],
+            "anns_field": "Tool_sparse",
+            "param": {"drop_ratio_search": 0.2},
+            "limit": RAG_RECALL_LIMIT,
+        }
+        search_param_2 = {
+            "data": [emb_text(subtask, openai_client)],
+            "anns_field": "Subtask_dense",
+            "param": {"metric_type": "COSINE"},
+            "limit": RAG_RECALL_LIMIT,
+        }
+        req1 = AnnSearchRequest(**search_param_1)
+        req2 = AnnSearchRequest(**search_param_2)
+
+        ranker = Function(
+            name="weighted",
+            input_field_names=[],
+            function_type=FunctionType.RERANK,
+            params={"reranker": "weighted", "weights": [0.7, 0.3], "norm_score": True},
+        )
+
+        res = milvus_client.hybrid_search(
+            collection_name=MILVUS_COLLECTION,
+            reqs=[req1, req2],
+            ranker=ranker,
+            limit=RAG_RECALL_LIMIT,
+            output_fields=["Subtask", "Tool", "Tool_description", "Parameters", "Reason"],
+        )
+
+        if not res or not res[0]:
+            print("⚠️ 未检索到相关案例")
+            return []
+
+        # 严格过滤：只保留工具名完全匹配的案例
+        matched = [item for item in res[0] if item["entity"]["Tool"] == tool_name]
+        if not matched:
+            print(f"⚠️ 未找到工具 '{tool_name}' 的精确匹配案例，使用全部召回结果")
+            matched = res[0]
+        else:
+            print(f"  🔍 工具名过滤: {len(res[0])} → {len(matched)} 个匹配")
+
+        documents = [
+            f"{item['entity']['Subtask']} | {item['entity']['Tool_description']} | {item['entity']['Reason']}"
+            for item in matched
+        ]
+        query_pairs = [[subtask, doc] for doc in documents]
+        scores = reranker.predict(query_pairs)
+        top_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
+
+        examples = []
+        for idx in top_indices:
+            entity = matched[idx]["entity"]
+            params_str = json.dumps(entity["Parameters"], indent=2, ensure_ascii=False)
+            examples.append(
+                f"Example {len(examples)+1}:\n"
+                f"Subtask: {entity['Subtask']}\n"
+                f"Tool: {entity['Tool']}\n"
+                f"Tool Description: {entity['Tool_description']}\n"
+                f"Parameters:\n{params_str}\n"
+                f"Reason: {entity['Reason']}\n"
+                f"(Relevance Score: {scores[idx]:.4f})"
+            )
+        return examples
+    except Exception as e:
+        print(f"❌ RAG 检索失败: {e}")
+        return []
+
+
+# ==================== 参数生成 ====================
+def generate_parameters(subtask, tool_name, tool_params, examples, original_task, tokenizer, model):
+    """生成参数 JSON"""
+    gc.collect()
+    torch.cuda.empty_cache()
+
+    params_format_str = json.dumps(tool_params, indent=2, ensure_ascii=False)
+    examples_str = "\n\n".join(examples) if examples else "No similar examples found."
+
+    prompt = f"""Role: You are an expert GIS analyst. Generate parameter values for a QGIS tool based on the task description.
+
+Original Task Context:
+{original_task}
+
+Current Subtask: {subtask}
+Selected Tool: {tool_name}
+
+Reference Example (output the SAME parameter keys in the SAME style):
+{examples_str}
+
+Tool Parameter Reference (valid parameter names for this tool):
+{params_format_str}
+
+Instructions:
+1. Output EXACTLY the same parameter keys as the reference example — do NOT add or omit parameters
+2. For INPUT/OUTPUT paths: use descriptive placeholder text like "Please input DEM raster layer path" — describe WHAT file, not a concrete path
+3. For EXPRESSION/FORMULA: construct accurate expressions using thresholds and criteria from the Original Task Context
+4. For numeric values: use values from the Original Task Context
+5. Match the reference example's JSON structure exactly (array format for paths, same value types)
+6. Output ONLY valid JSON with double quotes
+6. Output MUST be valid JSON with double quotes
+
+Output:
+{{"""
+
+    try:
+        inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=8192)
+        inputs = {k: v.to(model.device) for k, v in inputs.items()}
+
+        with torch.cuda.device(model.device):
+            with torch.no_grad():
+                outputs = model.generate(
+                    **inputs,
+                    max_new_tokens=800,
+                    temperature=0.3,
+                    do_sample=True,
+                    top_p=0.9,
+                    repetition_penalty=1.1,
+                    pad_token_id=tokenizer.pad_token_id,
+                    eos_token_id=tokenizer.eos_token_id,
+                )
+
+        response = tokenizer.decode(outputs[0], skip_special_tokens=True)
+        generated = response[len(prompt):].strip()
+        if not generated.startswith("{"):
+            generated = "{" + generated
+
+        del inputs, outputs
+        torch.cuda.empty_cache()
+        torch.cuda.synchronize()
+
+        return parse_json_parameters(generated)
+
+    except Exception as e:
+        print(f"❌ 生成失败: {e}")
+        torch.cuda.empty_cache()
+        return {"error": str(e)}
+
+
+def parse_json_parameters(text):
+    """健壮解析 JSON 参数"""
+    for suffix in ["<|eot_id|>", "[/INST]", "'''", "```", "<|end|>", "<|endoftext|>"]:
+        if suffix in text:
+            text = text.split(suffix)[0]
+    text = text.strip()
+
+    if text.count("{") > 1:
+        first = text.find("{")
+        depth = 0
+        for i, ch in enumerate(text[first:], first):
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    text = text[first:i + 1]
+                    break
+
+    if "{" in text and "}" in text:
+        start = text.find("{")
+        depth = 0
+        end = start
+        for i, ch in enumerate(text[start:], start):
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+        json_str = text[start:end]
+
+        for attempt in [
+            lambda s: json.loads(s),
+            lambda s: json.loads(s.replace("'", '"')),
+            lambda s: json.loads(re.sub(r"(\{|,)\s*([a-zA-Z_]\w*)\s*:", r'\1"\2":', s)),
+        ]:
+            try:
+                return attempt(json_str)
+            except Exception:
+                continue
+
+    print(f"⚠️ JSON 解析失败: {text[:200]}")
+    return {"parse_error": "Invalid JSON", "raw_text": text[:200]}
+
+
+# ==================== 主流程 ====================
+def main():
+    if len(sys.argv) < 3:
+        print(__doc__)
+        sys.exit(1)
+
+    flattened_file = sys.argv[1]
+    ts_output_file = sys.argv[2]
+    output_file = sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else None
+
+    # 加载输入
+    with open(flattened_file, "r", encoding="utf-8") as f:
+        flat_data = json.load(f)
+    with open(ts_output_file, "r", encoding="utf-8") as f:
+        ts_results = json.load(f)
+
+    original_task = flat_data.get("original_task", "")
+    subtasks = flat_data.get("subtasks", [])
+
+    print(f"📄 原始任务: {original_task[:80]}...")
+    print(f"📊 子任务数: {len(ts_results)}")
+
+    # 初始化
+    tokenizer, model = init_model()
+    openai_client, milvus_client, reranker = init_rag()
+    tool_map = load_tool_library()
+
+    results = []
+    total = len(ts_results)
+
+    for i, ts_entry in enumerate(ts_results):
+        subtask = ts_entry["subtask"]
+        tool_name = ts_entry["final_tool"]
+        task_id = subtasks[i]["id"] if i < len(subtasks) else i + 1
+
+        print(f"\n{'='*60}")
+        print(f"[{i+1}/{total}] #{task_id} {subtask[:70]}...")
+        print(f"  Tool: {tool_name}")
+
+        # 获取工具参数定义
+        tool_params, resolved_name = get_tool_params(tool_name, tool_map)
+        if not tool_params:
+            results.append({
+                "id": task_id,
+                "subtask": subtask,
+                "tool": tool_name,
+                "parameters": {"error": "Tool not found in library"},
+            })
+            continue
+
+        # RAG 检索参数填写案例
+        examples = get_parameter_examples(subtask, resolved_name, openai_client, milvus_client, reranker, top_k=RAG_TOP_K)
+        print(f"  RAG: {len(examples)} examples retrieved")
+
+        # 生成参数
+        generated = generate_parameters(subtask, resolved_name, tool_params, examples, original_task, tokenizer, model)
+        print(f"  Generated keys: {list(generated.keys()) if isinstance(generated, dict) else 'ERROR'}")
+
+        results.append({
+            "id": task_id,
+            "subtask": subtask,
+            "tool": tool_name,
+            "parameters": generated,
+        })
+
+        gc.collect()
+        torch.cuda.empty_cache()
+
+    # 输出
+    if output_file is None:
+        base = os.path.splitext(ts_output_file)[0]
+        output_file = f"{base}_parameters.json"
+
+    output = {
+        "original_task": original_task,
+        "results": results,
+    }
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+
+    print(f"\n{'='*60}")
+    print(f"✅ 参数生成完成 → {output_file}")
+    print(f"📊 成功: {sum(1 for r in results if 'error' not in str(r.get('parameters','')))}")
+    print(f"📊 失败: {sum(1 for r in results if 'error' in str(r.get('parameters','')))}")
+
+
+if __name__ == "__main__":
+    main()

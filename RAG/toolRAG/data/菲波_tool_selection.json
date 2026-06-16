@@ -1,0 +1,217 @@
+[
+  {
+    "Subtask": "Compute slope from DEM",
+    "Tool": "Slope",
+    "Tool_description": "The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point.",
+    "Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "Z_FACTOR": 1,
+      "AS_PERCENT": true,
+      "OUTPUT": [
+        "Please input output slope percent raster path"
+      ]
+    },
+    "Reason": "Z_FACTOR=1 assumes horizontal and vertical units are identical (e.g., both in meters). AS_PERCENT=True outputs slope as percentage to match the 15%-60% gradient criteria. Adjust Z_FACTOR if DEM uses different units (e.g., 0.3048 for horizontal-meters/vertical-feet).",
+    "Content": "SubTask: Compute slope from DEM\nTool:Slope\nTool_description: The Slope tool in QGIS generates a raster layer representing the slope of the terrain based on an input Digital Elevation Model (DEM). It calculates the steepness of the terrain surface by computing the maximum rate of change in elevation at each point."
+  },
+  {
+    "Subtask": "Extract cells with gradient between 15% and 60%",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input slope percent raster path"
+      ],
+      "EXPRESSION": "(\"slope_percent@1\" >= 15) AND (\"slope_percent@1\" <= 60)",
+      "OUTPUT": [
+        "Please input output slope binary raster path"
+      ]
+    },
+    "Reason": "Boolean AND expression generates binary raster (1=True, 0=False) for cells with slope in 15%-60%. Logical operators return 1/0 directly, creating a binary mask for subsequent raster multiplication.",
+    "Content": "SubTask: Extract cells with gradient between 15% and 60%\nTool:Raster calculator\nTool_description: The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers."
+  },
+  {
+    "Subtask": "Compute aspect from DEM",
+    "Tool": "Aspect",
+    "Tool_description": "The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope from each cell to its downslope neighboring cell within a raster dataset.",
+    "Parameters": {
+      "INPUT": [
+        "Please input DEM raster layer path"
+      ],
+      "Z_FACTOR": 1,
+      "OUTPUT": [
+        "Please input output aspect raster path"
+      ]
+    },
+    "Reason": "Calculates slope aspect in degrees azimuth (0-360°, clockwise from north). Z_FACTOR=1 assumes horizontal and vertical units are consistent. Adjust if DEM has different horizontal/vertical units (e.g., geographic CRS with elevation in feet). Flat areas return -9999 (NoData), handled correctly by subsequent raster calculator comparison.",
+    "Content": "SubTask: Compute aspect from DEM\nTool:Aspect\nTool_description: The Aspect tool in QGIS is used to calculate the compass direction of the steepest slope from each cell to its downslope neighboring cell within a raster dataset."
+  },
+  {
+    "Subtask": "Extract east-facing cells between 45 and 135 degrees",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input aspect raster path"
+      ],
+      "EXPRESSION": "(\"aspect@1\" >= 45) AND (\"aspect@1\" <= 135)",
+      "OUTPUT": [
+        "Please input output aspect binary raster path"
+      ]
+    },
+    "Reason": "Extracts east-facing cells (45°-135°: NE through E to SE). East-facing slopes in the Southern Hemisphere (Cape Peninsula) receive favorable sun exposure for fynbos vegetation.",
+    "Content": "SubTask: Extract east-facing cells between 45 and 135 degrees\nTool:Raster calculator\nTool_description: The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers."
+  },
+  {
+    "Subtask": "Reclassify rainfall raster to extract cells greater than 1000 mm",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input annual rainfall raster path"
+      ],
+      "EXPRESSION": "\"rainfall@1\" > 1000",
+      "OUTPUT": [
+        "Please input output rainfall binary raster path"
+      ]
+    },
+    "Reason": "Extracts cells with annual rainfall exceeding 1000mm. '>' operator returns 1 (true) or 0 (false), producing a binary suitability mask.",
+    "Content": "SubTask: Reclassify rainfall raster to extract cells greater than 1000 mm\nTool:Raster calculator\nTool_description: The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers."
+  },
+  {
+    "Subtask": "Combine the three binary rasters using AND logic",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input slope binary raster path",
+        "Please input aspect binary raster path",
+        "Please input rainfall binary raster path"
+      ],
+      "EXPRESSION": "\"slope_binary@1\" * \"aspect_binary@1\" * \"rainfall_binary@1\"",
+      "OUTPUT": [
+        "Please input output suitability raster path"
+      ]
+    },
+    "Reason": "Multiplication of three binary rasters implements logical AND: cell = 1 only when ALL three conditions are met (1×1×1=1). If any condition fails (0), the product is 0.",
+    "Content": "SubTask: Combine the three binary rasters using AND logic\nTool:Raster calculator\nTool_description: The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers."
+  },
+  {
+    "Subtask": "Convert the suitability raster to vector polygons",
+    "Tool": "Polygonize (raster to vector)",
+    "Tool_description": "The Polygonize tool in QGIS converts a raster layer into a vector polygon layer by grouping contiguous cells with the same pixel value into polygon features.",
+    "Parameters": {
+      "INPUT": [
+        "Please input suitability raster path"
+      ],
+      "FIELD": "suitable",
+      "OUTPUT": [
+        "Please input output vector polygons path"
+      ]
+    },
+    "Reason": "Converts binary suitability raster to vector format for spatial analysis. FIELD='suitable' stores the original raster pixel value per the QGIS Training Manual (default field name is DN; tutorial explicitly names it 'suitable').",
+    "Content": "SubTask: Convert the suitability raster to vector polygons\nTool:Polygonize (raster to vector)\nTool_description: The Polygonize tool in QGIS converts a raster layer into a vector polygon layer by grouping contiguous cells with the same pixel value into polygon features."
+  },
+  {
+    "Subtask": "Extract polygons with suitable value equal to 1",
+    "Tool": "Extract by expression",
+    "Tool_description": "The 'Extract by expression' tool in QGIS selects and extracts features from a vector layer based on a user-defined expression.",
+    "Parameters": {
+      "INPUT": [
+        "Please input vectorized suitability polygons path"
+      ],
+      "EXPRESSION": "\"suitable\" = 1",
+      "OUTPUT": [
+        "Please input output suitable polygons path"
+      ]
+    },
+    "Reason": "Filters to retain only suitable habitat patches where DN=1. DN field stores pixel values from the Polygonize step.",
+    "Content": "SubTask: Extract polygons with suitable value equal to 1\nTool:Extract by expression\nTool_description: The 'Extract by expression' tool in QGIS selects and extracts features from a vector layer based on a user-defined expression."
+  },
+  {
+    "Subtask": "Fix invalid geometries in the extracted polygons",
+    "Tool": "Fix geometries",
+    "Tool_description": "The 'Fix geometries' tool in QGIS repairs invalid geometries in a vector layer, correcting errors such as self-intersections, duplicate nodes, and ring orientation issues.",
+    "Parameters": {
+      "INPUT": [
+        "Please input extracted suitable polygons path"
+      ],
+      "OUTPUT": [
+        "Please input output fixed geometries path"
+      ]
+    },
+    "Reason": "Polygonize conversion commonly produces geometry errors (self-intersections, sliver polygons) that cause downstream Buffer and Intersection to fail. Default repair method automatically resolves these issues.",
+    "Content": "SubTask: Fix invalid geometries in the extracted polygons\nTool:Fix geometries\nTool_description: The 'Fix geometries' tool in QGIS repairs invalid geometries in a vector layer, correcting errors such as self-intersections, duplicate nodes, and ring orientation issues."
+  },
+  {
+    "Subtask": "Buffer and exclude settlement-adjacent zones",
+    "Tool": "Buffer",
+    "Tool_description": "The Buffer tool in QGIS creates a polygon layer representing a specified distance around input features.",
+    "Parameters": {
+      "INPUT": [
+        "Please input rural land-use zone polygon path"
+      ],
+      "DISTANCE": -250,
+      "DISSOLVE": true,
+      "OUTPUT": [
+        "Please input output buffered rural zone path"
+      ]
+    },
+    "Reason": "Negative buffer (-250m) shrinks the rural land-use zone inward by 250 meters, per the QGIS Training Manual. Patches outside this shrunken zone are within 250m of the original rural boundary (which borders settlements) and are thus excluded. DISSOLVE=true merges the shrunken rural zone into a single contiguous polygon. This indirectly excludes settlement-adjacent zones without a separate settlement layer.",
+    "Content": "SubTask: Buffer and exclude settlement-adjacent zones\nTool:Buffer\nTool_description: The Buffer tool in QGIS creates a polygon layer representing a specified distance around input features."
+  },
+  {
+    "Subtask": "Intersect suitable patches with pre-processed Rural land-use zone",
+    "Tool": "Intersection",
+    "Tool_description": "The Intersection tool in QGIS extracts the overlapping portions of features from two vector layers, retaining only areas common to both inputs.",
+    "Parameters": {
+      "INPUT": [
+        "Please input buffered rural zone path (from Buffer step)"
+      ],
+      "OVERLAY": [
+        "Please input fixed suitable polygons path (from Fix geometries step)"
+      ],
+      "OUTPUT": [
+        "Please input output intersection path"
+      ]
+    },
+    "Reason": "Intersects the buffered (shrunken) rural zone with the fixed suitable polygons, per the QGIS Training Manual. INPUT is the buffered rural layer, OVERLAY is the suitable patches. Only patches falling within the shrunken rural area (≥250m from rural boundaries, hence away from settlements) are retained.",
+    "Content": "SubTask: Intersect suitable patches with pre-processed Rural land-use zone\nTool:Intersection\nTool_description: The Intersection tool in QGIS extracts the overlapping portions of features from two vector layers, retaining only areas common to both inputs."
+  },
+  {
+    "Subtask": "Calculate area for each remaining habitat patch",
+    "Tool": "Field calculator",
+    "Tool_description": "The Field calculator tool in QGIS allows you to create or modify attribute fields using expressions.",
+    "Parameters": {
+      "INPUT": [
+        "Please input intersected patches path"
+      ],
+      "FIELD_NAME": "area_m2",
+      "FIELD_TYPE": 0,
+      "FORMULA": "$area",
+      "OUTPUT": [
+        "Please input output patches with area path"
+      ]
+    },
+    "Reason": "Adds area_m2 field using $area function (planar area in CRS units). FIELD_TYPE=0 (Decimal) stores floating-point area values. For projected CRS (e.g., UTM), $area returns square meters.",
+    "Content": "SubTask: Calculate area for each remaining habitat patch\nTool:Field calculator\nTool_description: The Field calculator tool in QGIS allows you to create or modify attribute fields using expressions."
+  },
+  {
+    "Subtask": "Filter patches with area no less than 6000 m²",
+    "Tool": "Extract by expression",
+    "Tool_description": "The 'Extract by expression' tool in QGIS selects and extracts features from a vector layer based on a user-defined expression.",
+    "Parameters": {
+      "INPUT": [
+        "Please input patches with area field path"
+      ],
+      "EXPRESSION": "\"area_m2\" >= 6000",
+      "OUTPUT": [
+        "Please input output final habitat patches path"
+      ]
+    },
+    "Reason": "Filters to retain patches ≥6000 m², implementing the minimum continuous patch size constraint for viable fynbos habitat.",
+    "Content": "SubTask: Filter patches with area no less than 6000 m²\nTool:Extract by expression\nTool_description: The 'Extract by expression' tool in QGIS selects and extracts features from a vector layer based on a user-defined expression."
+  }
+]

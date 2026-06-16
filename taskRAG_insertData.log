@@ -1,0 +1,391 @@
+2026-06-02 16:22:56,815 - INFO - 正在初始化客户端连接...
+2026-06-02 16:22:57,141 - INFO - OpenAI客户端初始化成功
+2026-06-02 16:22:57,187 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-02 16:22:57,188 - ERROR - 错误：文件 ../data/taskCorpus_with_content.json 未找到
+2026-06-02 16:22:57,188 - ERROR - 无法读取JSON文件，程序退出
+2026-06-02 16:29:00,931 - INFO - 正在初始化客户端连接...
+2026-06-02 16:29:00,962 - INFO - OpenAI客户端初始化成功
+2026-06-02 16:29:01,036 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-02 16:29:01,037 - ERROR - 错误：文件 ../data/taskCorpus_with_content.json 未找到
+2026-06-02 16:29:01,037 - ERROR - 无法读取JSON文件，程序退出
+2026-06-05 17:26:58,784 - INFO - 正在初始化客户端连接...
+2026-06-05 17:26:58,814 - INFO - OpenAI客户端初始化成功
+2026-06-05 17:26:58,946 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-05 17:26:58,946 - ERROR - 错误：文件 ../data/new_tasks_to_insert.json 未找到
+2026-06-05 17:49:27,228 - INFO - 正在初始化客户端连接...
+2026-06-05 17:49:27,258 - INFO - OpenAI客户端初始化成功
+2026-06-05 17:49:27,366 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-05 17:49:27,366 - INFO - 成功读取JSON文件，包含 4 个文档
+2026-06-05 17:49:27,381 - INFO - 开始处理 4 个文档...
+2026-06-05 17:49:28,671 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:29,656 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:30,110 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:30,656 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:31,381 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:32,070 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:32,513 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:33,045 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:33,753 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:34,337 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:34,976 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:35,496 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-05 17:49:35,500 - INFO - 开始批量插入 4 个文档...
+2026-06-05 17:49:36,362 - INFO - 批次 1: 成功插入 4 个文档
+2026-06-05 17:49:36,364 - INFO - === 批量插入完成 ===
+2026-06-05 17:49:36,364 - INFO - 总文档数: 4
+2026-06-05 17:49:36,364 - INFO - 处理文档数: 4
+2026-06-05 17:49:36,364 - INFO - 成功插入数: 4
+2026-06-05 17:49:36,364 - INFO - 失败文档数: 0
+2026-06-05 17:49:36,364 - INFO - 失败批次数: 0
+2026-06-10 21:34:44,133 - INFO - 正在初始化客户端连接...
+2026-06-10 21:34:44,164 - INFO - OpenAI客户端初始化成功
+2026-06-10 21:34:44,290 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-10 21:34:44,290 - INFO - 成功读取JSON文件，包含 9 个文档
+2026-06-10 21:34:44,333 - INFO - 开始处理 9 个文档...
+2026-06-10 21:34:45,565 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:34:47,644 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:34:50,588 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:34:54,703 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:34:58,201 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:00,940 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:04,715 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:08,948 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:13,144 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:16,654 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:21,427 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:26,386 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:29,685 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:33,478 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:35,974 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:36,357 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:39,790 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:42,446 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:45,693 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:46,212 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:49,004 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:51,737 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:55,684 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:35:59,770 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:36:03,740 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:36:07,721 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:36:11,247 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 21:36:11,259 - INFO - 开始批量插入 9 个文档...
+2026-06-10 21:36:12,399 - INFO - 批次 1: 成功插入 9 个文档
+2026-06-10 21:36:12,400 - INFO - === 批量插入完成 ===
+2026-06-10 21:36:12,401 - INFO - 总文档数: 9
+2026-06-10 21:36:12,401 - INFO - 处理文档数: 9
+2026-06-10 21:36:12,401 - INFO - 成功插入数: 9
+2026-06-10 21:36:12,401 - INFO - 失败文档数: 0
+2026-06-10 21:36:12,401 - INFO - 失败批次数: 0
+2026-06-10 22:48:29,120 - INFO - 正在初始化客户端连接...
+2026-06-10 22:48:29,150 - INFO - OpenAI客户端初始化成功
+2026-06-10 22:48:29,250 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-10 22:48:29,250 - INFO - 成功读取JSON文件，包含 1 个文档
+2026-06-10 22:48:29,269 - INFO - 开始处理 1 个文档...
+2026-06-10 22:48:30,574 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 22:48:31,218 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 22:48:31,837 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-10 22:48:31,840 - INFO - 开始批量插入 1 个文档...
+2026-06-10 22:48:32,425 - INFO - 批次 1: 成功插入 1 个文档
+2026-06-10 22:48:32,426 - INFO - === 批量插入完成 ===
+2026-06-10 22:48:32,426 - INFO - 总文档数: 1
+2026-06-10 22:48:32,426 - INFO - 处理文档数: 1
+2026-06-10 22:48:32,427 - INFO - 成功插入数: 1
+2026-06-10 22:48:32,427 - INFO - 失败文档数: 0
+2026-06-10 22:48:32,427 - INFO - 失败批次数: 0
+2026-06-11 15:41:44,626 - INFO - 正在初始化客户端连接...
+2026-06-11 15:41:44,657 - INFO - OpenAI客户端初始化成功
+2026-06-11 15:41:44,830 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-11 15:41:44,830 - INFO - 成功读取JSON文件，包含 14 个文档
+2026-06-11 15:41:44,870 - INFO - 开始处理 14 个文档...
+2026-06-11 15:41:46,442 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:41:46,912 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:41:47,275 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:19,214 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:19,799 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:20,473 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:21,023 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:21,936 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:22,485 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:23,277 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:23,791 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:24,450 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:45,190 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:46,118 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:46,728 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:47,211 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:42:48,150 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:08,802 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:09,450 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:09,980 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:10,477 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:11,001 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:11,527 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:12,054 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:12,818 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:13,195 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:13,869 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:45,432 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:46,242 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:43:46,795 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:44:18,431 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:44:18,881 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:44:19,493 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:44:19,956 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:44:40,679 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:01,049 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:01,563 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:02,350 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:03,021 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:03,745 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:04,234 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:04,858 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 15:45:04,874 - INFO - 开始批量插入 14 个文档...
+2026-06-11 15:45:05,581 - INFO - 批次 1: 成功插入 10 个文档
+2026-06-11 15:45:05,757 - INFO - 批次 2: 成功插入 4 个文档
+2026-06-11 15:45:05,758 - INFO - === 批量插入完成 ===
+2026-06-11 15:45:05,759 - INFO - 总文档数: 14
+2026-06-11 15:45:05,759 - INFO - 处理文档数: 14
+2026-06-11 15:45:05,759 - INFO - 成功插入数: 14
+2026-06-11 15:45:05,759 - INFO - 失败文档数: 0
+2026-06-11 15:45:05,759 - INFO - 失败批次数: 0
+2026-06-11 16:00:19,162 - INFO - 正在初始化客户端连接...
+2026-06-11 16:00:19,193 - INFO - OpenAI客户端初始化成功
+2026-06-11 16:00:19,246 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-11 16:00:19,246 - INFO - 成功读取JSON文件，包含 14 个文档
+2026-06-11 16:00:19,253 - INFO - 开始处理 14 个文档...
+2026-06-11 16:00:20,246 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:00:20,747 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:00:21,464 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:00:22,134 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:00:53,787 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:01:14,209 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:01:34,690 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:01:55,453 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:01:56,272 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:01:56,977 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:02:28,466 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:02:48,834 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:02:49,355 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:02:50,024 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:02:50,618 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:03:10,953 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:03:11,450 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:03:12,345 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:03:12,796 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:03:13,645 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:03:34,059 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:03:34,996 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:06,744 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:07,180 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:07,680 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:08,306 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:08,986 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:09,505 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:10,004 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:10,744 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:11,435 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:12,439 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:13,262 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:14,198 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:15,546 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:47,162 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:47,893 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:48,388 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:04:48,882 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:05:09,696 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:05:30,146 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:05:50,594 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 16:05:50,598 - INFO - 开始批量插入 14 个文档...
+2026-06-11 16:05:51,506 - INFO - 批次 1: 成功插入 10 个文档
+2026-06-11 16:05:51,666 - INFO - 批次 2: 成功插入 4 个文档
+2026-06-11 16:05:51,668 - INFO - === 批量插入完成 ===
+2026-06-11 16:05:51,668 - INFO - 总文档数: 14
+2026-06-11 16:05:51,668 - INFO - 处理文档数: 14
+2026-06-11 16:05:51,668 - INFO - 成功插入数: 14
+2026-06-11 16:05:51,668 - INFO - 失败文档数: 0
+2026-06-11 16:05:51,668 - INFO - 失败批次数: 0
+2026-06-11 17:15:02,787 - INFO - 正在初始化客户端连接...
+2026-06-11 17:15:02,817 - INFO - OpenAI客户端初始化成功
+2026-06-11 17:15:02,903 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-11 17:15:02,904 - INFO - 成功读取JSON文件，包含 12 个文档
+2026-06-11 17:15:02,910 - INFO - 开始处理 12 个文档...
+2026-06-11 17:15:04,114 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:04,765 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:05,345 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:05,876 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:06,446 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:07,180 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:07,875 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:39,714 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:40,519 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:41,126 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:15:41,635 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:13,153 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:13,876 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:14,606 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:15,277 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:16,102 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:16,648 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:17,420 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:17,874 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:18,506 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:19,179 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:19,924 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:20,832 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:21,383 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:22,031 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:22,504 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:22,975 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:23,478 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:24,090 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:24,815 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:25,504 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:26,125 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:26,842 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:27,497 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:28,013 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:28,595 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 17:16:28,617 - INFO - 开始批量插入 12 个文档...
+2026-06-11 17:16:29,659 - INFO - 批次 1: 成功插入 10 个文档
+2026-06-11 17:16:30,027 - INFO - 批次 2: 成功插入 2 个文档
+2026-06-11 17:16:30,029 - INFO - === 批量插入完成 ===
+2026-06-11 17:16:30,029 - INFO - 总文档数: 12
+2026-06-11 17:16:30,029 - INFO - 处理文档数: 12
+2026-06-11 17:16:30,029 - INFO - 成功插入数: 12
+2026-06-11 17:16:30,029 - INFO - 失败文档数: 0
+2026-06-11 17:16:30,029 - INFO - 失败批次数: 0
+2026-06-11 18:44:25,340 - INFO - 正在初始化客户端连接...
+2026-06-11 18:44:25,370 - INFO - OpenAI客户端初始化成功
+2026-06-11 18:44:25,461 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-11 18:44:25,462 - INFO - 成功读取JSON文件，包含 1 个文档
+2026-06-11 18:44:25,468 - INFO - 开始处理 1 个文档...
+2026-06-11 18:44:26,551 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 18:44:27,135 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 18:44:27,690 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-11 18:44:27,695 - INFO - 开始批量插入 1 个文档...
+2026-06-11 18:44:28,279 - INFO - 批次 1: 成功插入 1 个文档
+2026-06-11 18:44:28,281 - INFO - === 批量插入完成 ===
+2026-06-11 18:44:28,281 - INFO - 总文档数: 1
+2026-06-11 18:44:28,281 - INFO - 处理文档数: 1
+2026-06-11 18:44:28,281 - INFO - 成功插入数: 1
+2026-06-11 18:44:28,281 - INFO - 失败文档数: 0
+2026-06-11 18:44:28,281 - INFO - 失败批次数: 0
+2026-06-13 11:50:50,548 - INFO - 正在初始化客户端连接...
+2026-06-13 11:50:50,578 - INFO - OpenAI客户端初始化成功
+2026-06-13 11:50:50,616 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-13 11:50:50,616 - INFO - 成功读取JSON文件，包含 1 个文档
+2026-06-13 11:50:50,624 - INFO - 开始处理 1 个文档...
+2026-06-13 11:50:52,526 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 11:50:53,475 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 11:50:54,379 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 11:50:54,401 - INFO - 开始批量插入 1 个文档...
+2026-06-13 11:50:54,691 - INFO - 批次 1: 成功插入 1 个文档
+2026-06-13 11:50:54,692 - INFO - === 批量插入完成 ===
+2026-06-13 11:50:54,697 - INFO - 总文档数: 1
+2026-06-13 11:50:54,697 - INFO - 处理文档数: 1
+2026-06-13 11:50:54,697 - INFO - 成功插入数: 1
+2026-06-13 11:50:54,697 - INFO - 失败文档数: 0
+2026-06-13 11:50:54,698 - INFO - 失败批次数: 0
+2026-06-13 11:56:14,427 - INFO - 正在初始化客户端连接...
+2026-06-13 11:56:14,457 - INFO - OpenAI客户端初始化成功
+2026-06-13 11:56:14,510 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-13 11:56:14,510 - INFO - 成功读取JSON文件，包含 1 个文档
+2026-06-13 11:56:14,514 - INFO - 开始处理 1 个文档...
+2026-06-13 11:56:17,793 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 11:56:20,462 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 11:56:23,174 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 11:56:23,178 - INFO - 开始批量插入 1 个文档...
+2026-06-13 11:56:23,385 - INFO - 批次 1: 成功插入 1 个文档
+2026-06-13 11:56:23,386 - INFO - === 批量插入完成 ===
+2026-06-13 11:56:23,386 - INFO - 总文档数: 1
+2026-06-13 11:56:23,386 - INFO - 处理文档数: 1
+2026-06-13 11:56:23,387 - INFO - 成功插入数: 1
+2026-06-13 11:56:23,387 - INFO - 失败文档数: 0
+2026-06-13 11:56:23,387 - INFO - 失败批次数: 0
+2026-06-13 12:04:20,328 - INFO - 正在初始化客户端连接...
+2026-06-13 12:04:20,362 - INFO - OpenAI客户端初始化成功
+2026-06-13 12:04:20,455 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-13 12:04:20,455 - INFO - 成功读取JSON文件，包含 1 个文档
+2026-06-13 12:04:20,461 - INFO - 开始处理 1 个文档...
+2026-06-13 12:04:27,257 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:04:32,183 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:04:36,254 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:04:36,271 - INFO - 开始批量插入 1 个文档...
+2026-06-13 12:04:36,627 - INFO - 批次 1: 成功插入 1 个文档
+2026-06-13 12:04:36,628 - INFO - === 批量插入完成 ===
+2026-06-13 12:04:36,628 - INFO - 总文档数: 1
+2026-06-13 12:04:36,628 - INFO - 处理文档数: 1
+2026-06-13 12:04:36,628 - INFO - 成功插入数: 1
+2026-06-13 12:04:36,628 - INFO - 失败文档数: 0
+2026-06-13 12:04:36,628 - INFO - 失败批次数: 0
+2026-06-13 12:17:21,822 - INFO - 正在初始化客户端连接...
+2026-06-13 12:17:21,852 - INFO - OpenAI客户端初始化成功
+2026-06-13 12:17:21,884 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-13 12:17:21,885 - INFO - 成功读取JSON文件，包含 2 个文档
+2026-06-13 12:17:21,889 - INFO - 开始处理 2 个文档...
+2026-06-13 12:17:30,466 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:17:38,139 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:17:58,329 - INFO - 正在初始化客户端连接...
+2026-06-13 12:17:58,359 - INFO - OpenAI客户端初始化成功
+2026-06-13 12:17:58,413 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-13 12:17:58,413 - INFO - 成功读取JSON文件，包含 2 个文档
+2026-06-13 12:17:58,418 - INFO - 开始处理 2 个文档...
+2026-06-13 12:18:05,956 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:18:11,622 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:18:19,856 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:18:25,807 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:18:30,546 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:18:35,313 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:18:35,320 - INFO - 开始批量插入 2 个文档...
+2026-06-13 12:18:35,956 - INFO - 批次 1: 成功插入 2 个文档
+2026-06-13 12:18:35,957 - INFO - === 批量插入完成 ===
+2026-06-13 12:18:35,957 - INFO - 总文档数: 2
+2026-06-13 12:18:35,958 - INFO - 处理文档数: 2
+2026-06-13 12:18:35,958 - INFO - 成功插入数: 2
+2026-06-13 12:18:35,958 - INFO - 失败文档数: 0
+2026-06-13 12:18:35,958 - INFO - 失败批次数: 0
+2026-06-13 12:56:06,396 - INFO - 正在初始化客户端连接...
+2026-06-13 12:56:06,426 - INFO - OpenAI客户端初始化成功
+2026-06-13 12:56:06,454 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-13 12:56:06,454 - INFO - 成功读取JSON文件，包含 3 个文档
+2026-06-13 12:56:06,459 - INFO - 开始处理 3 个文档...
+2026-06-13 12:56:07,679 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:08,717 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:09,417 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:10,054 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:11,319 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:11,993 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:12,411 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:13,042 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:13,712 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 12:56:13,734 - INFO - 开始批量插入 3 个文档...
+2026-06-13 12:56:14,521 - INFO - 批次 1: 成功插入 3 个文档
+2026-06-13 12:56:14,521 - INFO - === 批量插入完成 ===
+2026-06-13 12:56:14,521 - INFO - 总文档数: 3
+2026-06-13 12:56:14,521 - INFO - 处理文档数: 3
+2026-06-13 12:56:14,522 - INFO - 成功插入数: 3
+2026-06-13 12:56:14,522 - INFO - 失败文档数: 0
+2026-06-13 12:56:14,522 - INFO - 失败批次数: 0
+2026-06-13 13:07:06,965 - INFO - 正在初始化客户端连接...
+2026-06-13 13:07:06,995 - INFO - OpenAI客户端初始化成功
+2026-06-13 13:07:07,064 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-13 13:07:07,064 - INFO - 成功读取JSON文件，包含 3 个文档
+2026-06-13 13:07:07,070 - INFO - 开始处理 3 个文档...
+2026-06-13 13:07:08,353 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:08,952 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:09,453 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:09,931 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:10,475 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:11,176 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:11,891 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:12,312 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:13,130 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-13 13:07:13,133 - INFO - 开始批量插入 3 个文档...
+2026-06-13 13:07:13,806 - INFO - 批次 1: 成功插入 3 个文档
+2026-06-13 13:07:13,808 - INFO - === 批量插入完成 ===
+2026-06-13 13:07:13,808 - INFO - 总文档数: 3
+2026-06-13 13:07:13,808 - INFO - 处理文档数: 3
+2026-06-13 13:07:13,808 - INFO - 成功插入数: 3
+2026-06-13 13:07:13,808 - INFO - 失败文档数: 0
+2026-06-13 13:07:13,808 - INFO - 失败批次数: 0

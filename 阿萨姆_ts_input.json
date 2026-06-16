@@ -1,0 +1,47 @@
+[
+  {
+    "Subtask": "Rasterize road line vectors to binary raster"
+  },
+  {
+    "Subtask": "Rasterize water body polygon vectors to binary raster"
+  },
+  {
+    "Subtask": "Rasterize water body line vectors to binary raster"
+  },
+  {
+    "Subtask": "Rasterize protected area polygons to binary raster"
+  },
+  {
+    "Subtask": "Fill NoData areas in the road raster"
+  },
+  {
+    "Subtask": "Fill NoData areas in the water polygon raster"
+  },
+  {
+    "Subtask": "Fill NoData areas in the water line raster"
+  },
+  {
+    "Subtask": "Fill NoData areas in the protected area raster"
+  },
+  {
+    "Subtask": "Merge water polygon and water line rasters into a unified water layer"
+  },
+  {
+    "Subtask": "Compute raster distance from each cell to the nearest road"
+  },
+  {
+    "Subtask": "Compute raster distance from each cell to the nearest water body"
+  },
+  {
+    "Subtask": "Reclassify road distance raster by threshold"
+  },
+  {
+    "Subtask": "Reclassify water distance raster by threshold"
+  },
+  {
+    "Subtask": "Perform weighted overlay of reclassified road and water rasters"
+  },
+  {
+    "Subtask": "Multiply overlay result by protected area mask"
+  }
+]

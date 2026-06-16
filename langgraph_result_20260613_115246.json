@@ -1,0 +1,77 @@
+{
+  "original_task": "In the Cape Peninsula region of South Africa, suitable habitat patches are being screened for a rare fynbos plant. This species is constrained by three types of environmental factors: topography, climate, and spatial conditions. Topographically, it requires east-facing slopes (aspect 45°–135°) with a gradient of 15%–60%; climatically, it requires annual rainfall greater than 1000 mm; spatially, patches must be located within rural areas and at least 250 m away from the edge of a village, with each continuous suitable patch covering an area of no less than 6000 m².",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Prepare data and perform terrain analysis to identify suitable slopes and aspects for the rare fynbos plant."
+    },
+    {
+      "id": 2,
+      "description": "Perform climate analysis to identify areas with annual rainfall greater than 1000 mm."
+    },
+    {
+      "id": 3,
+      "description": "Convert raster data to vector format for further analysis."
+    },
+    {
+      "id": 4,
+      "description": "Buffer rural areas and exclude zones within 250 m of village edges."
+    },
+    {
+      "id": 5,
+      "description": "Overlay suitable patches with the buffered rural land-use zone."
+    },
+    {
+      "id": 6,
+      "description": "Calculate the area of each continuous suitable patch."
+    },
+    {
+      "id": 7,
+      "description": "Filter patches to retain only those with an area of at least 6000 m²."
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Raster terrain and climate analysis to identify cells satisfying slope, aspect, and rainfall criteria"
+      },
+      {
+        "id": 2,
+        "description": "Raster to vector conversion"
+      },
+      {
+        "id": 3,
+        "description": "Buffer and exclude zones within 250 m of village edges"
+      },
+      {
+        "id": 4,
+        "description": "Intersect suitable patches with buffered rural land-use zone"
+      },
+      {
+        "id": 5,
+        "description": "Calculate the area of each continuous suitable patch"
+      },
+      {
+        "id": 6,
+        "description": "Filter patches to retain only those with an area of at least 6000 m²"
+      }
+    ]
+  },
+  "decomposable_tasks": [
+    {
+      "task_id": "1",
+      "description": "Prepare data and perform terrain analysis to identify suitable slopes and aspects for the rare fynbos plant.",
+      "reason": "Model indicates decomposition needed (RAG=0.96)",
+      "rag_relevance": 0.9643,
+      "rag_based": true
+    }
+  ],
+  "stats": {
+    "total_level1_tasks": 7,
+    "total_level2_flagged": 1,
+    "total_level2_steps": 6,
+    "rag_threshold": 0.8
+  },
+  "timestamp": "2026-06-13T11:52:46.703128"
+}

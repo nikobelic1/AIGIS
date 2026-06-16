@@ -1,0 +1,68 @@
+<persisted-output>
+Output too large (34KB). Full output saved to: /home/wzy/.claude/projects/-home-wzy--------/6ed471e7-c8c6-4830-a93d-8d848c5a881f/tool-results/bozm7xau5.txt
+
+Preview (first 2KB):
+/bin/bash: /mnt/data/wzy/conda_envs/AIGIS/lib/libtinfo.so.6: no version information available (required by /bin/bash)
+Total algorithms: 747
+Native/QGIS + GDAL: 440
+
+Providers:
+  QGIS (native c++): 321
+  GRASS: 307
+  GDAL: 57
+  QGIS: 44
+  QGIS (PDAL): 17
+  QGIS (3D): 1
+
+Groups (native/GDAL only):
+  Vector geometry: 83
+  Raster analysis: 55
+  Vector general: 31
+  Check geometry: 21
+  Vector creation: 19
+  Vector analysis: 17
+  Cartography: 14
+  Vector table: 13
+  Modeler tools: 13
+  Vector selection: 13
+  Vector overlay: 11
+  Raster miscellaneous: 10
+  Mesh: 10
+  Fix geometry: 10
+  Point cloud data management: 10
+  Raster creation: 9
+  Plots: 9
+  Raster terrain analysis: 8
+  Vector geoprocessing: 7
+  Raster tools: 7
+  Database: 7
+  Vector miscellaneous: 6
+  Raster conversion: 6
+  Metadata tools: 6
+  Network analysis: 5
+  Raster extraction: 4
+  Vector conversion: 4
+  GPS: 4
+  Interpolation: 4
+  Point cloud conversion: 4
+  Raster projections: 3
+  Vector coverage: 3
+  Vector tiles: 3
+  Layer tools: 3
+  File tools: 3
+  Point cloud extraction: 3
+  3D Tiles: 2
+
+--- All Native/GDAL tools ---
+  [QGIS (native c++)] [3D Tiles                      ] Convert B3DM to GLTF
+  [QGIS (native c++)] [3D Tiles                      ] Convert GLTF to vector features
+  [QGIS (native c++)] [Cartography                   ] Align points to features
+  [QGIS (native c++)] [Cartography                   ] Combine style databases
+  [QGIS (native c++)] [Cartography                   ] Create categorized renderer from styles
+  [QGIS (native c++)] [Cartography                   ] Create style database from project
+  [QGIS (native c++)] [Cartography                   ] Export atlas layout as PDF (multiple files)
+  [QGIS (native c++)] [Cartography                   ] Export atlas layout as PDF (single file)
+  [QGIS (native c++)] [Cartography                   ] Export atlas layout as image
+  [QGIS (native c++)] [Cartography                   ] Export print layout as PDF
+...
+</persisted-output>

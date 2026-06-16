@@ -1,0 +1,41 @@
+[
+  {
+    "Subtask": "Compute slope from DEM"
+  },
+  {
+    "Subtask": "Extract cells with gradient between 15% and 60%"
+  },
+  {
+    "Subtask": "Compute aspect from DEM"
+  },
+  {
+    "Subtask": "Extract east-facing cells between 45 and 135 degrees"
+  },
+  {
+    "Subtask": "Reclassify rainfall raster to extract cells greater than 1000 mm"
+  },
+  {
+    "Subtask": "Combine the three binary rasters using AND logic"
+  },
+  {
+    "Subtask": "Convert the suitability raster to vector polygons"
+  },
+  {
+    "Subtask": "Extract polygons with suitable value equal to 1"
+  },
+  {
+    "Subtask": "Fix invalid geometries in the extracted polygons"
+  },
+  {
+    "Subtask": "Buffer and exclude settlement-adjacent zones"
+  },
+  {
+    "Subtask": "Intersect suitable patches with pre-processed Rural land-use zone"
+  },
+  {
+    "Subtask": "Calculate area for each remaining habitat patch"
+  },
+  {
+    "Subtask": "Filter patches with area no less than 6000 m²"
+  }
+]

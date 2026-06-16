@@ -1,0 +1,61 @@
+{
+  "original_task": "In the Assam region of India, identify suitable land for development based on three vector constraint factors: roads, water bodies, and protected regions. The analysis proceeds through rasterization, distance decay analysis, and suitability weighted overlay. Roads should be close to existing roads (within 1000 meters is optimal, within 2000 meters is moderate). Water bodies should be distant from water areas (beyond 2000 meters is optimal, beyond 1000 meters is moderate). Protected regions must be excluded entirely.",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Rasterize vector data for roads, water bodies, and protected areas"
+    },
+    {
+      "id": 2,
+      "description": "Preprocess raster data to fill NoData areas and merge similar water body layers"
+    },
+    {
+      "id": 3,
+      "description": "Perform distance analysis from each cell to nearest road and water body"
+    },
+    {
+      "id": 4,
+      "description": "Reclassify distance rasters by threshold and perform suitability weighted overlay"
+    }
+  ],
+  "level2_subtasks": {
+    "2": [],
+    "4": [
+      {
+        "id": 1,
+        "description": "Reclassify distance raster for roads by threshold"
+      },
+      {
+        "id": 2,
+        "description": "Reclassify distance raster for water bodies by threshold"
+      },
+      {
+        "id": 3,
+        "description": "Perform suitability weighted overlay"
+      }
+    ]
+  },
+  "decomposable_tasks": [
+    {
+      "task_id": "2",
+      "description": "Preprocess raster data to fill NoData areas and merge similar water body layers",
+      "reason": "Preprocessing raster data involves multiple steps, including filling NoData areas and merging layers, which can be complex.",
+      "rag_relevance": 0.8896,
+      "rag_based": true
+    },
+    {
+      "task_id": "4",
+      "description": "Reclassify distance rasters by threshold and perform suitability weighted overlay",
+      "reason": "The subtask involves multiple steps including reclassification, weighted overlay, and area extraction which can be broken down into smaller, more manageable tasks.",
+      "rag_relevance": 0.9048,
+      "rag_based": true
+    }
+  ],
+  "stats": {
+    "total_level1_tasks": 4,
+    "total_level2_flagged": 2,
+    "total_level2_steps": 3,
+    "rag_threshold": 0.65
+  },
+  "timestamp": "2026-06-10T22:30:55.779530"
+}

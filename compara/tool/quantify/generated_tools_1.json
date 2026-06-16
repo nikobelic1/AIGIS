@@ -1398,5 +1398,21 @@
   {
     "Subtask": "Ensure the integrity of a shapefile with parcels for a cadastral survey by resolving any duplicate or missing geometries.",
     "Tool": "Fix geometries"
+  },
+  {
+    "Subtask": "Calculate slope gradients across a proposed railway route to optimize construction costs and safety measures.",
+    "Tool": "Slope"
+  },
+  {
+    "Subtask": "Generate a 3D-like visualization of terrain features to support public engagement in a watershed protection plan.",
+    "Tool": "Hillshade"
+  },
+  {
+    "Subtask": "Classify point cloud data into ground and non-ground objects to separate terrain from buildings and vegetation in urban LiDAR data.",
+    "Tool": "DTM filter (slope-based)"
+  },
+  {
+    "Subtask": "Produce a visually enhanced relief map for a geological survey report highlighting fault lines and geological structures.",
+    "Tool": "Relief"
   }
 ]

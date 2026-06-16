@@ -111,3 +111,70 @@ def get_tool_examples(subtask: str) -> str:
     except Exception as e:
         logger.warning(f"⚠️ RAG 检索失败: {e}")
         return "Reference: Use appropriate GIS tool for spatial analysis."
+
+
+def get_tool_examples_by_name(tool_name: str) -> str:
+    """
+    基于工具名检索：用 Tool_sparse + Tool_description_dense 双路搜索，返回 top-3 工具示例。
+    专为评估智能体的名称纠错设计——通过错误工具名找到名称相近、功能相关的正确工具。
+    """
+    try:
+        openai_client, milvus_client, bge_reranker = _get_clients()
+        recall_limit = RAG_CONFIG["recall_limit"]
+        top_k = RAG_CONFIG["top_k"]
+
+        # 基于工具名的 dense embedding
+        search_param_1 = {
+            "data": [_emb_text(tool_name, openai_client)],
+            "anns_field": "Tool_description_dense",
+            "param": {"nprobe": 10, "metric_type": "COSINE"},
+            "limit": recall_limit,
+        }
+        # Tool_sparse：工具名的稀疏匹配（核心）
+        search_param_2 = {
+            "data": [tool_name],
+            "anns_field": "Tool_sparse",
+            "param": {"drop_ratio_search": 0.2},
+            "limit": recall_limit,
+        }
+
+        rrf_ranker = Function(
+            name="rrf",
+            input_field_names=[],
+            function_type=FunctionType.RERANK,
+            params={"reranker": "rrf", "k": 100},
+        )
+
+        res = milvus_client.hybrid_search(
+            collection_name=RAG_CONFIG["milvus_collection"],
+            reqs=[
+                AnnSearchRequest(**search_param_1),
+                AnnSearchRequest(**search_param_2),
+            ],
+            ranker=rrf_ranker,
+            limit=recall_limit,
+            output_fields=["Tool", "Tool_description"],
+        )
+
+        # 用工具名 + 描述做重排序，而非 Content
+        rerank_texts = [
+            f"{item['entity']['Tool']}: {item['entity']['Tool_description']}"
+            for item in res[0]
+        ]
+        scores = bge_reranker.predict([[tool_name, t] for t in rerank_texts])
+        top_indices = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)[:top_k]
+
+        examples = []
+        for idx in top_indices:
+            entity = res[0][idx]["entity"]
+            examples.append(
+                f"Tool: {entity['Tool']}\n"
+                f"Description: {entity['Tool_description']}"
+            )
+
+        logger.info(f"✅ 工具名 RAG 检索成功，返回 {len(examples)} 个示例")
+        return "\n\n".join(examples)
+
+    except Exception as e:
+        logger.warning(f"⚠️ 工具名 RAG 检索失败: {e}")
+        return ""

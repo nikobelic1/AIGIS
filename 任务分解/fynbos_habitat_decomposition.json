@@ -1,0 +1,64 @@
+{
+  "original_task": "Given SRTM DEM (30m), rainfall raster, streets, zoning, and admin boundary data for the Cape Peninsula, identify the four suitable fynbos habitat patches closest to the University of Cape Town that satisfy ALL criteria: east-facing aspect (45°–135°), slope between 15% and 60%, annual rainfall >1000 mm, located in rural areas at least 250m from urban settlements, and minimum patch area of 6000 m².",
+
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Preprocess and align all raster data to the area of interest."
+    },
+    {
+      "id": 2,
+      "description": "Compute terrain derivatives (slope and aspect) from DEM."
+    },
+    {
+      "id": 3,
+      "description": "Apply ecological suitability criteria using raster calculator."
+    },
+    {
+      "id": 4,
+      "description": "Apply land-use constraints: isolate rural areas and create a 250m setback buffer."
+    },
+    {
+      "id": 5,
+      "description": "Convert suitability raster to vector, filter valid patches, and intersect with rural buffer."
+    },
+    {
+      "id": 6,
+      "description": "Select qualifying patches by minimum area and find the four closest to UCT."
+    }
+  ],
+
+  "level2_subtasks": {
+    "1": [
+      {"id": 1, "description": "Filter admin boundaries to the seven target districts."},
+      {"id": 2, "description": "Clip DEM and Rainfall rasters to the filtered district extent."},
+      {"id": 3, "description": "Reproject both rasters to UTM 33S at 30m resolution with aligned extents."}
+    ],
+    "2": [
+      {"id": 1, "description": "Generate hillshade from DEM for visualization."},
+      {"id": 2, "description": "Calculate slope as percent from DEM."},
+      {"id": 3, "description": "Calculate aspect in degrees from DEM."}
+    ],
+    "3": [
+      {"id": 1, "description": "Reclassify slope: extract areas where slope is between 15% and 60%."},
+      {"id": 2, "description": "Reclassify aspect: extract east-facing areas between 45° and 135°."},
+      {"id": 3, "description": "Reclassify rainfall: extract areas with annual rainfall greater than 1000 mm."},
+      {"id": 4, "description": "Combine the three binary rasters with AND logic to produce a single suitability raster."}
+    ],
+    "4": [
+      {"id": 1, "description": "Filter zoning layer to retain only rural areas."},
+      {"id": 2, "description": "Create a -250m inner buffer on the rural polygon to exclude areas near urban edges."}
+    ],
+    "5": [
+      {"id": 1, "description": "Polygonize the combined suitability raster to vector polygons."},
+      {"id": 2, "description": "Filter vectorized result to keep only polygons with suitability value = 1."},
+      {"id": 3, "description": "Fix any invalid geometries in the filtered polygon layer."},
+      {"id": 4, "description": "Intersect the fixed suitability polygons with the rural buffer layer."}
+    ],
+    "6": [
+      {"id": 1, "description": "Calculate area for each polygon and retain only those larger than 6000 m²."},
+      {"id": 2, "description": "Digitize the UCT campus location as a point feature."},
+      {"id": 3, "description": "Use spatial join to find and select the four nearest qualifying patches to UCT."}
+    ]
+  }
+}

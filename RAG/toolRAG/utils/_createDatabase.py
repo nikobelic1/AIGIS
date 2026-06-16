@@ -205,7 +205,7 @@ def delete_database_safely(uri: str, db_name: str) -> bool:
 # 主程序执行
 if __name__ == "__main__":
     # 配置参数
-    MILVUS_URI = "http://localhost:19530"
+    MILVUS_URI = "http://10.195.196.211:19530"
     DATABASE_NAME = "toolRAG"
 
     print("开始Milvus数据库操作...")

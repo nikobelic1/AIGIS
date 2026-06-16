@@ -65,7 +65,7 @@ def Caculate_TFIDF_Score_Tool(ref_texts: str, cand_texts: str):
 
     scores = []
     for i in range(min_length):
-        similarity_1 = calculate_cosine_similarity(gpt_4_texts[i], mistral_texts[i])
+        similarity_1 = calculate_cosine_similarity(gpt_4_texts[i].lower(), mistral_texts[i].lower())
         scores.append(similarity_1)
         total_similarity_1 += similarity_1
 

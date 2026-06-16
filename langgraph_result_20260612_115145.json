@@ -1,0 +1,73 @@
+{
+  "original_task": "In the Cape Peninsula region of South Africa, suitable habitat patches are being screened for a rare fynbos plant. This species is constrained by three types of environmental factors: topography, climate, and spatial conditions. Topographically, it requires east-facing slopes (aspect 45°–135°) with a gradient of 15%–60%; climatically, it requires annual rainfall greater than 1000 mm; spatially, patches must be located within rural areas and at least 250 m away from the edge of a village, with each continuous suitable patch covering an area of no less than 6000 m².",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Raster terrain and climate analysis to identify cells satisfying slope, aspect, and rainfall criteria"
+    },
+    {
+      "id": 2,
+      "description": "Raster to vector conversion of the identified suitable habitat cells"
+    },
+    {
+      "id": 3,
+      "description": "Buffer analysis to create zones 250 m away from village edges"
+    },
+    {
+      "id": 4,
+      "description": "Overlay analysis to exclude settlement-adjacent zones from suitable habitat patches"
+    },
+    {
+      "id": 5,
+      "description": "Intersection of suitable habitat patches with rural land-use zone"
+    },
+    {
+      "id": 6,
+      "description": "Attribute filtering to select patches covering ≥ 6000 m² area"
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Compute slope from DEM"
+      },
+      {
+        "id": 2,
+        "description": "Extract cells with gradient between 15% and 60%"
+      },
+      {
+        "id": 3,
+        "description": "Compute aspect from DEM"
+      },
+      {
+        "id": 4,
+        "description": "Extract east-facing cells between 45 and 135 degrees"
+      },
+      {
+        "id": 5,
+        "description": "Reclassify rainfall raster to extract cells greater than 1000 mm"
+      },
+      {
+        "id": 6,
+        "description": "Combine the three binary rasters using AND logic"
+      }
+    ]
+  },
+  "decomposable_tasks": [
+    {
+      "task_id": "1",
+      "description": "Raster terrain and climate analysis to identify cells satisfying slope, aspect, and rainfall criteria",
+      "reason": "Model indicates decomposition needed (RAG=0.96)",
+      "rag_relevance": 0.9596,
+      "rag_based": true
+    }
+  ],
+  "stats": {
+    "total_level1_tasks": 6,
+    "total_level2_flagged": 1,
+    "total_level2_steps": 6,
+    "rag_threshold": 0.8
+  },
+  "timestamp": "2026-06-12T11:51:45.508592"
+}

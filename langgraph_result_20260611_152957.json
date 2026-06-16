@@ -1,0 +1,30 @@
+{
+  "original_task": "In the Assam region of India, identify suitable land for development based on three vector constraint factors: roads, water bodies, and protected regions. The analysis proceeds through rasterization, distance decay analysis, and suitability weighted overlay. Roads should be close to existing roads (within 1000 meters is optimal, within 2000 meters is moderate). Water bodies should be distant from water areas (beyond 2000 meters is optimal, beyond 1000 meters is moderate). Protected regions must be excluded entirely.",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Convert roads, water bodies, and protected areas into binary rasters with uniform extent and resolution"
+    },
+    {
+      "id": 2,
+      "description": "Fill NoData areas and merge similar water body layers"
+    },
+    {
+      "id": 3,
+      "description": "Compute Euclidean distance from each cell to nearest road and nearest water body"
+    },
+    {
+      "id": 4,
+      "description": "Reclassify distance rasters by threshold, weighted overlay, then multiply by protected area mask"
+    }
+  ],
+  "level2_subtasks": {},
+  "decomposable_tasks": [],
+  "stats": {
+    "total_level1_tasks": 4,
+    "total_level2_flagged": 0,
+    "total_level2_steps": 0,
+    "rag_threshold": 0.65
+  },
+  "timestamp": "2026-06-11T15:29:57.806085"
+}

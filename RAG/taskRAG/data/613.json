@@ -1,0 +1,17 @@
+ [ 
+  {
+    "Task": "In South Africa's Cape Peninsula, screen suitable habitat patches for a rare fynbos plant meeting topographic (east-facing, aspect 45°–135°, slope 15%–60%), climatic (rainfall >1000 mm), and spatial (rural, ≥250 m from village edges, ≥6000 m²) constraints.",
+    "SubTasks": "1. Raster terrain and climate analysis: identify cells satisfying slope, aspect, and rainfall criteria \n 2. Convert a suitability raster to vector polygons for spatial analysis. \n 3. Buffer and exclude settlement-adjacent zones \n 4. Intersect suitable patches with pre-processed Rural land-use zone \n5. Calculate area for each remaining habitat patch \n6. Filter patches with area no less than 6000 m² \n",
+    "Content": "Task: Screen suitable habitat patches for a rare fynbos plant. SubTasks: 1. Raster terrain and climate analysis: identify cells satisfying slope, aspect, and rainfall criteria \n 2. Raster to vector conversion \n 3. Buffer and exclude settlement-adjacent zones \n 4. Intersect suitable patches with pre-processed Rural land-use zone \n5. Calculate area for each remaining habitat patch \n6. Filter patches with area no less than 6000 m² \n"
+  },
+  {
+    "Task": "Raster terrain and climate analysis to identify suitable cells.",
+    "SubTasks": "1. Compute slope from DEM \n 2. Extract cells with gradient between 15% and 60% \n 3. Compute aspect from DEM \n 4. Extract east-facing cells between 45 and 135 degrees \n 5. Reclassify rainfall raster to extract cells greater than 1000 mm \n 6. Combine the three binary rasters using AND logic \n",
+    "Content": "Task: Raster terrain and climate analysis. SubTasks: 1. Compute slope and extract 15%-60% 2. Compute aspect and extract 45-135 degrees 3. Reclassify rainfall >1000mm 4. Combine with AND logic"
+  },
+  {
+    "Task": "Convert a suitability raster to vector polygons for spatial analysis.",
+    "SubTasks": "1. Convert the suitability raster to vector polygons \n 2. Extract polygons with suitable value equal to 1 \n 3. Fix invalid geometries in the extracted polygons \n",
+    "Content": "Task: Convert a suitability raster to vector polygons. SubTasks: 1. Polygonize raster 2. Select by attribute 3. Fix geometries"
+  }
+ ]

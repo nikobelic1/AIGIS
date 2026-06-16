@@ -3,6 +3,7 @@ from openai import OpenAI
 from tqdm import tqdm
 from typing import List, Dict, Any, Optional
 import logging
+import os
 import time
 import random
 import json
@@ -23,10 +24,10 @@ class MilvusDataInserter:
     """Milvus数据插入管理器，提供完整文档插入功能（无分块）"""
 
     def __init__(self,
-                 milvus_uri: str = "http://localhost:19530",
-                 db_name: str = "exampleRAG", 
+                 milvus_uri: str = "http://10.195.196.211:19530",
+                 db_name: str = "exampleRAG",
                  openai_base_url: str = "https://yunwu.ai/v1",
-                 openai_api_key: str = "sk-wRkSoTxmFWoovIFyZHPxQOoqI1cYBTnVr6nUwHHRKXCWm4ZZ"):
+                 openai_api_key: str = "sk-5ETFYf2Kqak97BwHEjfrcu4aj8LGQrovGmtaRGVn27AKuDsf"):
         """
         初始化数据插入管理器
 
@@ -234,8 +235,8 @@ class MilvusDataInserter:
                     # 生成文档唯一ID
                     doc_id = f"example_doc_{doc_idx}"
 
-                    # 将Parameters转为字符串（如果是dict）
-                    params_str = str(doc_data['Parameters']) if isinstance(doc_data['Parameters'], dict) else str(doc_data['Parameters'])
+                    # 将Parameters转为JSON字符串（如果是dict）
+                    params_str = json.dumps(doc_data['Parameters'], ensure_ascii=False) if isinstance(doc_data['Parameters'], dict) else str(doc_data['Parameters'])
 
                     # 生成密集向量嵌入
                     subtask_dense = self.emb_text(doc_data['Subtask'])
@@ -351,14 +352,14 @@ def read_json_file(file_path: str) -> Optional[List[Dict[str, Any]]]:
 if __name__ == "__main__":
     # 实例化插入管理器 - 使用exampleRAG配置
     inserter = MilvusDataInserter(
-        milvus_uri="http://localhost:19530",
+        milvus_uri="http://10.195.196.211:19530",
         db_name="exampleRAG",  # 参数信息填写案例知识库
         openai_base_url="https://yunwu.ai/v1",
-        openai_api_key="sk-wRkSoTxmFWoovIFyZHPxQOoqI1cYBTnVr6nUwHHRKXCWm4ZZ"
+        openai_api_key="sk-5ETFYf2Kqak97BwHEjfrcu4aj8LGQrovGmtaRGVn27AKuDsf"
     )
 
     # 指定你的数据文件路径
-    file_path = "../data/parameters.json"  # 参数信息填写案例数据
+    file_path = os.path.join(os.path.dirname(__file__), "..", "data", "菲波_tool_selection.json")
 
     # 读取JSON文件
     json_data = read_json_file(file_path)

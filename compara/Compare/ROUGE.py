@@ -39,7 +39,7 @@ def Calculate_Rouge_Score_Tool(ref_texts: str, cand_texts: str):
     final_score['recall'] = []
     final_score['fmeasure'] = []
     for ref, cand in zip(ref_texts, cand_texts):
-        score = scorer.score(ref['Tool'], cand['Tool'])
+        score = scorer.score(ref['Tool'].lower(), cand['Tool'].lower())
         score = score['rouge1']
         final_score['precision'].append(score.precision)
         final_score['recall'].append(score.recall)

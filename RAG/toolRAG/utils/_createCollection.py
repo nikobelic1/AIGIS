@@ -486,7 +486,7 @@ class MilvusCollectionManager:
             return None
 
 if __name__ == "__main__":
-    manager = MilvusCollectionManager(uri="http://localhost:19530", db_name="toolRAG")
+    manager = MilvusCollectionManager(uri="http://10.195.196.211:19530", db_name="toolRAG")
     if manager.connect():
         collection_name = "toolRAG_collection"
         if manager.create_collection(collection_name=collection_name):

@@ -1,0 +1,106 @@
+[
+  {
+    "subtask": "Compute slope from DEM",
+    "final_tool": "Slope",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Extract cells with gradient between 15% and 60%",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Compute aspect from DEM",
+    "final_tool": "Aspect",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Extract east-facing cells between 45 and 135 degrees",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Reclassify rainfall raster to extract cells greater than 1000 mm",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Combine the three binary rasters using AND logic",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Convert the suitability raster to vector polygons",
+    "final_tool": "Polygonize (raster to vector)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Extract polygons with suitable value equal to 1",
+    "final_tool": "Polygonize (raster to vector)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Fix invalid geometries in the extracted polygons",
+    "final_tool": "Fix geometries",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Buffer and exclude settlement-adjacent zones",
+    "final_tool": "Buffer",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Intersect suitable patches with pre-processed Rural land-use zone",
+    "final_tool": "Intersection",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Calculate area for each remaining habitat patch",
+    "final_tool": "Field calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Filter patches with area no less than 6000 m²",
+    "final_tool": "Select by expression",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  }
+]

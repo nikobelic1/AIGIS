@@ -1,0 +1,17 @@
+[
+  {
+    "Task": "Identify suitable development areas from DEM and rainfall data based on slope, aspect, and annual rainfall constraints.",
+    "SubTasks": "1. Data preparation: clip all input rasters to the study area boundary\n   - Clip DEM to study area\n   - Clip rainfall raster to study area\n\n2. Compute terrain attributes from DEM\n   - Calculate slope for each cell\n   - Calculate aspect for each cell\n\n3. Apply individual constraints to create binary masks\n   - Extract areas where slope meets the required range\n   - Extract areas where aspect matches the target direction\n   - Extract areas where rainfall exceeds the threshold\n\n4. Combine all constraints and extract final result\n   - Overlay all binary masks with AND logic to find cells satisfying all conditions\n   - Convert the combined raster to vector polygons for further analysis",
+    "Content": "Multi-criteria raster suitability analysis. The problem is decomposed by data flow: first prepare aligned input rasters, then compute terrain derivatives, then apply each spatial constraint independently to create binary masks, finally combine masks and convert to vector output. Each criterion is evaluated separately before combination, making the workflow modular and traceable."
+  },
+  {
+    "Task": "Generate a shaded relief map from DEM data for terrain visualization.",
+    "SubTasks": "1. Load and inspect the DEM raster\n   - Verify projection, resolution, and spatial extent\n\n2. Compute primary terrain derivatives\n   - Calculate slope to represent surface steepness\n   - Calculate aspect to show slope direction\n   - Generate hillshade with specified sun azimuth and altitude\n\n3. Apply cartographic styling\n   - Set hillshade transparency for overlay effect\n   - Apply color ramp to slope or elevation layer\n   - Stack layers to produce final shaded relief visualization",
+    "Content": "Standard terrain visualization workflow. The core logic is to compute three complementary terrain representations from a single DEM input, then combine them visually. Slope shows magnitude of terrain variation, aspect shows orientation, and hillshade provides 3D depth cues. The combination creates an intuitive terrain map."
+  },
+  {
+    "Task": "Convert a classified suitability raster into vector parcels and filter by area and spatial constraints.",
+    "SubTasks": "1. Convert raster classification to vector format\n   - Transform the raster grid into discrete polygon features\n   - Each contiguous region of same class becomes one polygon\n\n2. Clean and enrich the vector data\n   - Select only polygons representing suitable areas\n   - Repair any invalid geometries from the conversion\n   - Calculate the area of each polygon\n\n3. Apply spatial constraints\n   - Remove polygons smaller than the minimum size threshold\n   - Create setback zones from exclusion areas using inward buffers\n   - Intersect suitable polygons with the allowed zone to get final result",
+    "Content": "Raster-to-vector post-processing workflow. After a suitability analysis produces a classified raster, this workflow converts results to actionable vector parcels. Key logic: polygonize the raster, filter by class value, clean geometries, compute areas, then apply minimum area and spatial proximity constraints. The buffer-based setback pattern is critical for excluding areas near unwanted features."
+  }
+]

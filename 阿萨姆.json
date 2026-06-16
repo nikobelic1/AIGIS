@@ -1,0 +1,128 @@
+{
+  "original_task": "In the Assam region of India, identify suitable land for development based on three vector constraint factors: roads, water bodies, and protected regions. The analysis proceeds through rasterization, distance decay analysis, and suitability weighted overlay. Roads should be close to existing roads (within 1000 meters is optimal, within 2000 meters is moderate). Water bodies should be distant from water areas (beyond 2000 meters is optimal, beyond 1000 meters is moderate). Protected regions must be excluded entirely.",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Rasterize vector layers for roads, water bodies, and protected areas"
+    },
+    {
+      "id": 2,
+      "description": "Preprocess raster data by filling NoData areas and merging water body layers"
+    },
+    {
+      "id": 3,
+      "description": "Perform distance analysis for roads and water bodies"
+    },
+    {
+      "id": 4,
+      "description": "Reclassify distance rasters and perform suitability weighted overlay, considering protected areas"
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Rasterize road line vectors to binary raster"
+      },
+      {
+        "id": 2,
+        "description": "Rasterize water body polygon vectors to binary raster"
+      },
+      {
+        "id": 3,
+        "description": "Rasterize water body line vectors to binary raster"
+      },
+      {
+        "id": 4,
+        "description": "Rasterize protected area polygons to binary raster"
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "description": "Fill NoData areas in the road raster"
+      },
+      {
+        "id": 2,
+        "description": "Fill NoData areas in the water polygon raster"
+      },
+      {
+        "id": 3,
+        "description": "Fill NoData areas in the water line raster"
+      },
+      {
+        "id": 4,
+        "description": "Fill NoData areas in the protected area raster"
+      },
+      {
+        "id": 5,
+        "description": "Merge water polygon and water line rasters into a unified water layer"
+      }
+    ],
+    "3": [
+      {
+        "id": 1,
+        "description": "Compute raster distance from each cell to the nearest road"
+      },
+      {
+        "id": 2,
+        "description": "Compute raster distance from each cell to the nearest water body"
+      }
+    ],
+    "4": [
+      {
+        "id": 1,
+        "description": "Reclassify road distance raster by threshold"
+      },
+      {
+        "id": 2,
+        "description": "Reclassify water distance raster by threshold"
+      },
+      {
+        "id": 3,
+        "description": "Perform weighted overlay of reclassified road and water rasters"
+      },
+      {
+        "id": 4,
+        "description": "Multiply overlay result by protected area mask"
+      }
+    ]
+  },
+  "decomposable_tasks": [
+    {
+      "task_id": "1",
+      "description": "Rasterize vector layers for roads, water bodies, and protected areas",
+      "reason": "Fallback: unparseable response but RAG=0.93",
+      "rag_relevance": 0.9345,
+      "rag_based": true
+    },
+    {
+      "task_id": "2",
+      "description": "Preprocess raster data by filling NoData areas and merging water body layers",
+      "reason": "Fallback: unparseable response but RAG=0.96",
+      "rag_relevance": 0.9591,
+      "rag_based": true
+    },
+    {
+      "task_id": "3",
+      "description": "Perform distance analysis for roads and water bodies",
+      "reason": "Fallback: unparseable response but RAG=0.89",
+      "rag_relevance": 0.8874,
+      "rag_based": true
+    },
+    {
+      "task_id": "4",
+      "description": "Reclassify distance rasters and perform suitability weighted overlay, considering protected areas",
+      "reason": "Fallback: unparseable response but RAG=0.98",
+      "rag_relevance": 0.9777,
+      "rag_based": true
+    }
+  ],
+  "stats": {
+    "total_level1_tasks": 4,
+    "total_level2_flagged": 4,
+    "total_level2_steps": 15,
+    "rag_threshold": 0.8
+  },
+  "timestamp": "2026-06-11T16:22:31.516650"
+}

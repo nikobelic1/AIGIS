@@ -1,0 +1,998 @@
+[
+  {
+    "Task": "Classifying urban areas from satellite imagery",
+    "SubTasks": "1.Initialize satellite image of a city \n 2.Normalize the image using DNB \n 3.Apply spectral unmixing to identify urban materials \n 4.Segment the urban areas using image segmentation algorithms \n 5.Merge connected urban patches \n "
+  },
+  {
+    "Task": "Identifying crop types using multispectral images",
+    "SubTasks": "1.Acquire multispectral imagery of an agricultural area \n 2.Select relevant spectral bands for crop classification \n 3.Perform atmospheric correction of the imagery \n 4.Segment the imagery into individual fields \n 5.Apply supervised classification to identify crop types \n "
+  },
+  {
+    "Task": "Analyzing forest cover change over time",
+    "SubTasks": "1.Acquire satellite imagery from two different time periods \n 2.Align and co-register the images to the same projection \n 3.Calculate Normalized Difference Vegetation Index (NDVI) for both periods \n 4.Identify areas of forest cover using thresholding \n 5.Quantify the change in forest cover between the two periods \n "
+  },
+  {
+    "Task": "Monitoring glacier retreat using satellite data",
+    "SubTasks": "1.Acquire satellite imagery of the glacier from two different years \n 2.Use image processing techniques to mask out non-glacial areas \n 3.Compare the glacier extents between the two images \n 4.Calculate the rate of retreat of the glacier \n 5.Assess the impact of retreat on regional water resources \n "
+  },
+  {
+    "Task": "Mapping flood extents using synthetic aperture radar (SAR) data",
+    "SubTasks": "1.Acquire SAR data in both dry and flood conditions \n 2.Filter the SAR data to remove speckle noise \n 3.Identify water surfaces using polarimetric decomposition \n 4.Classify the image to separate flood extents from non-flood areas \n 5.Generate a flood extent map for disaster management \n "
+  },
+  {
+    "Task": "Detecting land subsidence using InSAR data",
+    "SubTasks": "1.Acquire Interferometric Synthetic Aperture Radar (InSAR) data \n 2.Process the InSAR data to produce a digital elevation model (DEM) \n 3.Calculate surface displacement between two DEMs \n 4.Identify areas of significant subsid \n "
+  },
+  {
+    "Task": "Urban sprawl analysis",
+    "SubTasks": "1.Compile urban land use maps for different time periods. \n 2.Identify urban areas using remote sensing data. \n 3.Analyze the growth patterns of urban areas. \n "
+  },
+  {
+    "Task": "Wildlife habitat mapping",
+    "SubTasks": "13.Identify key wildlife habitats. \n 14.Assess habitat fragmentation. \n 15.Propose conservation strategies. \n "
+  },
+  {
+    "Task": "Deforestation monitoring",
+    "SubTasks": "1.Acquire satellite imagery at two different times. \n 2.Classify the land use categories. \n 3.Identify areas of deforestation. \n "
+  },
+  {
+    "Task": "Agricultural land mapping",
+    "SubTasks": "1.Compile agricultural land data from local authorities. \n 2.Classify land use into categories such as arable land, orchards, etc. \n 3.Map the distribution of different agricultural crops. \n "
+  },
+  {
+    "Task": "Water resource management",
+    "SubTasks": "1.Map the distribution of water resources. \n 2.Identify areas of water scarcity. \n 3.Develop strategies for sustainable water use. \n "
+  },
+  {
+    "Task": "Wildlife habitat analysis",
+    "SubTasks": "1.Identify key wildlife habitats in the region. \n 2.Monitor habitat fragmentation and its effects on wildlife. \n 3.Develop strategies to preserve and restore habitats. \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of urban areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of urban areas. \n 2.Eliminate pixels with excessive saturation. \n 3.Eliminate pixels with excessive cloud cover. \n 4.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Forest cover change detection",
+    "SubTasks": "1.Acquire satellite imagery to monitor forest cover. \n 2.Identify areas of deforestation and reforestation. \n 3.Estimate the volume of timber lost or gained. \n "
+  },
+  {
+    "Task": "Urban expansion analysis",
+    "SubTasks": "1.Collect aerial photographs before and after the observed period. \n 2.Digitize urban footprints using GIS tools. \n 3.Compare urban footprints over time. \n 4.Estimate the rate of urban expansion. \n "
+  },
+  {
+    "Task": "Coastal erosion monitoring",
+    "SubTasks": "1.Collect historical data on coastal line changes. \n 2.Map current coastal line and compare with historical data. \n 3.Identify the rate and areas of coastal erosion. \n "
+  },
+  {
+    "Task": "Wildlife Habitat Mapping",
+    "SubTasks": "1.Identify key wildlife species. \n 2.Gather habitat preference data. \n 3.Analyze habitat connectivity. \n 4.Map potential wildlife corridors. \n 5.Assess threats to wildlife habitat. \n "
+  },
+  {
+    "Task": "Flood risk assessment",
+    "SubTasks": "1.Collect historical flood data. \n 2.Create a flood risk model. \n 3.Identify areas at high risk of flooding. \n "
+  },
+  {
+    "Task": "Urban Heat Island Analysis",
+    "SubTasks": "1.Use Land cover classification tool to differentiate urban areas from rural areas, name it 'Urban Classification'. \n 2.Use Temperature tool to extract temperature data layer from satellite images, name it 'Temperature'. \n 3.Use Raster calculator with formula (Temperature - Rural Temperature) to calculate urban heat island effect. \n "
+  },
+  {
+    "Task": "Air quality monitoring",
+    "SubTasks": "1.Set up air quality monitoring stations. \n 2.Analyze data to detect pollution hotspots. \n 3.Evaluate the effectiveness of pollution control measures. \n "
+  },
+  {
+    "Task": "Traffic congestion analysis",
+    "SubTasks": "1.Collect traffic flow data from city intersections. \n 2.Identify traffic congestion patterns during peak hours. \n 3.Propose traffic management solutions to reduce congestion. \n "
+  },
+  {
+    "Task": "Coastal erosion study",
+    "SubTasks": "1.Collect coastal topography data at different times. \n 2.Identify changes in coastal shape and size. \n 3.Assess the rate of coastal erosion. \n "
+  },
+  {
+    "Task": "Soil erosion assessment",
+    "SubTasks": "1.Determine the rate of soil erosion in agricultural lands. \n 2.Examine the impact of soil erosion on crop productivity. \n 3.Propose soil conservation measures. \n "
+  },
+  {
+    "Task": "Track wildlife migration patterns",
+    "SubTasks": "1.Deploy tracking devices on select animals. \n 2.Collect tracking data over time. \n 3.Analyze movement data to determine migration routes. \n 4.Map migration routes and critical habitats. \n 5.Identify threats to wildlife migration. \n "
+  },
+  {
+    "Task": "Disaster risk assessment",
+    "SubTasks": "19.Model flood hazard zones. \n 20.Assess vulnerability of infrastructure. \n 21.Develop disaster mitigation plans. \n "
+  },
+  {
+    "Task": "Map flood-prone areas",
+    "SubTasks": "1.Identify areas at risk of flooding based on elevation data \n 2.Create flood hazard maps for emergency response planning \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of agricultural areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of agricultural areas, those with excessive saturation, and those with excessive cloud cover. \n 2.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of water bodies or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of water bodies. \n 2.Eliminate pixels with excessive saturation. \n 3.Eliminate pixels with excessive cloud cover. \n 4.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of grassland areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of grassland areas. \n 2.Eliminate pixels with excessive saturation. \n 3.Eliminate pixels with excessive cloud cover. \n 4.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Wildlife habitat assessment",
+    "SubTasks": "1.Gather habitat data and species distribution maps. \n 2.Identify critical habitats for endangered species. \n 3.Analyze habitat fragmentation and connectivity. \n 4.Assess threats to wildlife habitats. \n "
+  },
+  {
+    "Task": "Analyze land use changes over time",
+    "SubTasks": "1.Gather land use data for different years. \n 2.Identify changes in land use patterns. \n 3.Calculate the extent of change for each land use type. \n 4.Compile a report summarizing the findings. \n "
+  },
+  {
+    "Task": "Assess the impact of climate change on coral reefs.",
+    "SubTasks": "1.Collect coral reef data from various regions. \n 2.Analyze the data for signs of climate change effects. \n 3.Compare historical data with current data. \n 4.Create a model to predict future coral reef health. \n "
+  },
+  {
+    "Task": "Monitor deforestation",
+    "SubTasks": "1.Collect satellite data on forest cover. \n 2.Compare current forest cover to historical data. \n 3.Identify areas with the highest deforestation rates. \n "
+  },
+  {
+    "Task": "Land Cover Classification",
+    "SubTasks": "1.Compile a comprehensive set of satellite images representing different land cover types. \n 2.Train a classification model using the collected images. \n "
+  },
+  {
+    "Task": "Monitor deforestation in the Amazon rainforest",
+    "SubTasks": "1.Collect satellite data on forest cover. \n 2.Assess the rate of deforestation. \n 3.Identify the primary drivers of deforestation. \n 4.Analyze the impact on climate change. \n 5.Suggest strategies for forest conservation. \n "
+  },
+  {
+    "Task": "Analyze traffic flow patterns",
+    "SubTasks": "1.Collect traffic data from sensors \n 2.Analyze traffic patterns during peak hours \n 3.Predict future traffic based on current trends \n "
+  },
+  {
+    "Task": "Calculate Aspect",
+    "SubTasks": "1.Use Aspect tool to extract aspect data layer from DEM, name it 'Aspect'. \n "
+  },
+  {
+    "Task": "Coastal erosion assessment",
+    "SubTasks": "1.Analyze coastal landforms using aerial photographs. \n 2.Estimate the rate of shoreline change. \n 3.Identify areas prone to erosion. \n "
+  },
+  {
+    "Task": "Agricultural Land Suitability Analysis",
+    "SubTasks": "1.Collect soil quality data for agricultural regions. \n 2.Evaluate land suitability for different crops. \n "
+  },
+  {
+    "Task": "Landslide Susceptibility Mapping",
+    "SubTasks": "1.Collect historical landslide data and geological information. \n 2.Develop a landslide susceptibility model using GIS tools. \n 3.Overlay susceptibility zones with land use data to identify high-risk areas. \n 4.Consult with local authorities to validate the model. \n 5.Prepare a report with recommendations for landslide risk mitigation. \n "
+  },
+  {
+    "Task": "Traffic Flow Analysis",
+    "SubTasks": "1.Overlay traffic data with road network to analyze traffic patterns. \n 2.Identify congestion hotspots and propose solutions. \n "
+  },
+  {
+    "Task": "Flood Risk Assessment",
+    "SubTasks": "1.Analyze historical flood data to identify at-risk areas. \n 2.Model potential future flood scenarios based on climate change projections. \n "
+  },
+  {
+    "Task": "Monitor glacier retreat",
+    "SubTasks": "1.Use historical satellite imagery to track glacier retreat. \n 2.Analyze the relationship between glacier retreat and climate change. \n "
+  },
+  {
+    "Task": "Extract the urban areas from satellite imagery and perform preprocessing.",
+    "SubTasks": "1.Identify urban areas using spectral indices. \n 2.Convert urban areas to image of atmospheric apparent reflectance. \n "
+  },
+  {
+    "Task": "Classify and map deforestation areas",
+    "SubTasks": "1.Use the threshold in the raster calculator to identify deforestation areas. \n 2.Convert the classification results to vector format for output. \n "
+  },
+  {
+    "Task": "Monitor deforestation in the Amazon rainforest using satellite imagery.",
+    "SubTasks": "1.Identify land cover types in the Amazon basin using optical satellite data. \n 2.Assess forest change using time-series analysis of satellite images. \n 3.Quantify the rate of deforestation in the Amazon region. \n "
+  },
+  {
+    "Task": "Extract the Region of Interest (ROI) from satellite imagery and perform preprocessing.",
+    "SubTasks": "1.Extract the river area with uniform lighting as the region of interest. \n 2.Convert the regions of interest (ROI) into \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of desert areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of desert areas. \n 2.Eliminate pixels with excessive saturation. \n 3.Eliminate pixels with excessive cloud cover. \n 4.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of mountainous areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of mountainous areas. \n 2.Eliminate pixels with excessive saturation. \n 3.Eliminate pixels with excessive cloud cover. \n 4.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Monitor urban expansion using satellite imagery",
+    "SubTasks": "1.Acquire satellite images from different years for the same region. \n 2.Identify changes in urban infrastructure and expansion. \n "
+  },
+  {
+    "Task": "Evaluate the effectiveness of a reforestation program.",
+    "SubTasks": "1.Collect data on the area's vegetation before and after the reforestation program. \n 2.Analyze the data to determine the increase in vegetation cover. \n 3.Gather feedback from local stakeholders on the program's success. \n "
+  },
+  {
+    "Task": "Assessing soil erosion potential",
+    "SubTasks": "1.Select soil type layer, calculate erosion potential using RUSLE model, result named 'Erosion Potential'. \n 2.Map areas with high erosion risk. \n "
+  },
+  {
+    "Task": "Landslide Susceptibility",
+    "SubTasks": "1.Use Aspect tool to extract aspect data layer from DEM, name it 'Aspect'. \n 2.Use Raster calculator with formula 1/(1 + e^(-(Aspect + Slope))) to estimate landslide susceptibility. \n "
+  },
+  {
+    "Task": "Watershed Delineation",
+    "SubTasks": "1.Use Flow direction tool to determine flow direction in the DEM, name it 'Flow Direction'. \n 2.Use Watershed tool to delineate watershed based on flow direction, name it 'Watershed'. \n "
+  },
+  {
+    "Task": "Wetland conservation",
+    "SubTasks": "1.Map wetland areas and identify their ecological value. \n 2.Assess the threats to wetland ecosystems. \n 3.Develop a conservation plan for wetland restoration. \n "
+  },
+  {
+    "Task": "Assess the impact of urban development on local ecosystems.",
+    "SubTasks": "1.Define the scope of the urban development. \n 2.Map the existing ecosystems in the vicinity. \n 3.Analyze how the urban development affects the ecosystem. \n 4.Determine the level of impact on biodiversity. \n "
+  },
+  {
+    "Task": "Map urban growth patterns",
+    "SubTasks": "1.Collect historical land use data. \n 2.Overlay current land use with historical data. \n 3.Identify growth trends. \n 4.Generate a visual representation of growth patterns. \n "
+  },
+  {
+    "Task": "Urban sprawl detection",
+    "SubTasks": "1.Collect urban land use data from different years. \n 2.Identify changes in urbanized areas over time. \n 3.Determine the rate of urban expansion. \n "
+  },
+  {
+    "Task": "Water body identification",
+    "SubTasks": "1.Acquire satellite imagery with high-resolution for water bodies. \n 2.Detect water bodies using remote sensing techniques. \n 3.Track changes in water body size and location over time. \n "
+  },
+  {
+    "Task": "Disaster impact assessment",
+    "SubTasks": "1.Collect pre-disaster satellite imagery for affected areas. \n 2.Analyze post-disaster imagery to assess the extent of damage. \n 3.Determine the recovery progress and need for intervention. \n "
+  },
+  {
+    "Task": "Analyze traffic patterns",
+    "SubTasks": "1.Collect traffic volume data. \n 2.Identify peak traffic times. \n 3.Map traffic flow. \n "
+  },
+  {
+    "Task": "Monitor water quality",
+    "SubTasks": "1.Collect water samples. \n 2.Test for pollutants. \n 3.Analyze contamination levels. \n "
+  },
+  {
+    "Task": "Generate shaded contour lines from DEM data.",
+    "SubTasks": "1.Load the DEM layer. \n 2.Extract aspect from DEM. \n 3.Classify aspect into shaded and non-shaded areas using Raster calculator. \n 4.Generate contour lines from shaded aspect raster. \n "
+  },
+  {
+    "Task": "Coastal Erosion Monitoring",
+    "SubTasks": "1.Acquire high-resolution coastal imagery. \n 2.Measure the coastline position using image analysis. \n 3.Track changes in coastline position over time. \n 4.Model coastal erosion processes. \n 5.Assess the impact of erosion on local communities. \n "
+  },
+  {
+    "Task": "Plan urban development",
+    "SubTasks": "1.Conduct a land use survey. \n 2.Evaluate zoning regulations. \n 3.Design a sustainable urban layout. \n "
+  },
+  {
+    "Task": "Assess flood risk",
+    "SubTasks": "1.Gather flood data from local authorities. \n 2.Analyze flood patterns over the past decade. \n 3.Map flood-prone areas using GIS software. \n "
+  },
+  {
+    "Task": "Monitor air quality",
+    "SubTasks": "1.Set up air quality monitoring stations. \n 2.Collect and analyze air quality data. \n 3.Map areas with poor air quality. \n "
+  },
+  {
+    "Task": "Analyze urban growth patterns",
+    "SubTasks": "1.Compile historical land use data. \n 2.Overlay current land use with historical data. \n 3.Identify areas of urban expansion. \n 4.Predict future urban growth. \n 5.Visualize urban growth patterns. \n "
+  },
+  {
+    "Task": "Analyzing urban heat island effect.",
+    "SubTasks": "1.Select LST layer, use Heat Island tool to extract urban heat data layer, name it 'UrbanHeat'. \n 2.Select 'UrbanHeat' layer, use Heat Island tool again to calculate the heat of the heat island, name it 'HIHeat'. \n 3.Find maximum land surface temperature value L in LST, use Raster calculator with formula (L-LST) to get inverted LST layer. \n 4.Use Urban Heat Aspect tool on inverted LST layer to extract urban heat aspect values. \n 5.Calculate UHO for inverted LST, name it 'UHO2'. \n 6.Calculate UHO for original LST, name it 'UHO1'. \n 7.Use Raster calculator with formula ( ([UHO1]+[UHO2])/2 - Abs([UHO1]-[UHO2]) ) to get corrected UHO. \n 8.Use Neighborhood Analysis tool, set statistics type to 'Median' and neighborhood type to 'Diamond', size 7x7 to get median value layer 'UH'. \n 9.Repeat step 1, set statistics type to 'Variance' to get variance value layer 'UHV'. \n 10.Use Raster calculator with formula [UH] - [UHV] to get urban ruggedness index layer. \n "
+  },
+  {
+    "Task": "Urban Expansion Analysis",
+    "SubTasks": "1.Gather historical satellite images of urban areas. \n 2.Identify changes in urban extent over time. \n "
+  },
+  {
+    "Task": "Detect illegal mining activities using satellite imagery.",
+    "SubTasks": "1.Identify suspected mining areas based on spectral signatures. \n 2.Monitor changes in suspected areas over time. \n 3.Report illegal mining activities to authorities. \n "
+  },
+  {
+    "Task": "Evaluate the impact of climate change on local weather patterns.",
+    "SubTasks": "1.Collect climate data over the past 30 years. \n 2.Identify significant changes in weather patterns. \n 3.Model future climate change scenarios. \n "
+  },
+  {
+    "Task": "Identify flood-prone areas",
+    "SubTasks": "1.Gather historical flood data. \n 2.Map flood-prone areas using GIS tools. \n 3.Highlight areas with high risk on a map. \n "
+  },
+  {
+    "Task": "Optimize transportation routes",
+    "SubTasks": "1.Collect traffic and congestion data. \n 2.Analyze routes for potential improvements. \n 3.Suggest alternative routes for better efficiency. \n "
+  },
+  {
+    "Task": "Assess agricultural productivity",
+    "SubTasks": "1.Select agricultural yield layer, use Productivity Analysis tool to assess crop yields, name it 'AgriProductivity'. \n 2.Select 'AgriProductivity' layer, correlate yield with \n "
+  },
+  {
+    "Task": "Elevation Analysis",
+    "SubTasks": "1.Use Elevation tool to extract elevation data layer from DEM, name it 'Elevation'. \n 2.Use Zonal statistics to calculate mean elevation for individual watersheds. \n "
+  },
+  {
+    "Task": "Monitor coastal erosion",
+    "SubTasks": "1.Gather historical beach profiles. \n 2.Compare current shoreline with historical data. \n 3.Analyze coastal landform changes. \n 4.Predict future erosion patterns. \n 5.Suggest erosion mitigation strategies. \n "
+  },
+  {
+    "Task": "Traffic flow analysis",
+    "SubTasks": "1.Collect traffic data from city sensors. \n 2.Map traffic flow patterns. \n 3.Identify congestion hotspots. \n "
+  },
+  {
+    "Task": "Watershed Management",
+    "SubTasks": "1.Identify key watershed areas. \n 2.Assess water quality of the watershed. \n 3.Measure sedimentation levels. \n 4.Evaluate the impact of land use on water quality. \n 5.Develop strategies for watershed restoration. \n "
+  },
+  {
+    "Task": "Investigate the effects of climate change on local weather patterns.",
+    "SubTasks": "1.Collect historical weather data. \n 2.Analyze trends in temperature and precipitation. \n 3.Predict future changes in weather patterns. \n "
+  },
+  {
+    "Task": "Extracting basic terrain indicators.",
+    "SubTasks": "1.Select DEM layer, use Slope tool to extract slope data layer, name it 'Slope'. \n 2.Select 'Slope' layer, use Slope tool again to extract slope of the slope, name it 'SOS'. \n 3.Find maximum elevation value H in DEM, use Raster calculator with formula (H-DEM) to get inverted DEM layer. \n 4.Use Aspect tool on inverted DEM layer to extract aspect values. \n 5.Calculate SOA for inverted DEM, name it 'SOA2'. \n 6.Calculate SOA for original DEM, name it 'SOA1'. \n 7.Use Raster calculator with formula ( ([SOA1]+[SOA2])/2 - Abs([SOA1]-[SOA2]) ) to get corrected SOA. \n 8.Use Neighborhood Analysis tool, set statistics type to 'Maximum' and neighborhood type to 'Rectangle', size 11x11 to get maximum value layer 'A'. \n 9.Repeat step 1, set statistics type to 'Minimum' to get minimum value layer 'B'. \n 10.Use Raster calculator with formula [A] - [B] to get terrain ruggedness index layer. \n 11.Use Slope tool to extract slope data layer from DEM, name it 'Slope'. \n 12.Use Raster calculator with formula 1/Cos([Slope]*3.14159/180) to calculate surface roughness. \n "
+  },
+  {
+    "Task": "Water body detection",
+    "SubTasks": "1.Obtain high-resolution satellite imagery. \n 2.Apply water body detection algorithms. \n 3.Validate the detected water bodies with ground truth data. \n 4.Map the distribution of water bodies in the region. \n "
+  },
+  {
+    "Task": "Mapping flood-prone areas",
+    "SubTasks": "1.Identify areas below the 100-year flood level. \n 2.Overlay land use map to assess potential impacts. \n "
+  },
+  {
+    "Task": "Classifying urban areas from Sentinel-2 imagery",
+    "SubTasks": "1.Use spectral indices to identify urban areas in Sentinel-2 imagery. \n 2.Filter out mixed pixels and vegetation. \n 3.Vectorize urban features for further analysis. \n "
+  },
+  {
+    "Task": "Monitor deforestation in the Amazon rainforest.",
+    "SubTasks": "1.Acquire satellite imagery for affected areas. \n 2.Determine deforestation rates. \n 3.Prepare a report on the impact of deforestation. \n "
+  },
+  {
+    "Task": "Map the distribution of endangered species.",
+    "SubTasks": "1.Collect data on the locations of endangered species. \n 2.Analyze the data to identify key habitats. \n 3.Create a distribution map for conservation efforts. \n "
+  },
+  {
+    "Task": "Assess flood risk in urban areas",
+    "SubTasks": "1.Set up flood risk assessment environment. \n 2.Gather urban elevation and land use data. \n 3.Analyze historical flood data. \n 4.Model potential flood scenarios. \n 5.Evaluate flood mitigation strategies. \n "
+  },
+  {
+    "Task": "Assess the impact of climate change on local agriculture.",
+    "SubTasks": "1.Gather historical climate data for the region. \n 2.Analyze the correlation between climate patterns and crop yields. \n 3.Predict future climate changes and their impact on agriculture. \n "
+  },
+  {
+    "Task": "Assess the impact of climate change on glacier retreat.",
+    "SubTasks": "1.Select glaciers to monitor. \n 2.Collect historical glacier data. \n 3.Analyze glacier retreat patterns. \n 4.Predict future glacier changes \n "
+  },
+  {
+    "Task": "Flood risk mapping",
+    "SubTasks": "1.Gather historical flood data. \n 2.Map flood-prone areas. \n 3.Assess flood risk to infrastructure. \n 4.Develop flood mitigation plans. \n "
+  },
+  {
+    "Task": "Monitor urban expansion",
+    "SubTasks": "1.Acquire historical aerial imagery of the city. \n 2.Detect changes in urban areas using remote sensing techniques. \n 3.Analyze the expansion patterns and correlate with population growth. \n 4.Predict future expansion trends and inform city planning. \n "
+  },
+  {
+    "Task": "Extract the Region of Interest (ROI) from hyperspectral imagery and perform preprocessing.",
+    "SubTasks": "1.Select the agricultural fields as the region of interest. \n 2.Normalize the spectral signatures of the regions of interest (ROI). \n "
+  },
+  {
+    "Task": "Extract the Region of Interest (ROI) from SAR imagery and perform preprocessing.",
+    "SubTasks": "1.Identify the flood-prone areas as the region of interest. \n 2.Despeckle the regions of interest (ROI) to reduce noise. \n "
+  },
+  {
+    "Task": "Extract the Region of Interest (ROI) from thermal imagery and perform preprocessing.",
+    "SubTasks": "1.Identify the industrial areas as the region of interest. \n 2.Normalize the temperature values of the regions of interest (ROI). \n "
+  },
+  {
+    "Task": "Assess the impact of urbanization on local ecosystems.",
+    "SubTasks": "1.Gather historical data on urban development in the region. \n 2.Identify key areas where urbanization has impacted ecosystems. \n 3.Map and analyze the changes in species distribution and diversity. \n 4.Develop a model to estimate future impacts of urbanization on local ecosystems. \n "
+  },
+  {
+    "Task": "Assess flood risk in a river basin.",
+    "SubTasks": "1.Acquire high-resolution satellite imagery and DEM data of the river basin. \n 2.Perform preprocessing and orthorectification of the satellite imagery. \n 3.Extract the river network and floodplain using image processing techniques. \n 4.Model the flood inundation using hydrological models. \n 5.Assess the flood risk by mapping the potentially affected areas. \n "
+  },
+  {
+    "Task": "Monitor and map urban expansion.",
+    "SubTasks": "1.Use the threshold in the raster calculator to identify urban expansion areas and classify them. \n 2.Convert the classification results to vector format for output. \n "
+  },
+  {
+    "Task": "Monitor glacier retreat and its impact on water resources",
+    "SubTasks": "1.Analyze satellite imagery to track glacier retreat over time. \n 2.Map the impact of glacier retreat on downstream water resources. \n 3.Assess the potential impact of glacier retreat on water scarcity in affected regions. \n "
+  },
+  {
+    "Task": "Monitoring deforestation in tropical rainforests",
+    "SubTasks": "1.Determine the extent of forest cover as the region of interest (ROI). \n 2.Use time-series analysis to identify areas with significant deforestation. \n 3.Classify deforestation types (selective logging, clear-cutting, etc.). \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of wetland areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of wetland areas, those with excessive saturation, and those with excessive cloud cover. \n 2.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Eliminate all pixels located outside of agricultural areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Combine the masks used to remove pixels outside of agricultural areas, those with excessive saturation, and those with excessive cloud cover. \n 2.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Map the distribution of invasive species in a national park.",
+    "SubTasks": "1.Conduct field surveys to identify and locate invasive species. \n 2.Use GIS to map the locations of the invasive species. \n 3.Analyze the data to determine the spread pattern and potential threats. \n 4.Develop a management plan to control the invasive species. \n "
+  },
+  {
+    "Task": "Analyzing urban growth",
+    "SubTasks": "1.Select urban land use layer, perform urban growth analysis, result named 'Urban Expansion'. \n 2.Identify areas of rapid urban growth. \n "
+  },
+  {
+    "Task": "Mapping vegetation types",
+    "SubTasks": "1.Select vegetation layer, apply classification tool, output named 'Vegetation Classes'. \n 2.Determine dominant vegetation type in the area. \n "
+  },
+  {
+    "Task": "Identifying flood-prone areas",
+    "SubTasks": "1.Load hydrological model data, simulate flood scenarios, output named 'Flood Risk Areas'. \n 2.Determine the extent of potential flood damage. \n "
+  },
+  {
+    "Task": "Analyzing traffic patterns",
+    "SubTasks": "1.Select traffic flow data, analyze traffic patterns using GIS tools, output named 'Traffic Flow Analysis'. \n 2.Predict traffic congestion hot spots. \n "
+  },
+  {
+    "Task": "Mapping urban heat islands",
+    "SubTasks": "1.Select urban land surface temperature data, apply heat island detection algorithm, output named 'Heat Island Map'. \n 2.Determine urban areas with higher than average temperatures. \n "
+  },
+  {
+    "Task": "Monitoring glacier retreat",
+    "SubTasks": "1.Select glacier boundary data for 1990 and 2020, calculate glacier area changes, output 'Glacier Retreat Analysis'. \n 2.Map the retreat of glaciers over the last three decades. \n "
+  },
+  {
+    "Task": "Model Urban Expansion",
+    "SubTasks": "1.Set up urban expansion model parameters. \n 2.Input historical land use change data. \n 3.Run the model to predict future urban expansion. \n 4.Analyze the model output for the potential urban expansion areas. \n 5.Identify the areas at risk of urban sprawl. \n "
+  },
+  {
+    "Task": "Determine Slope Steepness",
+    "SubTasks": "1.Use the Slope tool on the 'Topography' raster with a resolution of 30 meters to obtain the slope degree raster. \n 2.Apply a Threshold tool on the slope degree raster to classify slopes into steep (>15 degrees) and gentle (<15 degrees) categories. \n "
+  },
+  {
+    "Task": "Deforestation Monitoring",
+    "SubTasks": "1.Use Landsat tool to extract land cover data for two different years, name it 'Land Cover 1' and 'Land Cover 2'. \n 2.Use Change detection tool to calculate the difference between Land Cover 1 and Land Cover 2 to identify deforestation. \n "
+  },
+  {
+    "Task": "Urban sprawl monitoring",
+    "SubTasks": "1.Collect urban land use data from various years. \n 2.Determine the rate of urban expansion over time. \n 3.Analyze the impact of urban sprawl on the environment. \n "
+  },
+  {
+    "Task": "Determine optimal locations for renewable energy installations.",
+    "SubTasks": "1.Set analysis environment and workspace. \n 2.Load solar radiation data layer. \n 3.Load wind speed data layer. \n 4.Analyze potential energy production. \n 5.Identify suitable sites for installation. \n "
+  },
+  {
+    "Task": "Mining impact evaluation",
+    "SubTasks": "1.Identify mining regions and gather related data. \n 2.Analyze land use data to detect changes due to mining activities. \n 3.Assess the ecological impact and environmental degradation caused by mining. \n "
+  },
+  {
+    "Task": "Investigate the effects of urban sprawl on local ecosystems.",
+    "SubTasks": "1.Assess the current state of urban development. \n 2.Identify local ecosystems affected by the sprawl. \n 3.Evaluate ecological impacts using biodiversity data. \n "
+  },
+  {
+    "Task": "Identify water bodies",
+    "SubTasks": "1.Select water body layer and classify it using supervised classification. \n 2.Apply a morphological filter to smooth water body boundaries. \n 3.Measure the total area of water bodies using the area tool. \n "
+  },
+  {
+    "Task": "Generate shaded contour lines from elevation data",
+    "SubTasks": "1.Load the elevation layer \n 2.Extract slope from elevation data \n 3.Classify slope into shaded and non-shaded areas \n 4.Generate contour lines from elevation data \n 5.Overlay shaded slope with contour lines \n "
+  },
+  {
+    "Task": "Classify land use from satellite imagery.",
+    "SubTasks": "1.Acquire satellite imagery for the area of interest. \n 2.Pre-process the satellite imagery to improve quality. \n 3.Identify distinct land use patterns using image classification algorithms. \n 4.Map the classified land use patterns to the geographic area. \n "
+  },
+  {
+    "Task": "Classify land use types from satellite imagery",
+    "SubTasks": "1.Acquire satellite imagery data \n 2.Preprocess the satellite imagery \n 3.Classify the imagery into different land use types \n 4.Validate classification using ground truth data \n 5.Create a final land use classification map \n "
+  },
+  {
+    "Task": "Monitor deforestation in a tropical rainforest",
+    "SubTasks": "1.Collect historical satellite imagery of the area \n 2.Identify areas of deforestation \n 3.Track changes in vegetation cover over time \n 4.Analyze the rate of forest loss \n 5.Report the findings to relevant authorities \n "
+  },
+  {
+    "Task": "Map the distribution of a rare species in a national park",
+    "SubTasks": "1.Collect field data on the species distribution \n 2.Gather satellite imagery of the national park \n 3.Analyze habitat suitability using GIS tools \n 4.Overlay field data with habitat maps \n 5.Generate a species distribution map \n "
+  },
+  {
+    "Task": "Assess the impact of urban sprawl",
+    "SubTasks": "1.Acquire historical land use data \n 2.Map the expansion of urban areas over time \n 3.Evaluate the effect on local ecosystems \n 4.Propose mitigation strategies for urban sprawl \n "
+  },
+  {
+    "Task": "Evaluate flood risk in coastal areas",
+    "SubTasks": "1.Gather historical flood data \n 2.Map areas prone to flooding \n 3.Conduct a risk assessment for potential future floods \n 4.Develop an evacuation plan for high-risk areas \n "
+  },
+  {
+    "Task": "Assess earthquake risk",
+    "SubTasks": "1.Compile historical earthquake data. \n 2.Identify areas with high seismic activity. \n 3.Create a risk assessment map. \n "
+  },
+  {
+    "Task": "Track wildlife migration paths",
+    "SubTasks": "1.Collect animal tracking data. \n 2.Identify key migration corridors. \n 3.Create a migration mapping system. \n "
+  },
+  {
+    "Task": "Land Cover Change Detection",
+    "SubTasks": "1.Acquire satellite imagery for different years. \n 2.Classify land cover types. \n 3.Compare land cover maps for changes. \n 4.Identify areas of major land cover change. \n 5.Analyze drivers of land cover change. \n "
+  },
+  {
+    "Task": "Forest Health Monitoring",
+    "SubTasks": "1.Collect forest health data. \n 2.Identify signs of disease or pest infestation. \n 3.Monitor forest regeneration. \n 4.Assess forest fire risk. \n 5.Develop forest management strategies. \n "
+  },
+  {
+    "Task": "Soil Erosion Assessment",
+    "SubTasks": "1.Collect soil quality data. \n 2.Analyze rainfall erosivity. \n 3.Map soil erosion hotspots. \n 4.Identify soil conservation practices. \n 5.Assess effectiveness of soil conservation measures. \n "
+  },
+  {
+    "Task": "Assessing the impact of climate change on coastal ecosystems.",
+    "SubTasks": "1.Acquire coastal environmental data. \n 2.Identify key ecosystem indicators. \n 3.Analyze climate change impacts. \n 4.Develop mitigation strategies. \n 5.Communicate findings to policymakers. \n "
+  },
+  {
+    "Task": "Evaluate the impact of urban sprawl on green spaces.",
+    "SubTasks": "1.Map out areas of urban sprawl. \n 2.Identify green spaces within urban areas. \n 3.Analyze the reduction of green spaces due to urban sprawl. \n "
+  },
+  {
+    "Task": "Analyze urban growth",
+    "SubTasks": "1.Compile satellite imagery of the urban area over time. \n 2.Determine changes in land use. \n 3.Predict future urban growth trends based on historical patterns. \n "
+  },
+  {
+    "Task": "Plan wildlife corridors",
+    "SubTasks": "1.Identify habitats of endangered species. \n 2.Map the existing wildlife corridors. \n 3.Propose new corridors to connect fragmented habitats. \n "
+  },
+  {
+    "Task": "Flood Risk Analysis",
+    "SubTasks": "1.Collect historical flood data for the region. \n 2.Develop predictive models for flood risk. \n 3.Create flood risk zones using GIS. \n "
+  },
+  {
+    "Task": "Agricultural Land Suitability",
+    "SubTasks": "1.Assess the suitability of land for agriculture. \n 2.Create a soil fertility map for the region. \n 3.Identify areas suitable for crop rotation. \n "
+  },
+  {
+    "Task": "Forest change detection",
+    "SubTasks": "1.Detect areas of deforestation using time series analysis. \n 2.Compare current forest cover with historical data. \n "
+  },
+  {
+    "Task": "Analyze urban expansion patterns",
+    "SubTasks": "1.Categorize land use types based on satellite imagery. \n 2.Identify areas of rapid urbanization over the past decade. \n 3.Assess the impact of urban sprawl on local ecosystems. \n 4.Predict future expansion trends using spatial models. \n 5.Generate a map of urban growth zones. \n "
+  },
+  {
+    "Task": "Monitor coastal erosion rates",
+    "SubTasks": "1.Collect historical satellite data for coastal regions. \n 2.Determine high-erosion zones using image analysis. \n 3.Calculate erosion rates based on shoreline changes. \n 4.Predict future erosion patterns and their impacts. \n 5.Develop a monitoring system for continuous analysis. \n "
+  },
+  {
+    "Task": "Assess agricultural land productivity",
+    "SubTasks": "1.Aggregate multi-spectral satellite data for agricultural areas. \n 2.Classify crop types and monitor growth stages. \n 3.Evaluate soil health indicators from satellite data. \n 4.Use AI models to predict crop yields. \n 5.Compile a productivity report for stakeholders. \n "
+  },
+  {
+    "Task": "Climate change impact analysis",
+    "SubTasks": "1.Gather historical climate data. \n 2.Identify climate change trends. \n 3.Predict future climate scenarios. \n "
+  },
+  {
+    "Task": "Transportation network optimization",
+    "SubTasks": "25.Map existing transportation routes. \n 26.Identify congestion points. \n 27.Propose traffic flow improvements. \n "
+  },
+  {
+    "Task": "Evaluate land use changes",
+    "SubTasks": "1.Acquire land use data from different years. \n 2.Identify changes in land use patterns. \n 3.Assess the impact of land use changes on the environment. \n "
+  },
+  {
+    "Task": "Assess flood risk areas",
+    "SubTasks": "1.Identify low-lying areas prone to flooding \n 2.Analyze historical flood data \n 3.Create flood risk zones \n "
+  },
+  {
+    "Task": "Monitor deforestation in a tropical forest.",
+    "SubTasks": "1.Acquire satellite imagery before and after the deforestation period. \n 2.Perform change detection analysis to identify deforestation. \n 3.Calculate the area of the deforested region. \n "
+  },
+  {
+    "Task": "Urban heat island analysis",
+    "SubTasks": "1.Acquire thermal satellite imagery. \n 2.Map urban heat island effect. \n 3.Analyze the impact of urban development. \n "
+  },
+  {
+    "Task": "Analyze population distribution",
+    "SubTasks": "1.Collect demographic data from census. \n 2.Perform spatial analysis on collected data. \n 3.Create population density map. \n "
+  },
+  {
+    "Task": "Map wetland areas",
+    "SubTasks": "1.Select moisture layer, use Wetland tool to detect wetland areas, name it 'Wetlands'. \n 2.Select 'Wetlands' layer, classify wetland types. \n "
+  },
+  {
+    "Task": "Analyze urban growth patterns.",
+    "SubTasks": "1.Collect historical landuse data for the area. \n 2.Compare historical data with current landuse. \n 3.Identify and map urban expansion trends. \n "
+  },
+  {
+    "Task": "Monitor deforestation in a protected area.",
+    "SubTasks": "1.Acquire satellite imagery of the protected area over time. \n 2.Classify images to identify forest cover and deforestation. \n 3.Quantify the rate of deforestation and identify the drivers. \n "
+  },
+  {
+    "Task": "Assess the effects of urban sprawl on local ecosystems.",
+    "SubTasks": "1.Determine areas affected by urban encroachment. \n 2.Overlay areas with biodiversity data. \n 3.Examine changes in flora and fauna populations. \n "
+  },
+  {
+    "Task": "Evaluate the impact of agricultural practices on soil health.",
+    "SubTasks": "1.Analyze soil quality parameters of agricultural lands. \n 2.Monitor the use of fertilizers and pesticides. \n 3.Assess the long-term sustainability of the current practices. \n "
+  },
+  {
+    "Task": "Calculate territory weight and generate density map",
+    "SubTasks": "1.Calculate weight for each sampling point \n 2.Perform kernel density analysis \n 3.Convert density map units to 10 km² \n "
+  },
+  {
+    "Task": "Analyzing watershed characteristics.",
+    "SubTasks": "1.Identify the main river channels using the River Tool. \n 2.Calculate the watershed area using the Watershed Tool. \n "
+  },
+  {
+    "Task": "Monitoring deforestation in the Amazon rainforest.",
+    "SubTasks": "1.Identify forested areas from Landsat images. \n 2.Analyze historical imagery to track deforestation. \n 3.Create a deforestation alert system. \n "
+  },
+  {
+    "Task": "Detecting illegal mining activities using satellite imagery.",
+    "SubTasks": "1.Identify mining sites from satellite data. \n 2.Track the expansion of mining operations over time. \n 3.Analyze the environmental impact of mining activities. \n "
+  },
+  {
+    "Task": "Mapping flood-prone areas using LiDAR data.",
+    "SubTasks": "1.Generate a digital elevation model (DEM) from LiDAR data. \n 2.Identify low-lying areas prone to flooding. \n 3.Develop flood risk maps for urban planning. \n "
+  },
+  {
+    "Task": "Soil quality evaluation",
+    "SubTasks": "1.Sample soil from various locations. \n 2.Test soil for nutrient content. \n 3.Assess soil health and degradation. \n "
+  },
+  {
+    "Task": "Calculate territory weight and generate density map.",
+    "SubTasks": "1.Calculate weight for each sampling point. \n 2.Perform kernel density analysis. \n 3.Convert density map units to 10 km². \n "
+  },
+  {
+    "Task": "Identifying flood-prone areas.",
+    "SubTasks": "1.Overlay flood zone maps with elevation data. \n 2.Use flood simulation software to predict inundation. \n "
+  },
+  {
+    "Task": "Assessing wind energy potential.",
+    "SubTasks": "1.Use wind speed and direction data to identify optimal locations for wind turbines. \n 2.Model wind flow patterns using LiDAR data. \n "
+  },
+  {
+    "Task": "Mapping groundwater potential zones.",
+    "SubTasks": "1.Identify aquifer zones using geophysical surveys. \n 2.Model groundwater flow paths using numerical simulation. \n "
+  },
+  {
+    "Task": "Assess flood risk in urban areas.",
+    "SubTasks": "1.Collect elevation data and terrain information. \n 2.Identify areas prone to water accumulation. \n 3.Overlay flood risk zones with urban development data. \n 4.Determine the level of risk for each urban area. \n "
+  },
+  {
+    "Task": "River basin management",
+    "SubTasks": "1.Demarcate the boundaries of the river basin. \n 2.Evaluate water quality and pollution levels. \n 3.Develop water resource management plans. \n "
+  },
+  {
+    "Task": "Evaluate flood risk in urban areas.",
+    "SubTasks": "1.Identify flood-prone areas. \n 2.Gather historical flood data. \n 3.Simulate potential flood scenarios. \n 4.Develop flood mitigation strategies. \n "
+  },
+  {
+    "Task": "Forecast agricultural yield",
+    "SubTasks": "1.Gather climate data for the agricultural region. \n 2.Analyze historical crop yield data. \n 3.Predict future crop yields based on climate trends. \n "
+  },
+  {
+    "Task": "Assess groundwater availability",
+    "SubTasks": "1.Measure groundwater levels at various locations. \n 2.Evaluate the impact of human activities on groundwater resources. \n 3.Predict future groundwater availability based on current trends. \n "
+  },
+  {
+    "Task": "Forest cover monitoring",
+    "SubTasks": "1.Gather satellite imagery for selected forest areas. \n 2.Detect changes in tree cover. \n 3.Calculate the extent of deforestation. \n "
+  },
+  {
+    "Task": "Create hillshade from DEM data",
+    "SubTasks": "1.Load the DEM layer. \n 2.Perform hillshade calculation on the DEM. \n 3.Adjust hillshade parameters for optimal lighting and shadows. \n 4.Export the hillshade raster. \n "
+  },
+  {
+    "Task": "Study the effects of air pollution on human health.",
+    "SubTasks": "1.Monitor air quality in urban areas with high pollution levels. \n 2.Collect health data from residents in the monitored areas. \n 3.Analyze the relationship between air pollution and health issues. \n "
+  },
+  {
+    "Task": "Urban Planning and Land Use Analysis",
+    "SubTasks": "1.Load land use layer data. \n 2.Identify zones for urban development. \n 3.Assess compatibility between zoning and land use. \n 4.Analyze land use trends over time. \n 5.Propose changes to zoning based on analysis. \n "
+  },
+  {
+    "Task": "Analyze water quality data",
+    "SubTasks": "1.Collect water samples from various locations. \n 2.Test water samples for chemical content. \n 3.Analyze the data to identify any trends. \n "
+  },
+  {
+    "Task": "Estimate crop yields using remote sensing data",
+    "SubTasks": "1.Acquire multi-spectral satellite imagery of the crop fields. \n 2.Apply machine learning algorithms to estimate crop yields. \n "
+  },
+  {
+    "Task": "Landslide susceptibility mapping",
+    "SubTasks": "1.Compile geological and geomorphic data. \n 2.Analyze slope stability factors \n "
+  },
+  {
+    "Task": "Classify land use from satellite imagery",
+    "SubTasks": "1.Acquire high-resolution satellite images. \n 2.Define land use categories. \n 3.Classify imagery into land use types. \n "
+  },
+  {
+    "Task": "Agricultural land monitoring",
+    "SubTasks": "1.Acquire satellite imagery of cropland areas over time. \n 2.Detect changes in cropland extent and composition. \n 3.Analyze the impact of weather patterns on crop yields. \n "
+  },
+  {
+    "Task": "Assess soil erosion",
+    "SubTasks": "1.Use aerial imagery to identify eroded areas. \n 2.Calculate the annual rate of soil loss. \n 3.Recommend soil conservation practices. \n "
+  },
+  {
+    "Task": "Mapping urban heat island effects.",
+    "SubTasks": "1.Analyze satellite infrared imagery of urban areas. \n 2.Calculate urban heat island intensity. \n 3.Create heat maps to identify affected areas. \n "
+  },
+  {
+    "Task": "Urban Heat Island Mapping",
+    "SubTasks": "1.Gather temperature data for urban and rural areas. \n 2.Use remote sensing to collect land surface temperature data. \n 3.Create a heat map of temperature differences between urban and rural environments. \n 4.Analyze the impact of urban design on heat distribution. \n 5.Propose strategies to mitigate the urban heat island effect. \n "
+  },
+  {
+    "Task": "Plan a new transportation corridor",
+    "SubTasks": "1.Identify potential routes and existing infrastructure. \n 2.Analyze traffic flow patterns. \n 3.Assess environmental impact of proposed routes. \n "
+  },
+  {
+    "Task": "Forest cover change analysis",
+    "SubTasks": "1.Gather forest cover data for the year 2000. \n 2.Gather forest cover data for the year 2020. \n 3.Compare the two datasets to find areas of deforestation. \n 4.Assess the extent of forest cover loss. \n "
+  },
+  {
+    "Task": "Desertification monitoring",
+    "SubTasks": "1.Collect desertification data for 1995. \n 2.Collect desertification data for 2021. \n 3.Analyze data to find expanding desert areas. \n 4.Evaluate the rate of desertification. \n "
+  },
+  {
+    "Task": "Investigate the effects of deforestation on local climate patterns.",
+    "SubTasks": "1.Map the areas impacted by recent deforestation. \n 2.Analyze historical climate data for the region. \n 3.Predict future climate scenarios based on deforestation rates. \n "
+  },
+  {
+    "Task": "Analyzing urban sprawl",
+    "SubTasks": "1.Determine the rate of urban expansion over the past decade. \n 2.Examine the impact on local ecosystems. \n "
+  },
+  {
+    "Task": "Assessing groundwater potential",
+    "SubTasks": "1.Map the geology of the area to identify aquifers. \n 2.Analyze the depth to groundwater. \n "
+  },
+  {
+    "Task": "Calculate Elevation",
+    "SubTasks": "1.Use ELEV tool to extract elevation data layer from DEM, name it 'Elevation'. \n 2.Use Raster calculator to derive elevation variability. \n "
+  },
+  {
+    "Task": "Soil Erosion Modeling",
+    "SubTasks": "1.Use Erosion tool to model potential erosion patterns based on slope and aspect. \n 2.Assess the effectiveness of different soil conservation measures. \n "
+  },
+  {
+    "Task": "Traffic flow optimization",
+    "SubTasks": "1.Collect traffic volume data for the city. \n 2.Map traffic flow using GIS technology. \n 3.Identify congestion points and traffic bottlenecks. \n 4.Suggest infrastructure changes to optimize traffic flow. \n "
+  },
+  {
+    "Task": "Examine the effect of agricultural runoff on water quality.",
+    "SubTasks": "1.Survey agricultural practices in the watershed. \n 2.Test water samples from the streams for contamination. \n 3.Analyze the data to determine the extent of pollution. \n "
+  },
+  {
+    "Task": "Generate shaded contour lines from DEM data",
+    "SubTasks": "1.Load the DEM layer. \n 2.Extract aspect from DEM. \n 3.Classify aspect into shaded and non-shaded areas based on light direction. \n 4.Overlay shaded aspect with contour lines to generate shaded contour lines. \n "
+  },
+  {
+    "Task": "Agricultural land conversion",
+    "SubTasks": "1.Collect historical land use data for agricultural regions. \n 2.Analyze conversion of agricultural land to non-agricultural uses. \n 3.Assess the socio-economic implications of land conversion. \n "
+  },
+  {
+    "Task": "Classifying land cover types",
+    "SubTasks": "1.Import land cover classification data. \n 2.Perform supervised classification to categorize land cover. \n "
+  },
+  {
+    "Task": "Watershed Analysis",
+    "SubTasks": "1.Identify watershed boundaries using Flow Direction tool. \n 2.Calculate total watershed area. \n "
+  },
+  {
+    "Task": "Urban Heat Island Detection",
+    "SubTasks": "1.Compare land surface temperature in urban and rural areas. \n 2.Identify areas with significant temperature differences. \n "
+  },
+  {
+    "Task": "Analyze land use changes over time.",
+    "SubTasks": "1.Gather satellite imagery for different time periods. \n 2.Classify the land use for each time period. \n 3.Compare the classified land use data to identify changes. \n "
+  },
+  {
+    "Task": "Monitor wildlife migration patterns.",
+    "SubTasks": "1.Identify key areas of wildlife migration. \n 2.Track the migration patterns using remote sensing data. \n 3.Analyze the patterns to understand migration influences. \n "
+  },
+  {
+    "Task": "Agricultural land analysis",
+    "SubTasks": "1.Collect remote sensing data for agricultural areas. \n 2.Determine crop types using spectral analysis. \n 3.Detect changes in agricultural land use. \n "
+  },
+  {
+    "Task": "Soil erosion detection",
+    "SubTasks": "1.Gather terrain elevation data for the study area. \n 2.Analyze soil loss patterns over time. \n 3.Identify high erosion risk zones. \n "
+  },
+  {
+    "Task": "Assess the environmental impact of a proposed mining operation.",
+    "SubTasks": "1.Analyze the mining operation's environmental impact assessment. \n 2.Survey the area for potential flora and fauna disruption. \n 3.Model the potential changes in local ecosystems. \n "
+  },
+  {
+    "Task": "Analyzing water flow direction.",
+    "SubTasks": "1.Select DEM layer, use Flow Direction tool to determine water flow direction. \n 2.Visualize water flow paths and inspect for any impediments. \n "
+  },
+  {
+    "Task": "Urban expansion monitoring",
+    "SubTasks": "1.Gather high-resolution satellite images of the urban area. \n 2.Digitize the urban features from the imagery. \n 3.Compare urban extents from different years. \n 4.Analyze the rate of urban expansion. \n 5.Predict future urban expansion using spatial analysis. \n "
+  },
+  {
+    "Task": "Investigate the effects of pollution on aquatic ecosystems.",
+    "SubTasks": "1.Set up monitoring stations for water quality. \n 2.Collect baseline water quality data. \n 3.Monitor pollution levels over time. \n 4.Analyze impact on aquatic species. \n 5.Evaluate effectiveness of pollution control measures. \n "
+  },
+  {
+    "Task": "Analyze the impact of climate change on agriculture",
+    "SubTasks": "1.Gather historical climate data and crop yield data. \n 2.Visualize crop yield changes over time. \n 3.Run simulations to predict future crop yields. \n 4.Identify areas most affected by climate change. \n 5.Develop strategies to adapt to changing climate. \n "
+  },
+  {
+    "Task": "Determine optimal locations for new parks.",
+    "SubTasks": "1.Gather data on population density. \n 2.Identify areas with low park access. \n 3.Assess cost and feasibility of potential park sites. \n "
+  },
+  {
+    "Task": "Urban Expansion Modeling",
+    "SubTasks": "1.Acquire historical urban land-use data. \n 2.Analyze urban growth patterns. \n 3.Create a predictive model for urban expansion. \n 4.Validate the model using recent data. \n 5.Predict future urban expansion scenarios. \n "
+  },
+  {
+    "Task": "Monitor wildlife habitats",
+    "SubTasks": "1.Survey endangered species in the area. \n 2.Track seasonal changes in habitat usage. \n 3.Assess the impact of human activities on wildlife. \n "
+  },
+  {
+    "Task": "Assess groundwater potential zones",
+    "SubTasks": "1.Analyze geospatial data for aquifers. \n 2.Overlay aquifer data with soil type maps. \n 3.Identify potential groundwater zones. \n "
+  },
+  {
+    "Task": "Evaluating water quality",
+    "SubTasks": "1.Collect water samples from various \n "
+  },
+  {
+    "Task": "Climate change impact assessment",
+    "SubTasks": "1.Collect climate data for various regions. \n 2.Analyze climate change patterns. \n 3.Predict future climate conditions and impacts. \n "
+  },
+  {
+    "Task": "Map agricultural land use",
+    "SubTasks": "1.Collect high-resolution satellite data of agricultural fields \n 2.Categorize land use based on crop types \n 3.Determine farm productivity levels \n 4.Analyze crop rotation patterns \n 5.Create the comprehensive agricultural land use map \n "
+  },
+  {
+    "Task": "Evaluating urban heat islands",
+    "SubTasks": "1.Select urban temperature layer, use Heat Island Analysis tool. \n 2.Identify areas with high heat island intensity. \n "
+  },
+  {
+    "Task": "Determine Watershed",
+    "SubTasks": "1.Use Watershed tool to delineate watersheds from DEM, name it 'Watershed'. \n 2.Use Stream tool to extract streams from DEM, name it 'Streams'. \n "
+  },
+  {
+    "Task": "Coastal erosion analysis",
+    "SubTasks": "1.Collect historical coastline data. \n 2.Collect current coastline data. \n 3.Determine areas experiencing coastal erosion. \n "
+  },
+  {
+    "Task": "Monitor air quality in urban areas.",
+    "SubTasks": "1.Determine optimal locations for air quality monitoring stations. \n 2.Set up and calibrate monitoring equipment. \n 3.Collect data on air pollutants. \n 4.Analyze trends and report on air quality. \n "
+  },
+  {
+    "Task": "Evaluate the impact of deforestation on local ecosystems.",
+    "SubTasks": "1.Study historical deforestation patterns. \n 2.Assess current vegetation cover using satellite imagery. \n 3.Monitor wildlife populations and diversity. \n 4.Prepare a report outlining the ecological consequences. \n "
+  },
+  {
+    "Task": "Assess the impact of deforestation on local biodiversity.",
+    "SubTasks": "1.Gather historical land use data. \n 2.Identify areas of deforestation. \n 3.Map the distribution of key species. \n 4.Analyze the correlation between deforestation and biodiversity decline. \n 5.Prepare a report on the impact findings. \n "
+  },
+  {
+    "Task": "Coastal zone management",
+    "SubTasks": "1.Assess coastal landforms and human impacts. \n 2.Monitor coastal erosion and accretion. \n 3.Develop strategies for coastal resilience. \n "
+  },
+  {
+    "Task": "Monitoring deforestation in the Amazon rainforest",
+    "SubTasks": "1.Track changes in forest cover using Landsat time series. \n 2.Detect deforestation hotspots using change detection algorithms. \n 3.Quantify carbon emissions from deforestation. \n "
+  },
+  {
+    "Task": "Urbanization analysis",
+    "SubTasks": "1.Compare urban areas from satellite imagery. \n 2.Determine the rate of urban expansion. \n 3.Identify areas of new construction. \n "
+  },
+  {
+    "Task": "Analyze traffic patterns using GPS data.",
+    "SubTasks": "1.Collect GPS data from traffic sensors. \n 2.Filter GPS data for relevant traffic patterns. \n 3.Analyze traffic patterns to identify congestion. \n 4.Visualize traffic patterns on a map. \n "
+  },
+  {
+    "Task": "Analyze the impact of climate change on agricultural productivity.",
+    "SubTasks": "1.Select agricultural regions for analysis. \n 2.Gather historical climate data for the regions. \n 3.Map the agricultural productivity for the periods. \n 4.Identify correlations between climate and productivity. \n 5.Predict future productivity trends based on climate models. \n "
+  },
+  {
+    "Task": "Renewable energy site selection",
+    "SubTasks": "1.Identify suitable locations for wind turbine installation. \n 2.Analyze solar irradiance patterns for optimal solar panel placement. \n 3.Evaluate the environmental impact of renewable energy projects. \n "
+  },
+  {
+    "Task": "Evaluate the effectiveness of a reforestation project.",
+    "SubTasks": "1.Count the number of surviving trees. \n 2.Measure the growth rate of trees. \n 3.Assess the impact on local wildlife. \n "
+  },
+  {
+    "Task": "Detect and map forest fires using thermal satellite imagery.",
+    "SubTasks": "1.Remove all pixels located outside of forest areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking. \n 2.Identify and map areas with increased thermal anomalies indicating forest fires. \n 3.Classify and map the extent of forest fires. \n "
+  },
+  {
+    "Task": "Extract the Region of Interest (ROI) from LIDAR data and perform preprocessing.",
+    "SubTasks": "1.Identify the urban areas as the region of interest. \n 2.Convert the regions of interest (ROI) into a digital elevation model. \n "
+  },
+  {
+    "Task": "Detecting illegal mining activities using satellite imagery",
+    "SubTasks": "1.Collect satellite images of suspected mining areas. \n 2.Identify mining-related features and activities. \n 3.Analyze the scale and impact of illegal mining operations. \n "
+  },
+  {
+    "Task": "Detect and map illegal logging using optical satellite imagery.",
+    "SubTasks": "1.Remove all pixels located outside of logging areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking. \n 2.Calculate the difference in NDVI between two consecutive months. \n 3.Classify and map illegal logging areas. \n "
+  },
+  {
+    "Task": "Analyzing the effects of lunar dust on satellite imagery",
+    "SubTasks": "1.Identify areas on satellite imagery affected by lunar dust. \n 2.Classify the severity of lunar dust impact on image quality. \n 3.Develop a model to predict areas most susceptible to lunar dust interference. \n "
+  },
+  {
+    "Task": "Evaluate the effectiveness of a conservation program.",
+    "SubTasks": "1.Collect NDVI data for the conservation area before and after the program implementation. \n 2.Analyze the NDVI differences to evaluate the conservation program's impact. \n "
+  },
+  {
+    "Task": "Classify and map construction zones.",
+    "SubTasks": "1.Use the threshold in the raster calculator to identify construction zones and classify them. \n 2.Convert the classification results to vector format for output. \n "
+  },
+  {
+    "Task": "Monitor glacier retreat using satellite imagery.",
+    "SubTasks": "1.Collect satellite imagery of the glacier over multiple years. \n 2.Analyze the imagery to determine changes in glacier extent. \n 3.Map and report on the retreat of the glacier over time. \n "
+  },
+  {
+    "Task": "Extract the Region of Interest (ROI) from multispectral imagery and perform preprocessing.",
+    "SubTasks": "1.Extract the rural area with uniform lighting as the region of interest. \n 2.Convert the regions of interest (ROI) into image of atmospheric apparent reflectance. \n "
+  },
+  {
+    "Task": "Extract the Region of Interest (ROI) from aerial photography and perform preprocessing.",
+    "SubTasks": "1.Extract the coastline area with uniform lighting as the region of interest. \n 2.Convert the regions of interest (ROI) into image of atmospheric apparent reflectance. \n "
+  },
+  {
+    "Task": "Analyze urban expansion patterns.",
+    "SubTasks": "1.Compile historical satellite data to track urban development over time. \n 2.Use GIS software to overlay current and historical maps to identify expansion. \n 3.Map out the urban growth boundaries and compare against population growth statistics. \n "
+  },
+  {
+    "Task": "Assessing the effects of lunar dust on satellite imaging",
+    "SubTasks": "1.Identify the regions affected by lunar dust. \n 2.Analyze the impact of lunar dust on image clarity. \n 3.Develop methods to mitigate lunar dust effects on satellite imagery. \n "
+  },
+  {
+    "Task": "Monitor and report illegal logging activities.",
+    "SubTasks": "1.Collect satellite images of suspected logging areas. \n 2.Analyze imagery to detect illegal logging activities. \n 3.Report findings to relevant authorities. \n "
+  },
+  {
+    "Task": "Identify and map water bodies.",
+    "SubTasks": "1.Collect satellite images of areas with potential water bodies. \n 2.Analyze images to identify and classify water bodies. \n 3.Map water bodies and export to vector format. \n "
+  },
+  {
+    "Task": "Detect and map illegal mining activities using satellite imagery.",
+    "SubTasks": "1.Filter out pixels with excessive cloud cover or radiance defects. \n 2.Analyze changes in land cover associated with mining activities. \n 3.Classify and map illegal mining areas. \n "
+  },
+  {
+    "Task": "Monitor coastal erosion using satellite imagery.",
+    "SubTasks": "1.Identify and remove pixels with excessive cloud cover or radiance defects. \n 2.Analyze changes in coastal line between consecutive years. \n 3.Classify and map coastal erosion areas. \n "
+  },
+  {
+    "Task": "Monitor wetland changes over time",
+    "SubTasks": "1.Gather historical satellite imagery to track wetland extent. \n 2.Use GIS tools to calculate changes in wetland area over a specified period. \n "
+  },
+  {
+    "Task": "Evaluate the effectiveness of reforestation efforts",
+    "SubTasks": "1.Collect data on reforestation projects to assess the success of planting initiatives. \n 2.Use GIS to track the growth and survival of newly planted trees. \n "
+  },
+  {
+    "Task": "Monitor the spread of invasive species in a protected area.",
+    "SubTasks": "1.Gather data on the distribution of invasive species in the area. \n 2.Analyze the data to identify trends in the spread of the species. \n 3.Develop a plan to control the spread of the invasive species. \n "
+  },
+  {
+    "Task": "Monitor deforestation in a tropical rainforest using time-series satellite data.",
+    "SubTasks": "1.Acquire and preprocess time-series satellite data for the study area. \n 2.Identify areas with significant vegetation change using change detection algorithms. \n 3.Analyze the relationship between deforestation and local socio-economic factors. \n "
+  },
+  {
+    "Task": "Remove all pixels located outside of coastal areas or with 'radiance defects' (such as saturation, excessive cloud cover, etc.) through masking.",
+    "SubTasks": "1.Merge the masks used to eliminate pixels outside of coastal areas, those with excessive saturation, and those with excessive cloud cover. \n 2.Apply masking to the study area. \n "
+  },
+  {
+    "Task": "Assess the water quality of a local river system.",
+    "SubTasks": "1.Collect water samples from various points in the river system. \n 2.Analyze water samples for pollutants and contaminants. \n 3.Map the distribution of pollutants within the river system. \n 4.Determine sources of pollution and suggest mitigation strategies. \n "
+  },
+  {
+    "Task": "Assess the impact of climate change on coastal erosion.",
+    "SubTasks": "1.Gather historical coastal erosion data. \n 2.Analyze the rate of coastal erosion over time. \n 3.Model future coastal erosion scenarios based on climate change projections. \n 4.Develop strategies to mitigate coastal erosion impacts. \n "
+  },
+  {
+    "Task": "Improve the accuracy of crop yield predictions using remote sensing data.",
+    "SubTasks": "1.Collect multi-spectral imagery covering the agricultural regions. \n 2.Classify the imagery into different crop types and growth stages. \n 3.Develop a machine learning model to predict crop yields based on the classified data. \n "
+  },
+  {
+    "Task": "Assess agricultural land use changes",
+    "SubTasks": "1.Use satellite data to monitor changes in agricultural land. \n 2.Classify the data into different types of agricultural land use. \n "
+  },
+  {
+    "Task": "Identify and map flood-prone areas.",
+    "SubTasks": "1.Use the DEM to calculate areas below a certain elevation threshold. \n 2.Classify the identified areas as flood-prone. \n "
+  },
+  {
+    "Task": "Monitor the spread of invasive species in a national park.",
+    "SubTasks": "1.Review records of invasive species sightings. \n 2.Map the known distribution of invasive species. \n 3.Develop a monitoring plan to track new sightings. \n 4.Collaborate with park officials on containment strategies. \n "
+  },
+  {
+    "Task": "Weather data exploratory analysis",
+    "SubTasks": "1. Use Histogram tool to explore the distribution characteristics of sample data \n2. Use Trend Analysis tool to analyze if there is a trend in the sample data"
+  }
+]

@@ -65,7 +65,7 @@ def Caculate_GPT_Score_Tool(ref_texts: str, cand_texts: str, key: str, model="gp
     score = []
     for subtask1, subtask2 in zip(case_subtasks, phi_subtasks):
         try:
-            result = calculate_similarity(subtask1, subtask2, key, model)
+            result = calculate_similarity(subtask1.lower(), subtask2.lower(), key, model)
             score.append(float(result))
             print(f"GPT-4 Response:\n{result}\n")  # 确认 GPT-4 生成的文本结构
         except:

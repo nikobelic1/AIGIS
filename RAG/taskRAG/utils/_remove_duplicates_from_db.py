@@ -9,7 +9,7 @@ from tqdm import tqdm
 
 # 连接到Milvus
 print("🔗 连接到Milvus...")
-connections.connect(host='localhost', port='19530')
+connections.connect(host='10.195.196.211', port='19530')
 db.using_database('taskRAG')
 
 collection = Collection('taskRAG_collection')

@@ -6,7 +6,6 @@ import json
 import logging
 import gc
 import re
-import difflib
 from typing import Dict, List, Optional, Literal
 from datetime import datetime
 
@@ -17,7 +16,7 @@ from langgraph.graph import StateGraph, END
 from typing_extensions import TypedDict
 
 from config import MODEL_CONFIG, TOOL_SELECTION_CONFIG, PROMPTS
-from rag import get_tool_examples
+from rag import get_tool_examples, get_tool_examples_by_name
 
 logging.basicConfig(
     level=logging.INFO,
@@ -35,13 +34,14 @@ class ToolSelectionState(TypedDict):
     subtask: str                       # 输入子任务
     rag_examples: str                  # RAG 检索到的参考示例
     generated_tool: str                # 当前生成的工具名
-    tool_description: str              # 工具描述（从 RAG 结果或工具列表获取）
-    d_scores: Dict[str, float]         # {"d1": x, "d2": x, "d3": x}
-    s_match: float                     # (d1+d2+d3)/3
-    s_valid: int                       # 0 或 1
-    passed: bool                       # (s_match>=0.8) AND (s_valid==1)
+    tool_description: str              # 当前工具的描述（用于适配性评估）
+    s_valid: int                       # 0 或 1，工具名是否在 RAG 知识库中存在
+    s_match: float                     # 适配性评分 (0~1)
+    passed: bool                       # s_valid==1 AND s_match>=threshold
     feedback: str                      # 评估失败时的反馈指令
     iteration: int                     # 当前迭代次数
+    best_tool: Optional[str]           # 迭代过程中评分最高的工具名
+    best_score: float                  # 迭代过程中的最高适配性评分
     final_tool: Optional[str]          # 最终输出工具名
 
 
@@ -59,17 +59,27 @@ class LocalModelManager:
         device = MODEL_CONFIG["device"]
         dtype = getattr(torch, MODEL_CONFIG["torch_dtype"])
 
+        # 统一 device 为 "cuda:N" 字符串格式
+        device_str = f"cuda:{device}" if isinstance(device, int) else str(device)
+        device_idx = int(device_str.split(":")[-1])
+
+        torch.cuda.set_device(device_idx)
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_path, padding_side="left", trust_remote_code=True
         )
         base_model = AutoModelForCausalLM.from_pretrained(
             model_path,
-            device_map={"": device},
+            device_map={"": device_str},
             torch_dtype=dtype,
             trust_remote_code=True,
+            low_cpu_mem_usage=True,
         )
         set_seed(2024)
-        self.model = PeftModel.from_pretrained(base_model, lora_path)
+        # 必须显式传 torch_device，否则 PEFT 内部 infer_device() 返回 "cuda"
+        # 在 safetensors Rust 层会被解析为 cuda:0 而非当前设备
+        self.model = PeftModel.from_pretrained(
+            base_model, lora_path, torch_device=device_str
+        )
         self.model.eval()
         logger.info("✅ 模型加载完成")
 
@@ -101,29 +111,28 @@ class LocalModelManager:
         return generated
 
 
-# ==================== QGIS 工具列表加载 ====================
-def _load_qgis_tools() -> tuple:
-    path = TOOL_SELECTION_CONFIG["qgis_tools_path"]
+# ==================== 工具列表加载 ====================
+def _load_rag_tools() -> tuple:
+    """从 RAG 知识库加载工具名和描述，去重后作为验证源和 feedback 描述来源。"""
+    path = "/home/wzy/大论文实验补齐/RAG/toolRAG/data/toolCorpus_with_content.json"
     with open(path, "r", encoding="utf-8") as f:
-        tools = json.load(f)
-    names = {t["displayName"] for t in tools}
-    data = {
-        t["displayName"]: {
-            "shortDescription": t.get("shortDescription", ""),
-            "group": t.get("group", ""),
-        }
-        for t in tools
-    }
-    return names, data
+        corpus = json.load(f)
+
+    names = set()
+    names_lower = {}
+    data = {}
+    for item in corpus:
+        name = item["Tool"]
+        desc = item.get("Tool_description", "")
+        if name not in names:
+            names.add(name)
+            names_lower[name.lower()] = name
+            data[name] = {"shortDescription": desc}
+    return names, names_lower, data
 
 
-QGIS_TOOL_NAMES, QGIS_TOOL_DATA = _load_qgis_tools()
-logger.info(f"✅ 加载 QGIS 工具列表，共 {len(QGIS_TOOL_NAMES)} 个工具")
-
-
-# ==================== 模糊匹配候选工具 ====================
-def _fuzzy_candidates(tool_name: str, n: int = 3) -> List[str]:
-    return difflib.get_close_matches(tool_name, QGIS_TOOL_NAMES, n=n, cutoff=0.3)
+RAG_TOOL_NAMES, RAG_TOOL_NAMES_LOWER, RAG_TOOL_DATA = _load_rag_tools()
+logger.info(f"✅ 加载 RAG 知识库工具列表，共 {len(RAG_TOOL_NAMES)} 个唯一工具名")
 
 
 # ==================== JSON 解析工具函数 ====================
@@ -191,104 +200,115 @@ def _parse_json_tool(generated_text: str) -> str:
     return generated_text
 
 
-def _parse_json_scores(generated_text: str) -> Dict[str, float]:
-    """从模型输出中提取 D1/D2/D3 评分，解析失败返回全 0。"""
+def _parse_json_score(generated_text: str) -> float:
+    """从模型输出中提取适配性评分。"""
     for suffix in ["<|eot_id|>", "[/INST]", "```", "<|end|>", "<|endoftext|>"]:
         if suffix in generated_text:
             generated_text = generated_text.split(suffix)[0]
-
     if "{" in generated_text and "}" in generated_text:
         start = generated_text.find("{")
         end = generated_text.rfind("}") + 1
-        json_str = generated_text[start:end]
         try:
-            parsed = json.loads(json_str)
-            d1 = float(parsed.get("D1", parsed.get("d1", 0.0)))
-            d2 = float(parsed.get("D2", parsed.get("d2", 0.0)))
-            d3 = float(parsed.get("D3", parsed.get("d3", 0.0)))
-            # 归一化到 [0, 1]
-            d1 = max(0.0, min(1.0, d1))
-            d2 = max(0.0, min(1.0, d2))
-            d3 = max(0.0, min(1.0, d3))
-            return {"d1": d1, "d2": d2, "d3": d3}
-        except Exception as e:
-            logger.warning(f"⚠️ 评分 JSON 解析失败: {e}")
-
-    return {"d1": 0.0, "d2": 0.0, "d3": 0.0}
+            parsed = json.loads(generated_text[start:end])
+            score = float(parsed.get("D1", parsed.get("d1", 0.0)))
+            return max(0.0, min(1.0, score))
+        except Exception:
+            pass
+    return 0.0
 
 
 # ==================== Feedback 生成 ====================
+def _detect_data_type_mismatch(subtask: str, tool: str) -> str:
+    """检测工具与 subtask 的数据类型（栅格/矢量）是否不匹配。"""
+    tool_lower = tool.lower()
+    subtask_lower = subtask.lower()
+
+    # 纯矢量工具（绝不能处理栅格）
+    vector_only_tools = {
+        "dissolve", "buffer", "union", "intersection", "clip",
+        "fix geometries", "select by expression", "extract by expression",
+        "field calculator", "reverse line direction", "split lines",
+        "concave hull", "boundary", "export to spreadsheet",
+        "join attributes by nearest",
+    }
+    # 纯栅格工具
+    raster_only_tools = {
+        "raster calculator", "slope", "aspect", "hillshade",
+        "proximity (raster distance)", "fill nodata",
+        "rasterize", "polygonize", "align rasters",
+        "clip raster by mask layer", "dtm filter",
+    }
+
+    mentions_raster = "raster" in subtask_lower
+    is_raster_tool = tool_lower in raster_only_tools
+    is_vector_tool = tool_lower in vector_only_tools
+
+    if mentions_raster and is_vector_tool:
+        return (
+            f"FATAL DATA TYPE MISMATCH: Subtask mentions 'raster' but you selected '{tool}', "
+            f"which is a vector-only tool that CANNOT process raster data. "
+            f"You MUST select a raster tool (e.g. Raster calculator, Proximity, Fill NoData) instead."
+        )
+    if not mentions_raster and is_raster_tool and ("vector" in subtask_lower or "polygon" in subtask_lower):
+        return (
+            f"DATA TYPE MISMATCH: Subtask mentions vector/polygon data but you selected '{tool}', "
+            f"which is a raster-only tool. Select a vector tool instead."
+        )
+    return ""
+
+
 def _build_feedback(
     subtask: str,
     generated_tool: str,
-    d_scores: Dict[str, float],
     s_valid: int,
+    s_match: float,
+    rag_examples: str = "",
 ) -> str:
-    """
-    根据失败原因生成针对性反馈指令。
-    多条失败原因合并为一条 feedback。
-    """
-    parts = []
-
-    if s_valid == 0:
-        candidates = _fuzzy_candidates(generated_tool)
-        if candidates:
-            candidate_lines = "\n".join(
-                f"  - \"{c}\" [{QGIS_TOOL_DATA[c]['group']}]: {QGIS_TOOL_DATA[c]['shortDescription']}"
-                for c in candidates
-            )
-            parts.append(
-                f"The tool name '{generated_tool}' does not exist in the QGIS tool list. "
-                f"Please select from these similar valid tools:\n{candidate_lines}"
-            )
-        else:
-            parts.append(
-                f"The tool name '{generated_tool}' does not exist in the QGIS tool list. "
-                "Please generate a valid QGIS tool name."
-            )
-
+    """根据失败原因生成反馈：名称不存在 → 候选列表，适配性低 → 功能缺口分析。"""
     threshold = TOOL_SELECTION_CONFIG["s_match_threshold"]
 
-    if d_scores.get("d1", 1.0) < threshold:
-        parts.append(
-            "D1 (function match) score is too low: the tool's function does not match "
-            f"the subtask requirement. The task needs a tool that can perform the specific "
-            "operation described. Please select a tool whose core function aligns with the task."
-        )
+    # --- 名称不存在：提供 RAG 候选 ---
+    if s_valid == 0:
+        candidates = []
+        seen = {generated_tool.lower()}
+        if rag_examples:
+            import re
+            rag_tools = re.findall(r'^Tool:\s*(.+?)\s*(?:\(Relevance|$)', rag_examples, re.MULTILINE)
+            for t in rag_tools:
+                t_lower = t.strip().lower()
+                if t_lower in RAG_TOOL_NAMES_LOWER and t_lower not in seen:
+                    candidates.append(RAG_TOOL_NAMES_LOWER[t_lower])
+                    seen.add(t_lower)
 
-    if d_scores.get("d2", 1.0) < threshold:
-        subtask_lower = subtask.lower()
-        if any(w in subtask_lower for w in ["raster", "dem", "tif", "grid", "elevation", "slope", "aspect"]):
-            data_type = "raster"
-        elif any(w in subtask_lower for w in ["vector", "polygon", "line", "point", "shapefile", "layer"]):
-            data_type = "vector"
+        if candidates:
+            candidate_lines = "\n".join(
+                f"  - \"{c}\": {RAG_TOOL_DATA[c]['shortDescription']}"
+                for c in candidates
+            )
+            return (
+                f"The tool name '{generated_tool}' does not exist in the RAG knowledge base. "
+                f"Please select from these valid tools:\n{candidate_lines}"
+            )
         else:
-            data_type = "raster/vector"
-        parts.append(
-            f"D2 (data type) score is too low: the tool does not support the correct data type. "
-            f"The current task involves {data_type} data. "
-            "Please select a tool that handles this data type."
+            return (
+                f"The tool name '{generated_tool}' does not exist in the RAG knowledge base. "
+                "Please generate a valid tool name."
+            )
+
+    # --- 名称存在但适配性低：功能缺口分析 ---
+    if s_match < threshold:
+        # 检查数据类型不匹配
+        type_mismatch_feedback = _detect_data_type_mismatch(subtask, generated_tool)
+        if type_mismatch_feedback:
+            return type_mismatch_feedback
+
+        return (
+            f"The selected tool '{generated_tool}' has low functional match (score: {s_match:.2f}).\n"
+            f"Task requirement: {subtask}\n"
+            f"Please select a different tool that better fulfills this requirement."
         )
 
-    if d_scores.get("d3", 1.0) < threshold:
-        subtask_lower = subtask.lower()
-        if any(w in subtask_lower for w in ["slope", "aspect", "hillshade", "dem", "elevation", "terrain"]):
-            scenario = "terrain analysis"
-        elif any(w in subtask_lower for w in ["network", "route", "path", "road", "shortest"]):
-            scenario = "network analysis"
-        elif any(w in subtask_lower for w in ["buffer", "clip", "intersect", "union", "overlay"]):
-            scenario = "spatial overlay/proximity analysis"
-        elif any(w in subtask_lower for w in ["query", "select", "filter", "attribute"]):
-            scenario = "spatial query"
-        else:
-            scenario = "GIS spatial analysis"
-        parts.append(
-            f"D3 (operation logic) score is too low: the tool is not appropriate for this scenario. "
-            f"The current task belongs to {scenario}. "
-            "Please select a tool specialized for this domain."
-        )
-
-    return " | ".join(parts) if parts else "The selected tool does not meet quality requirements. Please select a more appropriate QGIS tool."
+    return "The selected tool does not meet quality requirements. Please select a more appropriate tool."
 
 
 # ==================== Node 1: Tool Generator ====================
@@ -322,18 +342,17 @@ def tool_generator_node(state: ToolSelectionState, model_manager: LocalModelMana
     tool_name = _parse_json_tool(raw)
     logger.info(f"📝 生成工具: {tool_name}")
 
-    state["generated_tool"] = tool_name
-    state["iteration"] = state.get("iteration", 0) + 1
+    # 获取工具描述（用于适配性评估）
+    tool_lower = tool_name.lower()
+    if tool_lower in RAG_TOOL_NAMES_LOWER:
+        standard_name = RAG_TOOL_NAMES_LOWER[tool_lower]
+        tool_description = RAG_TOOL_DATA.get(standard_name, {}).get("shortDescription", "")
+    else:
+        tool_description = "No description available."
 
-    # 尝试从 RAG 结果中获取工具描述（用于评估）
-    tool_description = ""
-    examples_text = state["rag_examples"]
-    lines = examples_text.split("\n")
-    for i, line in enumerate(lines):
-        if line.startswith("Tool:") and tool_name in line and i + 1 < len(lines):
-            tool_description = lines[i + 1].replace("Description:", "").strip()
-            break
+    state["generated_tool"] = tool_name
     state["tool_description"] = tool_description
+    state["iteration"] = state.get("iteration", 0) + 1
 
     return state
 
@@ -345,44 +364,69 @@ def evaluator_node(state: ToolSelectionState, model_manager: LocalModelManager) 
 
     subtask = state["subtask"]
     tool = state["generated_tool"]
-    tool_description = state.get("tool_description", "No description available.")
+    threshold = TOOL_SELECTION_CONFIG["s_match_threshold"]
+    rag_examples = state.get("rag_examples", "")
 
-    # --- 阶段 1: 适配性评估（微调模型打分）---
-    eval_prompt = PROMPTS["evaluate_match"].format(
-        subtask=subtask,
-        tool=tool,
-        tool_description=tool_description,
-    )
-    raw_scores = model_manager.generate(eval_prompt, max_new_tokens=100)
-    d_scores = _parse_json_scores(raw_scores)
-    s_match = sum(d_scores.values()) / 3.0
-
-    logger.info(f"📊 D1={d_scores['d1']:.2f} D2={d_scores['d2']:.2f} D3={d_scores['d3']:.2f} S_match={s_match:.2f}")
-
-    # --- 阶段 2: 可用性验证（精确名称匹配）---
-    s_valid = 1 if tool in QGIS_TOOL_NAMES else 0
+    # --- 阶段 1: 名称验证 ---
+    s_valid = 1 if tool.lower() in RAG_TOOL_NAMES_LOWER else 0
     logger.info(f"{'✅' if s_valid else '❌'} S_valid={s_valid} (工具名: {tool})")
 
-    threshold = TOOL_SELECTION_CONFIG["s_match_threshold"]
-    passed = (s_match >= threshold) and (s_valid == 1)
+    s_match = 0.0
+
+    if s_valid == 0:
+        # 名称不存在：用工具名做 RAG 检索补充候选
+        extra = get_tool_examples_by_name(tool)
+        if extra:
+            merged = rag_examples
+            if merged:
+                merged = merged + "\n\n" + extra
+            else:
+                merged = extra
+            state["rag_examples"] = merged
+            rag_examples = merged
+            logger.info(f"🔍 基于工具名 RAG 检索，补充候选")
+        passed = False
+
+    else:
+        # 名称存在：评估适配性
+        tool_description = state.get("tool_description", "No description available.")
+        eval_prompt = PROMPTS["evaluate_match"].format(
+            subtask=subtask, tool=tool, tool_description=tool_description,
+        )
+        raw_scores = model_manager.generate(eval_prompt, max_new_tokens=100)
+        s_match = _parse_json_score(raw_scores)
+        logger.info(f"📊 S_match={s_match:.2f}")
+
+        passed = (s_match >= threshold)
+
     logger.info(f"{'✅ 评估通过' if passed else '❌ 评估未通过'}")
 
-    feedback = "" if passed else _build_feedback(subtask, tool, d_scores, s_valid)
+    feedback = "" if passed else _build_feedback(
+        subtask=subtask, generated_tool=tool,
+        s_valid=s_valid, s_match=s_match, rag_examples=rag_examples,
+    )
 
-    state["d_scores"] = d_scores
-    state["s_match"] = s_match
     state["s_valid"] = s_valid
+    state["s_match"] = s_match
     state["passed"] = passed
     state["feedback"] = feedback
+
+    # 跟踪评分最高的工具
+    best_score = state.get("best_score", 0.0)
+    if s_valid == 1 and s_match > best_score:
+        state["best_tool"] = tool
+        state["best_score"] = s_match
 
     return state
 
 
 # ==================== Node 3: Finalize ====================
 def finalize_node(state: ToolSelectionState) -> ToolSelectionState:
+    best_tool = state.get("best_tool") or state["generated_tool"]
+    best_score = state.get("best_score", 0.0)
     logger.info("=" * 70)
-    logger.info(f"✅ Finalize — tool: {state['generated_tool']}  iterations: {state['iteration']}")
-    state["final_tool"] = state["generated_tool"]
+    logger.info(f"✅ Finalize — best tool: {best_tool} (score: {best_score:.2f})  iterations: {state['iteration']}")
+    state["final_tool"] = best_tool
     return state
 
 
@@ -430,12 +474,13 @@ def run_single(subtask: str, model_manager: LocalModelManager) -> Dict:
         "rag_examples": "",
         "generated_tool": "",
         "tool_description": "",
-        "d_scores": {},
-        "s_match": 0.0,
         "s_valid": 0,
+        "s_match": 0.0,
         "passed": False,
         "feedback": "",
         "iteration": 0,
+        "best_tool": None,
+        "best_score": 0.0,
         "final_tool": None,
     }
 

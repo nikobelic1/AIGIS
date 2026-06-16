@@ -1,0 +1,260 @@
+[
+  {
+    "Subtask": "Rasterize road line vectors to binary raster",
+    "Tool": "Rasterize (vector to raster)",
+    "Tool_description": "The Rasterize tool in QGIS is used to convert vector data into raster format.",
+    "Parameters": {
+      "INPUT": [
+        "Please input road line vector layer path"
+      ],
+      "BURN": 1,
+      "UNITS": 1,
+      "WIDTH": 15,
+      "HEIGHT": 15,
+      "EXTENT": [
+        "Please input reference raster extent (from DEM or study area layer)"
+      ],
+      "DATA_TYPE": 0,
+      "OUTPUT": [
+        "Please input output road raster path"
+      ]
+    },
+    "Reason": "Converts road lines to binary raster (1=road, 0=background). BURN=1 assigns value 1 to cells intersecting road features. DATA_TYPE=0 (Byte) for binary 0/1. UNITS=1 (Georeferenced coordinates) means WIDTH/HEIGHT=15 is in meters. EXTENT must align with other raster layers for pixel-perfect overlay."
+  },
+  {
+    "Subtask": "Rasterize water body polygon vectors to binary raster",
+    "Tool": "Rasterize (vector to raster)",
+    "Tool_description": "The Rasterize tool in QGIS is used to convert vector data into raster format.",
+    "Parameters": {
+      "INPUT": [
+        "Please input water body polygon vector layer path"
+      ],
+      "BURN": 1,
+      "UNITS": 1,
+      "WIDTH": 15,
+      "HEIGHT": 15,
+      "EXTENT": [
+        "Please input reference raster extent"
+      ],
+      "DATA_TYPE": 0,
+      "OUTPUT": [
+        "Please input output water polygon raster path"
+      ]
+    },
+    "Reason": "Converts water polygons to binary raster. Must use same resolution and extent as road raster for aligned overlay in subsequent steps."
+  },
+  {
+    "Subtask": "Rasterize water body line vectors to binary raster",
+    "Tool": "Rasterize (vector to raster)",
+    "Tool_description": "The Rasterize tool in QGIS is used to convert vector data into raster format.",
+    "Parameters": {
+      "INPUT": [
+        "Please input water body line vector layer path"
+      ],
+      "BURN": 1,
+      "UNITS": 1,
+      "WIDTH": 15,
+      "HEIGHT": 15,
+      "EXTENT": [
+        "Please input reference raster extent"
+      ],
+      "DATA_TYPE": 0,
+      "OUTPUT": [
+        "Please input output water line raster path"
+      ]
+    },
+    "Reason": "Converts stream/river line vectors to binary raster. Stream networks as lines require separate rasterization from water body polygons (different geometry types). Same resolution/extent for alignment."
+  },
+  {
+    "Subtask": "Rasterize protected area polygons to binary raster",
+    "Tool": "Rasterize (vector to raster)",
+    "Tool_description": "The Rasterize tool in QGIS is used to convert vector data into raster format.",
+    "Parameters": {
+      "INPUT": [
+        "Please input protected area polygon vector layer path"
+      ],
+      "BURN": 1,
+      "UNITS": 1,
+      "WIDTH": 15,
+      "HEIGHT": 15,
+      "EXTENT": [
+        "Please input reference raster extent"
+      ],
+      "DATA_TYPE": 0,
+      "OUTPUT": [
+        "Please input output protected area raster path"
+      ]
+    },
+    "Reason": "Converts protected area polygons to binary raster (1=protected). This serves as exclusion mask in the final overlay step."
+  },
+  {
+    "Subtask": "Fill NoData areas in the road raster",
+    "Tool": "Fill NoData",
+    "Tool_description": "The 'Fill NoData' tool in QGIS is designed to fill the NoData areas in raster layers using interpolation from neighboring pixel values.",
+    "Parameters": {
+      "INPUT": [
+        "Please input road raster path"
+      ],
+      "DISTANCE": 10,
+      "OUTPUT": [
+        "Please input output filled road raster path"
+      ]
+    },
+    "Reason": "Fills NoData holes in road raster via inverse distance weighted interpolation. DISTANCE=10 pixels is the max search radius for valid values. Essential preprocessing before Proximity analysis."
+  },
+  {
+    "Subtask": "Fill NoData areas in the water polygon raster",
+    "Tool": "Fill NoData",
+    "Tool_description": "The 'Fill NoData' tool in QGIS is designed to fill the NoData areas in raster layers.",
+    "Parameters": {
+      "INPUT": [
+        "Please input water polygon raster path"
+      ],
+      "DISTANCE": 10,
+      "OUTPUT": [
+        "Please input output filled water polygon raster path"
+      ]
+    },
+    "Reason": "Fills NoData gaps in water polygon raster ensuring continuous coverage for Proximity distance computation."
+  },
+  {
+    "Subtask": "Fill NoData areas in the water line raster",
+    "Tool": "Fill NoData",
+    "Tool_description": "The 'Fill NoData' tool in QGIS is designed to fill the NoData areas in raster layers.",
+    "Parameters": {
+      "INPUT": [
+        "Please input water line raster path"
+      ],
+      "DISTANCE": 10,
+      "OUTPUT": [
+        "Please input output filled water line raster path"
+      ]
+    },
+    "Reason": "Fills NoData gaps in water line raster. Line features are thin (1 pixel wide after rasterization); filling ensures complete coverage for merge and proximity steps."
+  },
+  {
+    "Subtask": "Fill NoData areas in the protected area raster",
+    "Tool": "Fill NoData",
+    "Tool_description": "The 'Fill NoData' tool in QGIS is designed to fill the NoData areas in raster layers.",
+    "Parameters": {
+      "INPUT": [
+        "Please input protected area raster path"
+      ],
+      "DISTANCE": 10,
+      "OUTPUT": [
+        "Please input output filled protected area raster path"
+      ]
+    },
+    "Reason": "Fills NoData gaps in protected area mask. No gaps ensures the exclusion mask is complete — no cell incorrectly escapes protection."
+  },
+  {
+    "Subtask": "Merge water polygon and water line rasters into a unified water layer",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input filled water polygon raster path",
+        "Please input filled water line raster path"
+      ],
+      "EXPRESSION": "(\"water_polygon@1\" + \"water_line@1\") > 0",
+      "OUTPUT": [
+        "Please input output unified water raster path"
+      ]
+    },
+    "Reason": "Merges two binary water rasters. Addition yields 0, 1, or 2; threshold >0 produces clean binary output (1=water from either source)."
+  },
+  {
+    "Subtask": "Compute raster distance from each cell to the nearest road",
+    "Tool": "Proximity (raster distance)",
+    "Tool_description": "The Proximity (raster distance) tool in QGIS generates a raster map indicating the distance from each pixel to the nearest target pixel.",
+    "Parameters": {
+      "INPUT": [
+        "Please input filled road raster path"
+      ],
+      "VALUES": "1",
+      "UNITS": 0,
+      "OUTPUT": [
+        "Please input output road distance raster path"
+      ]
+    },
+    "Reason": "Computes Euclidean distance to nearest road pixel. VALUES='1' targets road cells. UNITS=0 (georeferenced coordinates) outputs distance in meters when using projected CRS."
+  },
+  {
+    "Subtask": "Compute raster distance from each cell to the nearest water body",
+    "Tool": "Proximity (raster distance)",
+    "Tool_description": "The Proximity (raster distance) tool in QGIS generates a raster map indicating the distance from each pixel to the nearest target pixel.",
+    "Parameters": {
+      "INPUT": [
+        "Please input unified water raster path"
+      ],
+      "VALUES": "1",
+      "UNITS": 0,
+      "OUTPUT": [
+        "Please input output water distance raster path"
+      ]
+    },
+    "Reason": "Computes Euclidean distance to nearest water cell. Same configuration as road proximity for consistency."
+  },
+  {
+    "Subtask": "Reclassify road distance raster by threshold",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input road distance raster path"
+      ],
+      "EXPRESSION": "100 * (\"road_dist@1\" <= 1000) + 50 * (\"road_dist@1\" > 1000) * (\"road_dist@1\" <= 2000) + 10 * (\"road_dist@1\" > 2000)",
+      "OUTPUT": [
+        "Please input output reclassified road suitability raster path"
+      ]
+    },
+    "Reason": "Reclassifies road proximity per the QGIS multi-criteria overlay tutorial: ≤1000m = 100 (optimal, close to roads for accessibility), 1000-2000m = 50 (moderate), >2000m = 10 (minimum, not zero — areas far from roads aren't excluded entirely). Multiplication of boolean terms (returns 0/1) with score weights implements piecewise scoring. Third term captures cells beyond 2000m."
+  },
+  {
+    "Subtask": "Reclassify water distance raster by threshold",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input water distance raster path"
+      ],
+      "EXPRESSION": "100 * (\"water_dist@1\" > 2000) + 50 * (\"water_dist@1\" > 1000) * (\"water_dist@1\" <= 2000) + 10 * (\"water_dist@1\" < 1000)",
+      "OUTPUT": [
+        "Please input output reclassified water suitability raster path"
+      ]
+    },
+    "Reason": "Reclassifies water proximity per the QGIS tutorial: >2000m = 100 (optimal, safe distance from water bodies), 1000-2000m = 50 (moderate), <1000m = 10 (minimum, flood-prone but not excluded entirely). Scoring is inverted compared to roads because proximity to water is a hazard, not an amenity. Multiplication of boolean terms with score weights implements the piecewise function."
+  },
+  {
+    "Subtask": "Perform weighted overlay of reclassified road and water rasters",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input reclassified road suitability raster path",
+        "Please input reclassified water suitability raster path"
+      ],
+      "EXPRESSION": "(\"road_reclass@1\" + \"water_reclass@1\") / 2",
+      "OUTPUT": [
+        "Please input output weighted overlay raster path"
+      ]
+    },
+    "Reason": "Equal-weight averaging of road and water suitability scores, per the QGIS tutorial: (roads + water) / 2. If roads were twice as important, the tutorial notes you would use (2*roads + water)/3 instead. Output range is 10-100 (10 = least suitable, 100 = most suitable)."
+  },
+  {
+    "Subtask": "Multiply overlay result by protected area mask",
+    "Tool": "Raster calculator",
+    "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers.",
+    "Parameters": {
+      "LAYERS": [
+        "Please input weighted overlay raster path",
+        "Please input filled protected area raster path"
+      ],
+      "EXPRESSION": "\"overlay@1\" * (\"protected@1\" != 1)",
+      "OUTPUT": [
+        "Please input output final suitability raster path"
+      ]
+    },
+    "Reason": "Applies protected area exclusion mask to the weighted overlay result. '\"protected@1\" != 1' returns 1 for non-protected cells and 0 for protected cells, per the QGIS tutorial. Multiplying zeroes out any suitability score within protected regions while preserving scores in non-protected areas."
+  }
+]

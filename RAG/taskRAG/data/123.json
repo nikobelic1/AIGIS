@@ -1,0 +1,72 @@
+[
+  {
+    "Task": "Screen suitable habitat patches for a rare fynbos plant in the Cape Peninsula. The habitat must satisfy: east-facing slopes (aspect 45°–135°) with gradient 15%–60%, annual rainfall > 1000 mm, located within rural areas and at least 250 m from villages, with each continuous patch covering ≥ 6000 m².",
+    "SubTasks": "1. Raster terrain and climate analysis: identify cells satisfying slope, aspect, and rainfall criteria \n 2. Raster to vector conversion \n 3. Buffer and exclude settlement-adjacent zones \n 4. Intersect suitable patches with pre-processed Rural land-use zone \n5. Calculate patch area \n6. Filter patches \n",
+    "Content": "Task: Screen suitable habitat patches for a rare fynbos plant. SubTasks: 1. Raster terrain and climate analysis: identify cells satisfying slope, aspect, and rainfall criteria \n 2. Raster to vector conversion \n 3. Buffer and exclude settlement-adjacent zones \n 4. Intersect suitable patches with pre-processed Rural land-use zone \n5. Calculate patch area \n6. Filter patches \n"
+  },
+  {
+    "Task": "Raster terrain and climate analysis: identify cells satisfying slope, aspect, and rainfall criteria.",
+    "SubTasks": "1. Compute slope from DEM \n 2. Extract cells with gradient between 15% and 60% \n 3. Compute aspect from DEM \n 4. Extract east-facing cells between 45 and 135 degrees \n 5. Reclassify rainfall raster to extract cells greater than 1000 mm \n 6. Combine the three binary rasters using AND logic \n",
+    "Content": "Task: Raster terrain and climate analysis. SubTasks: 1. Compute slope and extract 15%-60% 2. Compute aspect and extract 45-135 degrees 3. Reclassify rainfall >1000mm 4. Combine with AND logic"
+  },
+  {
+    "Task": "Identify suitable land for development using rasterization, distance decay analysis, and weighted overlay of vector constraints including proximity to roads, distance from water bodies, and protected area exclusion.",
+    "SubTasks": "1. Vector rasterization: convert constraint layers to binary rasters \n 2. Raster preprocessing: fill NoData and merge layers \n 3. Distance analysis: compute Euclidean distance to nearest features \n 4. Suitability reclassification and weighted overlay with constraint mask \n",
+    "Content": "Task: Land suitability analysis in Assam. SubTasks: 1. Vector rasterization 2. Raster preprocessing 3. Distance analysis 4. Suitability reclassification and weighted overlay. Roads: near preferred (1000m optimal / 2000m medium). Water: far preferred (2000m+ optimal / 1000m+ medium). Protected areas: fully excluded."
+  },
+  {
+    "Task": "Vector rasterization: convert roads, water bodies, and protected areas into binary rasters with the same extent and resolution as the boundary layer.",
+    "SubTasks": "1. Rasterize road line vectors to binary raster \n 2. Rasterize water body polygon vectors to binary raster \n 3. Rasterize water body line vectors to binary raster \n 4. Rasterize protected area polygons to binary raster \n",
+    "Content": "Task: Vector rasterization. SubTasks: 1. Rasterize road lines 2. Rasterize water polygons 3. Rasterize water lines 4. Rasterize protected area polygons"
+  },
+  {
+    "Task": "Raster preprocessing: fill NoData areas in constraint rasters and merge similar water body layers.",
+    "SubTasks": "1. Fill NoData areas in the road raster \n 2. Fill NoData areas in the water polygon raster \n 3. Fill NoData areas in the water line raster \n 4. Fill NoData areas in the protected area raster \n 5. Merge water polygon and water line rasters into a unified water layer \n",
+    "Content": "Task: Raster preprocessing. SubTasks: 1-4. Fill NoData in each constraint raster 5. Merge water polygon and water line rasters"
+  },
+  {
+    "Task": "Distance analysis: compute Euclidean distance from each cell to the nearest road and nearest water body based on preprocessed rasters.",
+    "SubTasks": "1. Compute raster distance from each cell to the nearest road \n 2. Compute raster distance from each cell to the nearest water body \n",
+    "Content": "Task: Distance analysis. SubTasks: 1. Road distance raster calculation 2. Water distance raster calculation"
+  },
+  {
+    "Task": "Perform distance analysis from each cell to nearest road and water body.",
+    "SubTasks": "1. Compute raster distance from each cell to the nearest road \n 2. Compute raster distance from each cell to the nearest water body \n",
+    "Content": "Task: Perform distance analysis. SubTasks: 1. Road distance 2. Water distance"
+  },
+  {
+    "Task": "Suitability reclassification and weighted overlay: reclassify distance rasters into suitability levels, apply weighted overlay, and multiply by protected area mask to produce the final suitability raster.",
+    "SubTasks": "1. Reclassify road distance raster into suitability levels by threshold \n 2. Reclassify water distance raster into suitability levels by threshold \n 3. Weighted average overlay of reclassified road and water rasters \n 4. Multiply the overlay result by the protected area binary raster to exclude restricted zones \n",
+    "Content": "Task: Suitability reclassification and weighted overlay. SubTasks: 1. Road distance reclassification 2. Water distance reclassification 3. Weighted overlay 4. Protected area exclusion"
+  },
+  {
+    "Task": "Commercial site suitability analysis using rasterization, distance decay analysis, and weighted overlay of proximity to roads, distance from competitors, and access to residential areas.",
+    "SubTasks": "1. Vector rasterization: convert constraint layers to binary rasters \n 2. Raster preprocessing: fill NoData \n 3. Distance analysis: compute Euclidean distance to nearest features \n 4. Suitability reclassification and weighted overlay \n",
+    "Content": "Task: Commercial site suitability analysis. SubTasks: 1. Vector rasterization 2. Raster preprocessing 3. Distance analysis 4. Suitability reclassification and weighted overlay. Roads: near (300m optimal / 800m medium). Competitors: far (1500m+ optimal / 800m+ medium). Residential: near (500m optimal / 1000m medium)"
+  },
+  {
+    "Task": "Landfill site suitability analysis using rasterization, distance decay analysis, and weighted overlay of proximity to roads, distance from water bodies, and distance from residential areas.",
+    "SubTasks": "1. Vector rasterization: convert constraint layers to binary rasters \n 2. Raster preprocessing: fill NoData and merge layers \n 3. Distance analysis: compute Euclidean distance to nearest features \n 4. Suitability reclassification and weighted overlay \n",
+    "Content": "Task: Landfill site suitability analysis. SubTasks: 1. Vector rasterization 2. Raster preprocessing 3. Distance analysis 4. Suitability reclassification and weighted overlay"
+  },
+  {
+    "Task": "Convert roads, water bodies, and protected areas into binary rasters with uniform extent and resolution",
+    "SubTasks": "1. Rasterize road line vectors to binary raster \n 2. Rasterize water body polygon vectors to binary raster \n 3. Rasterize water body line vectors to binary raster \n 4. Rasterize protected area polygons to binary raster \n",
+    "Content": "Task: Convert constraint layers to binary rasters. SubTasks: 1. Rasterize road lines 2. Rasterize water polygons 3. Rasterize water lines 4. Rasterize protected area polygons"
+  },
+  {
+    "Task": "Fill NoData areas and merge similar water body layers",
+    "SubTasks": "1. Fill NoData areas in the road raster \n 2. Fill NoData areas in the water polygon raster \n 3. Fill NoData areas in the water line raster \n 4. Fill NoData areas in the protected area raster \n 5. Merge water polygon and water line rasters into a unified water layer \n",
+    "Content": "Task: Fill NoData and merge water layers. SubTasks: 1-4. Fill NoData in each raster 5. Merge water layers"
+  },
+  {
+    "Task": "Compute Euclidean distance from each cell to nearest road and nearest water body",
+    "SubTasks": "1. Compute raster distance from each cell to the nearest road \n 2. Compute raster distance from each cell to the nearest water body \n",
+    "Content": "Task: Compute Euclidean distance to road and water. SubTasks: 1. Road distance 2. Water distance"
+  },
+  {
+    "Task": "Reclassify distance rasters by threshold, weighted overlay, then multiply by protected area mask",
+    "SubTasks": "1. Reclassify road distance raster into suitability levels by threshold \n 2. Reclassify water distance raster into suitability levels by threshold \n 3. Weighted average overlay of reclassified road and water rasters \n 4. Multiply the overlay result by the protected area binary raster to exclude restricted zones \n",
+    "Content": "Task: Reclassify distance rasters and weighted overlay with protected area mask. SubTasks: 1. Road distance reclassification 2. Water distance reclassification 3. Weighted overlay 4. Protected area exclusion"
+  }
+]

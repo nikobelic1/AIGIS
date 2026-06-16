@@ -1,0 +1,30 @@
+{
+  "original_task": "Given DEM file (DEM30.tif) and rainfall file (Rainfall30.tif) are already loaded, perform raster filtering to extract areas that satisfy ALL three conditions:1.The aspect is east-facing (between 45° and 135°).\n2.The slope is between 9° and 30°.\n3.The annual rainfall is greater than 1000 mm.",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Extract east-facing areas with a specified aspect range from DEM."
+    },
+    {
+      "id": 2,
+      "description": "Extract areas with a specified slope range from DEM."
+    },
+    {
+      "id": 3,
+      "description": "Extract areas with rainfall greater than 1000 mm from rainfall data."
+    },
+    {
+      "id": 4,
+      "description": "Perform intersection of three extracted areas."
+    }
+  ],
+  "level2_subtasks": {},
+  "decomposable_tasks": [],
+  "stats": {
+    "total_level1_tasks": 4,
+    "total_level2_flagged": 0,
+    "total_level2_steps": 0,
+    "rag_threshold": 0.65
+  },
+  "timestamp": "2026-06-05T16:27:02.980261"
+}

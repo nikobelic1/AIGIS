@@ -7,7 +7,7 @@ from tqdm import tqdm
 from sentence_transformers import SentenceTransformer, util
 import json
 
-model = SentenceTransformer('paraphrase-MiniLM-L6-v2')
+model = SentenceTransformer('paraphrase-MiniLM-L6-v2', device='cuda:5')
 
 def load_json(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
@@ -52,8 +52,8 @@ def Caculate_COSIN_Score_Tool(ref_texts: str, cand_texts: str):
 
     scores = []
     for i in range(min_length):
-        e1 = model.encode(gpt_4_texts[i], convert_to_tensor=True)
-        e2 = model.encode(mistral_texts[i], convert_to_tensor=True)
+        e1 = model.encode(gpt_4_texts[i].lower(), convert_to_tensor=True)
+        e2 = model.encode(mistral_texts[i].lower(), convert_to_tensor=True)
 
         total_similarity_1 += util.pytorch_cos_sim(e1, e2)
         scores.append(util.pytorch_cos_sim(e1, e2).tolist()[0][0])

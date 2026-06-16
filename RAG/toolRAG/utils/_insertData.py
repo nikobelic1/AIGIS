@@ -340,10 +340,10 @@ def read_json_file(file_path: str) -> Optional[List[Dict[str, Any]]]:
 if __name__ == "__main__":
     # 实例化插入管理器 - 使用toolRAG配置
     inserter = MilvusDataInserter(
-        milvus_uri="http://localhost:19530",
+        milvus_uri="http://10.195.196.211:19530",
         db_name="toolRAG",  # 改为toolRAG
         openai_base_url="https://yunwu.ai/v1",
-        openai_api_key="sk-wRkSoTxmFWoovIFyZHPxQOoqI1cYBTnVr6nUwHHRKXCWm4ZZ"
+        openai_api_key="sk-5ETFYf2Kqak97BwHEjfrcu4aj8LGQrovGmtaRGVn27AKuDsf"
     )
 
     # 指定你的数据文件路径

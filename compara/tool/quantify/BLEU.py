@@ -46,8 +46,8 @@ def Caculate_BLEU_Score_Tool(ref_texts: str, cand_texts: str):
     smoothie = SmoothingFunction().method4
     scores = []
     for i in range(len(ref_texts)):
-        reference = [word_tokenize(ref_texts[i]['Tool'])]  # 对参考文本进行分词
-        candidate = word_tokenize(cand_texts[i]['Tool'])  # 对第一个候选文本进行分词
+        reference = [word_tokenize(ref_texts[i]['Tool'].lower())]  # 对参考文本进行分词
+        candidate = word_tokenize(cand_texts[i]['Tool'].lower())  # 对第一个候选文本进行分词
         # 计算BLEU分数
         # 计算BLEU分数，仅使用unigram , 同时转化为百分比形式
         bleu_score = sentence_bleu(reference, candidate, weights=(1, 0, 0, 0),

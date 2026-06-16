@@ -23,7 +23,7 @@ os.chdir(work_dir)
 # 筛选朝东坡向 45-135 度的区域
 result = processing.run("native:rastercalc", {
     "LAYERS": "aspect.tif",
-    "EXPRESSION": "(\"aspect@1\" >= 45) AND (\"aspect@1\" <= 135)",
+    "EXPRESSION": '("aspect@1 >= 45) AND ("aspect@1" <= 135)',
     "OUTPUT": "aspect45_135.tif"
 })
 

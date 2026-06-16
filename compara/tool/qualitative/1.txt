@@ -1,0 +1,151 @@
+/bin/bash: /mnt/data/wzy/conda_envs/AIGIS/lib/libtinfo.so.6: no version information available (required by /bin/bash)
+================================================================================
+功能等价映射后的准确率对比
+================================================================================
+
+                                            EO           no-EO
+严格匹配                           124/354 = 35.0%   116/354 = 32.8%
+功能等价视为正确                       157/354 = 44.4%   149/354 = 42.1%
+提升                             +33 个           +33 个
+
+--- EO 因功能等价而新增的'正确' (33个) ---
+  [Densify by count] ↔ [Regular points]
+    任务: distribute a set of points with equal spacing along a city's main roads to perform traffic flow anal
+  [Union] ↔ [Merge]
+    任务: merge multiple layers of water body datasets to create a comprehensive water resource map for hydrol
+  [Raster calculator (virtual)] ↔ [Raster calculator]
+    任务: map the heat island effect in urban areas by calculating the difference between surface temperature 
+  [Intersection (multiple)] ↔ [Intersection]
+    任务: identify points where different public transportation lines intersect to plan efficient transit hubs
+  [Reclassify by table] ↔ [Reclassify by layer]
+    任务: use the 'reclassify by table' tool in qgis to change the land use classifications in a raster datase
+  [Buffer Vectors] ↔ [Buffer]
+    任务: create a safety zone buffer around schools to analyze areas where traffic calming measures might be 
+  [Polygonize] ↔ [Polygonize (raster to vector)]
+    任务: convert a raster dataset of land cover types into a vector polygon layer to analyze spatial relation
+  [Export to SpatiaLite] ↔ [Export layers to DXF]
+    任务: save a parcel mapping dataset to a suitable format for offline use by field surveyors.
+  [Merge vector layers] ↔ [Union]
+    任务: aggregate multiple datasets on forest cover changes over the years to create a unified dataset for e
+  [Random points in layer bounds] ↔ [Random points in extent]
+    任务: establish random point locations within an archaeological site for excavations.
+  [Random selection within subsets] ↔ [Random Selection]
+    任务: select a random set of 100 trees from each species type within a forestry management zone for a biod
+  [Raster calculator] ↔ [Raster calculator (virtual)]
+    任务: derive a new raster layer that represents the potential risk of soil erosion by combining slope, soi
+  [Select by expression] ↔ [Select by attribute]
+    任务: extract the list of all residential buildings that were constructed after the year 2000 in a specifi
+  [Clip raster by mask layer] ↔ [Clip raster by extent]
+    任务: create a detailed soil moisture analysis by clipping a large soil moisture dataset to the extent of 
+  [Select by expression] ↔ [Select by attribute]
+    任务: extract all industrial zones that are zoned for heavy manufacturing within a city's land use plan.
+  [Merge vector layers] ↔ [Union]
+    任务: aggregate datasets of historic and modern archaeological sites to create a unified layer for cultura
+  [Random points in polygons] ↔ [Random points in layer bounds]
+    任务: generate a set of random locations within urban areas for conducting a survey on air pollution level
+  [Export to SpatiaLite] ↔ [Export layers to DXF]
+    任务: export a hydrological network dataset for use in a mobile application designed to assess flood risks
+  [Grid (IDW with nearest neighbor searching)] ↔ [IDW interpolation]
+    任务: determine the spatial distribution of rainfall intensity based on precipitation measurements from va
+  [Export print layout as PDF] ↔ [Export atlas layout as PDF (single file)]
+    任务: create a pdf document that compiles maps and plans for a national park's visitor center, including t
+  [Grid (Inverse distance to a power)] ↔ [Grid (IDW with nearest neighbor searching)]
+    任务: interpolate air quality data from monitoring stations to generate a pollution risk map over an urban
+  [Grid (IDW with nearest neighbor searching)] ↔ [IDW interpolation]
+    任务: estimate noise pollution levels across a city based on decibel readings from strategically placed so
+  [Shortest path (point to layer)] ↔ [Shortest path (layer to point)]
+    任务: find the most efficient delivery route for a fleet of vehicles to reach multiple customer locations 
+  [TIN Mesh Creation] ↔ [TIN interpolation]
+    任务: model the surface of a ski resort to determine the optimal locations for ski runs and snow-making eq
+  [Ruggedness index] ↔ [Terrain Ruggedness Index (TRI)]
+    任务: identify areas with high terrain ruggedness that may be unsuitable for extensive urban development d
+  [Rasterize (vector to raster)] ↔ [Rasterize (overwrite with attribute)]
+    任务: transform a vector map of forest cover into a raster format to facilitate analysis of forest density
+  [Random points in extent] ↔ [Random points in polygons]
+    任务: select random locations in a park for planting trees to enhance biodiversity and urban greening init
+  [Fill NoData cells] ↔ [Fill NoData]
+    任务: fill nodata cells in a raster dataset using nearest neighbor interpolation in qgis.
+  [Shortest path (point to point)] ↔ [Shortest path (layer to point)]
+    任务: determine the most efficient route for emergency services to reach an incident site from their stati
+  [Grid (IDW with nearest neighbor searching)] ↔ [IDW interpolation]
+    任务: model sea surface temperature variations using buoy data scattered across an oceanic region.
+  [Shortest path (layer to point)] ↔ [Shortest path (point to layer)]
+    任务: determine the quickest evacuation route from various points of interest to a central evacuation poin
+  [Merge] ↔ [Union]
+    任务: combine layers of different soil types to create a single, coherent layer for use in agricultural pl
+  [Points along geometry] ↔ [Points along lines]
+    任务: place evenly spaced points along a pipeline to monitor for possible leaks or maintenance needs.
+
+--- no-EO 因功能等价而新增的'正确' (33个) ---
+  [Convex hull] ↔ [Concave Hull]
+    任务: determine the minimum area required to cover a set of protected wildlife areas to ensure effective c
+  [Densify by count] ↔ [Regular points]
+    任务: distribute a set of points with equal spacing along a city's main roads to perform traffic flow anal
+  [Union] ↔ [Merge]
+    任务: merge multiple layers of water body datasets to create a comprehensive water resource map for hydrol
+  [Raster calculator (virtual)] ↔ [Raster calculator]
+    任务: map the heat island effect in urban areas by calculating the difference between surface temperature 
+  [Intersection (multiple)] ↔ [Intersection]
+    任务: identify points where different public transportation lines intersect to plan efficient transit hubs
+  [Reclassify by table] ↔ [Reclassify by layer]
+    任务: use the 'reclassify by table' tool in qgis to change the land use classifications in a raster datase
+  [Buffer Vectors] ↔ [Buffer]
+    任务: create a safety zone buffer around schools to analyze areas where traffic calming measures might be 
+  [Polygonize] ↔ [Polygonize (raster to vector)]
+    任务: convert a raster dataset of land cover types into a vector polygon layer to analyze spatial relation
+  [Export to SpatiaLite] ↔ [Export layers to DXF]
+    任务: save a parcel mapping dataset to a suitable format for offline use by field surveyors.
+  [Merge vector layers] ↔ [Union]
+    任务: aggregate multiple datasets on forest cover changes over the years to create a unified dataset for e
+  [Random points in layer bounds] ↔ [Random points in extent]
+    任务: establish random point locations within an archaeological site for excavations.
+  [Random selection within subsets] ↔ [Random Selection]
+    任务: select a random set of 100 trees from each species type within a forestry management zone for a biod
+  [Raster calculator] ↔ [Raster calculator (virtual)]
+    任务: derive a new raster layer that represents the potential risk of soil erosion by combining slope, soi
+  [Select by expression] ↔ [Select by attribute]
+    任务: extract the list of all residential buildings that were constructed after the year 2000 in a specifi
+  [Clip raster by mask layer] ↔ [Clip raster by extent]
+    任务: create a detailed soil moisture analysis by clipping a large soil moisture dataset to the extent of 
+  [Select by expression] ↔ [Select by attribute]
+    任务: extract all industrial zones that are zoned for heavy manufacturing within a city's land use plan.
+  [Merge vector layers] ↔ [Union]
+    任务: aggregate datasets of historic and modern archaeological sites to create a unified layer for cultura
+  [Random points in polygons] ↔ [Random points in layer bounds]
+    任务: generate a set of random locations within urban areas for conducting a survey on air pollution level
+  [Grid (IDW with nearest neighbor searching)] ↔ [IDW interpolation]
+    任务: determine the spatial distribution of rainfall intensity based on precipitation measurements from va
+  [Export print layout as PDF] ↔ [Export atlas layout as PDF (single file)]
+    任务: create a pdf document that compiles maps and plans for a national park's visitor center, including t
+  [Grid (Inverse distance to a power)] ↔ [Grid (IDW with nearest neighbor searching)]
+    任务: interpolate air quality data from monitoring stations to generate a pollution risk map over an urban
+  [Grid (IDW with nearest neighbor searching)] ↔ [IDW interpolation]
+    任务: estimate noise pollution levels across a city based on decibel readings from strategically placed so
+  [Shortest path (point to layer)] ↔ [Shortest path (layer to point)]
+    任务: find the most efficient delivery route for a fleet of vehicles to reach multiple customer locations 
+  [TIN Mesh Creation] ↔ [TIN interpolation]
+    任务: model the surface of a ski resort to determine the optimal locations for ski runs and snow-making eq
+  [Ruggedness index] ↔ [Terrain Ruggedness Index (TRI)]
+    任务: identify areas with high terrain ruggedness that may be unsuitable for extensive urban development d
+  [Rasterize (vector to raster)] ↔ [Rastertize (overwrite with attribute)]
+    任务: transform a vector map of forest cover into a raster format to facilitate analysis of forest density
+  [Random points in extent] ↔ [Random points in polygons]
+    任务: select random locations in a park for planting trees to enhance biodiversity and urban greening init
+  [Fill NoData cells] ↔ [Fill NoData]
+    任务: fill nodata cells in a raster dataset using nearest neighbor interpolation in qgis.
+  [Shortest path (point to point)] ↔ [Shortest path (layer to point)]
+    任务: determine the most efficient route for emergency services to reach an incident site from their stati
+  [Grid (IDW with nearest neighbor searching)] ↔ [IDW interpolation]
+    任务: model sea surface temperature variations using buoy data scattered across an oceanic region.
+  [Shortest path (layer to point)] ↔ [Shortest path (point to layer)]
+    任务: determine the quickest evacuation route from various points of interest to a central evacuation poin
+  [Merge] ↔ [Union]
+    任务: combine layers of different soil types to create a single, coherent layer for use in agricultural pl
+  [Points along geometry] ↔ [Points along lines]
+    任务: place evenly spaced points along a pipeline to monitor for possible leaks or maintenance needs.
+
+================================================================================
+保守估算：仅合并名称近似/大小写差异（不含功能相似但不同的工具对）
+================================================================================
+保守映射后 EO:   134/354 = 37.9%  (+10)
+保守映射后 no-EO: 126/354 = 35.6%  (+10)

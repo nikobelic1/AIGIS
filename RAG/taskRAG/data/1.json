@@ -1,0 +1,7 @@
+ [ 
+  {
+    "Task": "Raster terrain and climate analysis: identify cells satisfying slope, aspect, and rainfall criteria.",
+    "SubTasks": "1. Compute slope from DEM \n 2. Extract cells with gradient between 15% and 60% \n 3. Compute aspect from DEM(IMPORTANT) \n 4. Extract east-facing cells between 45 and 135 degrees \n 5. Reclassify rainfall raster to extract cells greater than 1000 mm \n 6. Combine the three binary rasters using AND logic \n",
+    "Content": "Task: Raster terrain and climate analysis. SubTasks: 1. Compute slope and extract 15%-60% 2. Compute aspect and extract 45-135 degrees 3. Reclassify rainfall >1000mm 4. Combine with AND logic"
+  }
+ ]

@@ -1,0 +1,42 @@
+{
+  "original_task": "In the Cape Peninsula region of South Africa, suitable habitat patches are being screened for a rare fynbos plant. This species is constrained by three types of environmental factors: topography, climate, and spatial conditions. Topographically, it requires east-facing slopes (aspect 45°–135°) with a gradient of 15%–60%; climatically, it requires annual rainfall greater than 1000 mm; spatially, patches must be located within rural areas and at least 250 m away from the edge of a village, with each continuous suitable patch covering an area of no less than 6000 m².",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Identify east-facing aspect 45°–135°."
+    },
+    {
+      "id": 2,
+      "description": "Calculate the gradient of the identified slopes."
+    },
+    {
+      "id": 3,
+      "description": "Filter slopes with gradient 15%–60%."
+    },
+    {
+      "id": 4,
+      "description": "Overlay climate data to identify areas with annual rainfall greater than 1000 mm."
+    },
+    {
+      "id": 5,
+      "description": "Exclude areas within 250 m of the edge of a village."
+    },
+    {
+      "id": 6,
+      "description": "Identify continuous patches covering an area of at least 6000 m²."
+    },
+    {
+      "id": 7,
+      "description": "Merge the environmental factors to identify suitable habitat patches."
+    }
+  ],
+  "level2_subtasks": {},
+  "decomposable_tasks": [],
+  "stats": {
+    "total_level1_tasks": 7,
+    "total_level2_flagged": 0,
+    "total_level2_steps": 0,
+    "rag_threshold": 0.65
+  },
+  "timestamp": "2026-05-06T13:59:46.131964"
+}

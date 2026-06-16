@@ -1,0 +1,252 @@
+{
+  "original_task": "In the Assam region of India, identify suitable land for development based on three vector constraint factors: roads, water bodies, and protected regions. The analysis proceeds through rasterization, distance decay analysis, and suitability weighted overlay. Roads should be close to existing roads (within 1000 meters is optimal, within 2000 meters is moderate). Water bodies should be distant from water areas (beyond 2000 meters is optimal, beyond 1000 meters is moderate). Protected regions must be excluded entirely.",
+  "results": [
+    {
+      "id": 1,
+      "subtask": "Rasterize road line vectors to binary raster",
+      "tool": "Rasterize (vector to raster)",
+      "parameters": {
+        "INPUT": [
+          "Please input road line vector layer path"
+        ],
+        "BURN": 1,
+        "UNITS": 1,
+        "WIDTH": 15,
+        "HEIGHT": 15,
+        "EXTENT": [
+          "Please input reference raster extent (from DEM or study area layer)"
+        ],
+        "DATA_TYPE": 0,
+        "OUTPUT": [
+          "Please input output road raster path"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "subtask": "Rasterize water body polygon vectors to binary raster",
+      "tool": "Rasterize (vector to raster)",
+      "parameters": {
+        "INPUT": [
+          "Please input water body polygon vector layer path"
+        ],
+        "BURN": 1,
+        "UNITS": 1,
+        "WIDTH": 15,
+        "HEIGHT": 15,
+        "EXTENT": [
+          "Please input reference raster extent"
+        ],
+        "DATA_TYPE": 0,
+        "OUTPUT": [
+          "Please input output water polygon raster path"
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "subtask": "Rasterize water body line vectors to binary raster",
+      "tool": "Rasterize (vector to raster)",
+      "parameters": {
+        "INPUT": [
+          "Please input water body line vector layer path"
+        ],
+        "BURN": 1,
+        "UNITS": 1,
+        "WIDTH": 15,
+        "HEIGHT": 15,
+        "EXTENT": [
+          "Please input reference raster extent"
+        ],
+        "DATA_TYPE": 0,
+        "OUTPUT": [
+          "Please input output water line raster path"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "subtask": "Rasterize protected area polygons to binary raster",
+      "tool": "Rasterize (vector to raster)",
+      "parameters": {
+        "INPUT": [
+          "Please input protected area polygon vector layer path"
+        ],
+        "BURN": 1,
+        "UNITS": 1,
+        "WIDTH": 15,
+        "HEIGHT": 15,
+        "EXTENT": [
+          "Please input reference raster extent"
+        ],
+        "DATA_TYPE": 0,
+        "OUTPUT": [
+          "Please input output protected area raster path"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "subtask": "Fill NoData areas in the road raster",
+      "tool": "Fill NoData",
+      "parameters": {
+        "INPUT": [
+          "Please input road raster path"
+        ],
+        "DISTANCE": 10,
+        "OUTPUT": [
+          "Please input output filled road raster path"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "subtask": "Fill NoData areas in the water polygon raster",
+      "tool": "Fill NoData",
+      "parameters": {
+        "INPUT": [
+          "Please input water polygon raster path"
+        ],
+        "DISTANCE": 10,
+        "OUTPUT": [
+          "Please input output filled water polygon raster path"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "subtask": "Fill NoData areas in the water line raster",
+      "tool": "Fill NoData",
+      "parameters": {
+        "INPUT": [
+          "Please input water line raster path"
+        ],
+        "DISTANCE": 10,
+        "OUTPUT": [
+          "Please input output filled water line raster path"
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "subtask": "Fill NoData areas in the protected area raster",
+      "tool": "Fill NoData",
+      "parameters": {
+        "INPUT": [
+          "Please input protected area raster path"
+        ],
+        "DISTANCE": 10,
+        "OUTPUT": [
+          "Please input output filled protected area raster path"
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "subtask": "Merge water polygon and water line rasters into a unified water layer",
+      "tool": "Raster calculator",
+      "parameters": {
+        "LAYERS": [
+          "Please input filled water polygon raster path",
+          "Please input filled water line raster path"
+        ],
+        "EXPRESSION": "(\"water_polygon@1\" + \"water_line@1\") > 0",
+        "OUTPUT": [
+          "Please input output unified water raster path"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "subtask": "Compute raster distance from each cell to the nearest road",
+      "tool": "Proximity (raster distance)",
+      "parameters": {
+        "INPUT": [
+          "Please input filled road raster path"
+        ],
+        "VALUES": "1",
+        "UNITS": 0,
+        "OUTPUT": [
+          "Please input output road distance raster path"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "subtask": "Compute raster distance from each cell to the nearest water body",
+      "tool": "Proximity (raster distance)",
+      "parameters": {
+        "INPUT": [
+          "Please input unified water raster path"
+        ],
+        "VALUES": "1",
+        "UNITS": 0,
+        "OUTPUT": [
+          "Please input output water distance raster path"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "subtask": "Reclassify road distance raster by threshold",
+      "tool": "Raster calculator",
+      "parameters": {
+        "LAYERS": [
+          "Please input road distance raster path"
+        ],
+        "EXPRESSION": "100 * (\"road_dist@1\" <= 1000) + 50 * (\"road_dist@1\" > 1000) * (\"road_dist@1\" <= 2000) + 10 * (\"road_dist@1\" > 2000)",
+        "OUTPUT": [
+          "Please input output reclassified road suitability raster path"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "subtask": "Reclassify water distance raster by threshold",
+      "tool": "Raster calculator",
+      "parameters": {
+        "LAYERS": [
+          "Please input water distance raster path"
+        ],
+        "EXPRESSION": "100 * (\"water_dist@1\" > 2000) + 50 * (\"water_dist@1\" > 1000) * (\"water_dist@1\" <= 2000) + 10 * (\"water_dist@1\" < 1000)",
+        "OUTPUT": [
+          "Please input output reclassified water suitability raster path"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "subtask": "Perform weighted overlay of reclassified road and water rasters",
+      "tool": "Raster calculator",
+      "parameters": {
+        "LAYERS": [
+          "Please input reclassified road suitability raster path",
+          "Please input reclassified water suitability raster path"
+        ],
+        "EXPRESSION": "(\"road_reclass@1\" + \"water_reclass@1\") / 2",
+        "OUTPUT": [
+          "Please input output weighted overlay raster path"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "subtask": "Multiply overlay result by protected area mask",
+      "tool": "Raster calculator",
+      "parameters_解析错误": {
+        "parse_error": "Invalid JSON",
+        "raw_text": "{LAYERS\": [\"Please input weighted overlay raster path\", \"Please input filled protected area raster path\"], \"EXPRESSION\": \"\\\"overlay@1\\\" * (\\\"protected@1\\\"!= 1)\", \"OUTPUT\": [\"Please input output final "
+      },
+      "parameters": {
+      "LAYERS": [
+        "Please input weighted overlay raster path",
+        "Please input filled protected area raster path"
+      ],
+      "EXPRESSION": "\"overlay@1\" * (\"protected@1\" != 1)",
+      "OUTPUT": [
+        "Please input output final suitability raster path"
+      ]
+    }
+    }
+  ]
+}

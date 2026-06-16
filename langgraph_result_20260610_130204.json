@@ -1,0 +1,61 @@
+{
+  "original_task": "Habitat suitability screening for a rare fynbos plant species on the Cape Peninsula.\nThe species grows under specific cell-level terrain and climate conditions: east-facing\nslopes with aspect between 45 and 135 degrees, slope between 15 and 60 percent, and\nannual rainfall greater than 1000 millimeters.\n\nCells satisfying all three conditions are extracted as a raster, then converted to\nvector polygons representing contiguous suitable patches. These patches must meet\nadditional spatial constraints — at least 250 meters from any human settlement, and\na minimum area of 6000 square meters.",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Extract east-facing slopes with aspect between 45 and 135 degrees."
+    },
+    {
+      "id": 2,
+      "description": "Extract slopes with gradient between 15 and 60 percent."
+    },
+    {
+      "id": 3,
+      "description": "Extract areas with annual rainfall greater than 1000 millimeters."
+    },
+    {
+      "id": 4,
+      "description": "Combine extracted areas to identify contiguous suitable patches."
+    },
+    {
+      "id": 5,
+      "description": "Filter patches by minimum distance from human settlements."
+    },
+    {
+      "id": 6,
+      "description": "Filter patches by minimum area of 6000 square meters."
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Extract east-facing slopes with aspect between 45 and 135 degrees."
+      },
+      {
+        "id": 2,
+        "description": "Extract slopes with gradient between 15 and 60 percent."
+      },
+      {
+        "id": 3,
+        "description": "Extract areas with annual rainfall greater than 1000 millimeters."
+      }
+    ]
+  },
+  "decomposable_tasks": [
+    {
+      "task_id": "1",
+      "description": "Extract east-facing slopes with aspect between 45 and 135 degrees.",
+      "reason": "The retrieved example demonstrates multi-step decomposition.",
+      "rag_relevance": 0.85,
+      "rag_based": true
+    }
+  ],
+  "stats": {
+    "total_level1_tasks": 6,
+    "total_level2_flagged": 1,
+    "total_level2_steps": 3,
+    "rag_threshold": 0.65
+  },
+  "timestamp": "2026-06-10T13:02:04.067227"
+}

@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 class MilvusCollectionManager:
     """Milvus集合管理器，提供集合创建、管理等功能"""
 
-    def __init__(self, uri: str = "http://localhost:19530", db_name: str = "exampleRAG"):
+    def __init__(self, uri: str = "http://10.195.196.211:19530", db_name: str = "exampleRAG"):
         """
         初始化Milvus集合管理器
 
@@ -457,7 +457,7 @@ class MilvusCollectionManager:
             return None
 
 if __name__ == "__main__":
-    manager = MilvusCollectionManager(uri="http://localhost:19530", db_name="exampleRAG")
+    manager = MilvusCollectionManager(uri="http://10.195.196.211:19530", db_name="exampleRAG")
     if manager.connect():
         collection_name = "exampleRAG_collection"
         if manager.create_collection(collection_name=collection_name):

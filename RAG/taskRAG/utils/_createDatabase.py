@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 
 def create_milvus_database(
-        uri: str = "http://localhost:19530",
+        uri: str = "http://10.195.196.211:19530",
         db_name: str = "RAG",
         timeout: float = 30.0
 ) -> bool:
@@ -130,7 +130,7 @@ def create_milvus_database(
                 logger.warning(f"清理资源时出现警告: {e}")
 
 
-def list_databases_safely(uri: str = "http://localhost:19530") -> Optional[List[str]]:
+def list_databases_safely(uri: str = "http://10.195.196.211:19530") -> Optional[List[str]]:
     """
     安全地列出所有数据库
 
@@ -205,7 +205,7 @@ def delete_database_safely(uri: str, db_name: str) -> bool:
 # 主程序执行
 if __name__ == "__main__":
     # 配置参数
-    MILVUS_URI = "http://localhost:19530"
+    MILVUS_URI = "http://10.195.196.211:19530"
     DATABASE_NAME = "taskRAG"
 
     print("开始Milvus数据库操作...")

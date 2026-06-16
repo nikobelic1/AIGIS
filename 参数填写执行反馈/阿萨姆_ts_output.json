@@ -1,0 +1,122 @@
+[
+  {
+    "subtask": "Rasterize road line vectors to binary raster",
+    "final_tool": "Rasterize (vector to raster)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Rasterize water body polygon vectors to binary raster",
+    "final_tool": "Rasterize (vector to raster)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Rasterize water body line vectors to binary raster",
+    "final_tool": "Rasterize (vector to raster)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Rasterize protected area polygons to binary raster",
+    "final_tool": "Rasterize (vector to raster)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Fill NoData areas in the road raster",
+    "final_tool": "Fill NoData",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Fill NoData areas in the water polygon raster",
+    "final_tool": "Fill NoData",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Fill NoData areas in the water line raster",
+    "final_tool": "Fill NoData",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Fill NoData areas in the protected area raster",
+    "final_tool": "Fill NoData",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Merge water polygon and water line rasters into a unified water layer",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Compute raster distance from each cell to the nearest road",
+    "final_tool": "Proximity (raster distance)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Compute raster distance from each cell to the nearest water body",
+    "final_tool": "Proximity (raster distance)",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Reclassify road distance raster by threshold",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Reclassify water distance raster by threshold",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Perform weighted overlay of reclassified road and water rasters",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  },
+  {
+    "subtask": "Multiply overlay result by protected area mask",
+    "final_tool": "Raster calculator",
+    "iterations": 1,
+    "passed": true,
+    "s_match": 0.95,
+    "s_valid": 1
+  }
+]
