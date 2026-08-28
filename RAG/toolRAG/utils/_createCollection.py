@@ -323,21 +323,21 @@ class MilvusCollectionManager:
             )
             logger.info("添加整体内容稀疏向量索引")
 
-            # 密集向量索引
+            # 密集向量索引 — 小数据集用FLAT暴力搜索保证精度
             index_params.add_index(
                 field_name="Subtask_dense",
-                index_type="AUTOINDEX",
-                metric_type="COSINE"  # 使用余弦相似度
+                index_type="FLAT",
+                metric_type="COSINE"
             )
             index_params.add_index(
                 field_name="Tool_description_dense",
-                index_type="AUTOINDEX",
-                metric_type="COSINE"  # 使用余弦相似度
+                index_type="FLAT",
+                metric_type="COSINE"
             )
             index_params.add_index(
                 field_name="Content_dense",
-                index_type="AUTOINDEX",
-                metric_type="COSINE"  # 使用余弦相似度
+                index_type="FLAT",
+                metric_type="COSINE"
             )
             logger.info("添加密集向量索引")
 

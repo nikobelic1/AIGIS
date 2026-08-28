@@ -1,0 +1,13 @@
+{
+  "total_cases": 12,
+  "valid_cases": 11,
+  "error_cases": 1,
+  "key_recall": 0.9696969696969698,
+  "key_precision": 0.8171717171717172,
+  "key_f1_score": 0.87235803412274,
+  "expression_accuracy": 0.35,
+  "other_accuracy": 0.1318181818181818,
+  "overall_value_accuracy": 0.19,
+  "expression_cases": 4,
+  "other_cases": 11
+}

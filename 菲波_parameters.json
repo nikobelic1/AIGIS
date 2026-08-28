@@ -1,5 +1,5 @@
 {
-  "original_task": "In the Cape Peninsula region of South Africa, suitable habitat patches are being screened for a rare fynbos plant. This species is constrained by three types of environmental factors: topography, climate, and spatial conditions. Topographically, it requires east-facing slopes (aspect 45°–135°) with a gradient of 15%–60%; climatically, it requires annual rainfall greater than 1000 mm; spatially, patches must be located within rural areas and at least 250 m away from the edge of a village, with each continuous suitable patch covering an area of no less than 6000 m².",
+  "original_task": "In the Cape Peninsula region of South Africa, suitable habitat patches are being screened for a rare fynbos plant. This species is constrained by topographic, climatic, and spatial environmental factors. Topographically, the species requires east-facing slopes with aspect between 45° and 135° and slope gradients between 15% and 60%, derived from a digital elevation model. Climatically, annual rainfall must exceed 1000 mm. These terrain and climate criteria are combined to produce a binary suitability raster, which is subsequently converted to vector polygons for spatial analysis. Spatially, suitable patches must be located within rural land-use zones, and a 250-meter exclusion buffer must be applied around village edges to eliminate areas too close to settlements. Finally, each remaining continuous suitable patch must have an area of no less than 6000 m².",
   "results": [
     {
       "id": 1,
@@ -96,21 +96,21 @@
         "INPUT": [
           "Please input suitability raster path"
         ],
-        "FIELD": "suitable",
+        "FIELD": "UN",
         "OUTPUT": [
           "Please input output vector polygons path"
         ]
       }
     },
     {
-      "id": 8（工具选择错误，应该是"Fix geometries"）,
+      "id": 8,
       "subtask": "Extract polygons with suitable value equal to 1",
       "tool": "Polygonize (raster to vector)",
       "parameters": {
         "INPUT": [
           "Please input suitability raster path"
         ],
-        "FIELD": "suitable",
+        "FIELD": "UN",
         "OUTPUT": [
           "Please input output vector polygons path"
         ]

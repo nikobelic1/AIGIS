@@ -33,7 +33,7 @@
   },
   {
     "subtask": "Fill NoData areas in the road raster",
-    "final_tool": "Fill NoData",
+    "final_tool": "Fill NoData cells",
     "iterations": 1,
     "passed": true,
     "s_match": 0.95,
@@ -41,7 +41,7 @@
   },
   {
     "subtask": "Fill NoData areas in the water polygon raster",
-    "final_tool": "Fill NoData",
+    "final_tool": "Fill NoData cells",
     "iterations": 1,
     "passed": true,
     "s_match": 0.95,
@@ -49,7 +49,7 @@
   },
   {
     "subtask": "Fill NoData areas in the water line raster",
-    "final_tool": "Fill NoData",
+    "final_tool": "Fill NoData cells",
     "iterations": 1,
     "passed": true,
     "s_match": 0.95,
@@ -57,7 +57,7 @@
   },
   {
     "subtask": "Fill NoData areas in the protected area raster",
-    "final_tool": "Fill NoData",
+    "final_tool": "Fill NoData cells",
     "iterations": 1,
     "passed": true,
     "s_match": 0.95,

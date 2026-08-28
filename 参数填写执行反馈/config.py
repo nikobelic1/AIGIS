@@ -25,7 +25,7 @@ EMBEDDING_MODEL = "text-embedding-3-small"
 RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"
 RERANKER_DEVICE = "cuda:3"
 
-RAG_RECALL_LIMIT = 20
+RAG_RECALL_LIMIT = 5
 RAG_TOP_K = 1
 
 # ==================== Feedback Loop ====================

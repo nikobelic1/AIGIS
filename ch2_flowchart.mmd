@@ -1,0 +1,132 @@
+%% ============================================================
+%% 第二章 GIS复杂任务智能分解方法 - 执行流程图
+%% 形状约定：
+%%   [( )] 圆柱 = 数据库/语料库/中间产物
+%%   [   ] 方框 = 处理步骤
+%%   ([  ]) 椭圆/体育场形 = 输入/输出
+%%   {(  )} 六边形 = 判断/决策
+%% ============================================================
+
+flowchart TB
+    %% ==================== 样式定义 ====================
+    classDef inputStyle fill:#d4e8c2,stroke:#5a8a3c,stroke-width:2.5px
+    classDef outputStyle fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
+    classDef cylinderStyle fill:#b8d4e3,stroke:#4a7c9b
+    classDef rectStyle fill:#ececec,stroke:#555555
+    classDef modelStyle fill:#ffe0b2,stroke:#e67e22
+    classDef assessStyle fill:#e8daef,stroke:#8e44ad
+    classDef mergeStyle fill:#d6eaf8,stroke:#2471a3
+    classDef corpusStyle fill:#fff3cd,stroke:#d4a017
+    classDef sectionStyle fill:#f5f5f5,stroke:#999999,stroke-dasharray: 5 5
+
+    %% ==================== 图例 ====================
+    LEGEND_INPUT(["输入/输出（椭圆）"]):::inputStyle
+    LEGEND_RECT["处理步骤（方框）"]:::rectStyle
+    LEGEND_CYL[("库/集/产物（圆柱）")]:::cylinderStyle
+    LEGEND_DECISION{{"判断分支"}}:::assessStyle
+
+    %% ====================================================================
+    %% 第一部分：语料准备与知识增强（离线构建阶段）
+    %% 包含章节：2.1 语料生成 + 2.2.1 小模型微调 + 2.2.2 知识库构建
+    %% ====================================================================
+
+    subgraph OFFLINE [" "]
+        direction TB
+
+        %% ----- 2.1 语料生成 -----
+        src[("GIS教材<br/>+ QGIS文档")]:::cylinderStyle
+        manual["① 手工构建典型案例<br/>（39条，29条用于扩建<br/>10条作为测试集）"]:::rectStyle
+        gpt_gen["② GPT-4o多轮迭代生成<br/>（Few-shot提示词引导<br/>注入GIS领域知识）"]:::rectStyle
+        validate["③ 自动校验 + 人工抽检<br/>（剔除逻辑错误、内容不完整<br/>或重复度过高的样本）"]:::rectStyle
+        corpus[("GIS任务分解语料库<br/>（3538条结构化案例<br/>含Task + SubTasks字段）")]:::corpusStyle
+
+        src --> manual --> gpt_gen --> validate --> corpus
+
+        %% ----- 分支标签 -----
+        corpus -->|"分两路进行知识增强"| branch_point(( ))
+
+        %% ----- 2.2.1 微调路径 -----
+        format["④ 对话格式转换<br/>+ Tokenizer编码<br/>+ Label Masking"]:::rectStyle
+        lora["⑤ LoRA微调训练<br/>（Phi-3-Small-128K-Instruct<br/>r=16, α=32, 交叉熵损失<br/>bfloat16混合精度）"]:::modelStyle
+        ft_model[("微调后模型<br/>（Phi-3-Small-LoRA）")]:::modelStyle
+
+        branch_point -->|"路径A：参数化知识注入"| format
+        format --> lora --> ft_model
+
+        %% ----- 2.2.2 知识库构建路径 -----
+        embed["⑥ 文本向量化处理<br/>（OpenAI text-embedding-3-small<br/>输出1536维密集向量）"]:::rectStyle
+        schema["⑦ 数据库模式设计<br/>（Task/SubTasks/Content字段<br/>+ 密集向量索引<br/>+ 余弦相似度度量）"]:::rectStyle
+        vdb[("Milvus向量数据库<br/>（GIS任务分解知识库）")]:::cylinderStyle
+
+        branch_point -->|"路径B：非参数化知识存储"| embed
+        embed --> schema --> vdb
+    end
+
+    %% ====================================================================
+    %% 第二部分：GIS复杂任务层级分解推理（在线执行阶段）
+    %% 包含章节：2.2.2 知识检索 + 2.2.3 微调RAG协同 + 2.3 层级分解
+    %% ====================================================================
+
+    subgraph ONLINE [" "]
+        direction TB
+
+        %% ----- 输入 -----
+        input(["用户输入GIS复杂任务<br/>（具备三级层级结构<br/>需≥5个GIS工具协同完成）"]):::inputStyle
+
+        %% ----- 2.2.2 两阶段知识检索 -----
+        vectorize["⑧ 任务向量化编码<br/>（embedding-3-small → 1536维）"]:::rectStyle
+        dense_retrieve["⑨ 密集向量检索（第一阶段）<br/>（Task字段余弦相似度<br/>精确最近邻，Top-5候选）"]:::rectStyle
+        rerank["⑩ 跨编码器重排序（第二阶段）<br/>（BGE-reranker-v2-m3<br/>Content字段联合语义编码<br/>输出相关性得分 ∈ [0,1]）"]:::rectStyle
+        retrieved[("检索案例<br/>（Top-1最相关案例<br/>含任务描述+子任务序列）")]:::cylinderStyle
+
+        input --> vectorize --> dense_retrieve --> rerank --> retrieved
+
+        %% ----- 2.2.3 微调+RAG协同推理 -----
+        prompt_build["⑪ 提示词模板拼接<br/>（GIS任务描述 + 检索案例<br/>+ 子任务生成规范约束）"]:::rectStyle
+        collab_infer["⑫ 微调模型协同推理<br/>（微调内化领域知识 → 理解任务意图<br/>检索案例 → 提供场景参照<br/>→ 二者协同互补抑制幻觉）"]:::modelStyle
+
+        input -->|"原始任务描述"| prompt_build
+        retrieved -->|"检索案例注入"| prompt_build
+        prompt_build --> collab_infer
+
+        %% ----- 2.3 层级分解 - 一级分解 -----
+        l1_result[("一级分解结果<br/>（覆盖完整工作流的<br/>子任务阶段列表）")]:::corpusStyle
+        collab_infer --> l1_result
+
+        %% ----- 2.3 层级分解 - 粒度评估 -----
+        granularity{{"⑬ 子任务粒度评估<br/>检索相关性得分 s ≥ τ=0.60 ?<br/>→ 微调模型二分类判定<br/>（仅输出 YES / NO）"}}:::assessStyle
+        l1_result -->|"逐个子任务传入"| granularity
+
+        %% ----- YES分支：二级分解 -----
+        l2_decompose["⑭ 二级任务分解<br/>检索相关案例<br/>+ 一级分解结果作为上下文<br/>+ 二级分解专用提示词引导<br/>+ 微调模型推理"]:::modelStyle
+        l2_result[("二级细化子任务<br/>（可执行粒度的<br/>GIS操作单元）")]:::corpusStyle
+
+        granularity -->|"YES ：需继续分解"| l2_decompose
+        l2_decompose --> l2_result
+
+        %% ----- NO分支：直接保留 -----
+        keep[("直接保留当前子任务<br/>（已具备可执行粒度）")]:::corpusStyle
+        granularity -->|"NO ：粒度合适"| keep
+
+        %% ----- 汇总排列 -----
+        merge["⑮ 汇总所有子任务<br/>并按GIS工作流执行顺序排列"]:::mergeStyle
+        l2_result --> merge
+        keep --> merge
+
+        %% ----- 输出 -----
+        output(["GIS子任务序列<br/>（可直接映射到工具执行的<br/>可执行子任务单元列表）"]):::outputStyle
+        merge --> output
+    end
+
+    %% ====================================================================
+    %% 跨阶段连接：离线构建产物 → 在线推理使用
+    %% ====================================================================
+    ft_model -.->|"加载微调权重<br/>（2.2.3 协同）"| collab_infer
+    vdb -.->|"向量检索查询<br/>（2.2.2 检索）"| dense_retrieve
+
+    %% ==================== 阶段标注 ====================
+    OFFLINE_LABEL["【阶段一】语料准备与知识增强<br/>（离线一次性构建）<br/>对应章节 2.1 + 2.2.1 + 2.2.2"]:::sectionStyle
+    ONLINE_LABEL["【阶段二】GIS复杂任务层级分解推理<br/>（在线逐任务执行）<br/>对应章节 2.2.2 + 2.2.3 + 2.3"]:::sectionStyle
+
+    OFFLINE_LABEL ~~~ OFFLINE
+    ONLINE_LABEL ~~~ ONLINE

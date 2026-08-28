@@ -17,7 +17,7 @@
   },
   {
     "Subtask": "Distribute a set of points with equal spacing along a city's main roads to perform traffic flow analysis and planning.",
-    "Tool": "Regular points"
+    "Tool": "Densify by count"
   },
   {
     "Subtask": "Geocode a list of commercial properties for a real estate investment portfolio analysis.",
@@ -33,7 +33,7 @@
   },
   {
     "Subtask": "Select and extract only the parcels of land within a specific area to create a new layer for detailed property analysis.",
-    "Tool": "Clip"
+    "Tool": "Extract Selected Features"
   },
   {
     "Subtask": "Divide large-scale river networks into smaller segments for detailed hydrological analysis and flood modeling.",

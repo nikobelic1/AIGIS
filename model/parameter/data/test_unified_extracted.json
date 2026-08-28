@@ -11,7 +11,7 @@
         "Reason": "Expression filters areas with slope values between 9 and 30 degrees using logical AND operator. LAYERS specifies slope raster as input, output is a binary raster representing suitable areas meeting the slope criteria."
     },
     {
-        "Subtask": "Filter for areas with a slope facing east.",
+        "Subtask": "Filter for areas with a slope facing east（45°-135°）.",
         "Tool": "Raster calculator",
         "Tool_description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
         "Parameters": {

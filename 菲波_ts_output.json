@@ -57,7 +57,7 @@
   },
   {
     "subtask": "Extract polygons with suitable value equal to 1",
-    "final_tool": "Polygonize (raster to vector)",
+    "final_tool": "Extract by expression",
     "iterations": 1,
     "passed": true,
     "s_match": 0.95,

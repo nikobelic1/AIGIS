@@ -150,3 +150,12 @@
 2026-06-14 14:57:34,107 - INFO - 成功插入数: 13
 2026-06-14 14:57:34,107 - INFO - 失败文档数: 0
 2026-06-14 14:57:34,107 - INFO - 失败批次数: 0
+2026-06-22 18:24:05,506 - INFO - 正在初始化客户端连接...
+2026-06-22 18:24:05,537 - INFO - OpenAI客户端初始化成功
+2026-06-22 18:24:15,656 - ERROR - 客户端初始化失败: <MilvusException: (code=2, message=Fail connecting to server on 10.195.196.211:19530, illegal connection params or server unavailable)>
+2026-06-22 18:24:46,295 - INFO - 正在初始化客户端连接...
+2026-06-22 18:24:46,326 - INFO - OpenAI客户端初始化成功
+2026-06-22 18:24:56,448 - ERROR - 客户端初始化失败: <MilvusException: (code=2, message=Fail connecting to server on 10.195.196.211:19530, illegal connection params or server unavailable)>
+2026-06-22 18:26:25,790 - INFO - 正在初始化客户端连接...
+2026-06-22 18:26:25,821 - INFO - OpenAI客户端初始化成功
+2026-06-22 18:26:35,938 - ERROR - 客户端初始化失败: <MilvusException: (code=2, message=Fail connecting to server on 10.195.196.211:19530, illegal connection params or server unavailable)>

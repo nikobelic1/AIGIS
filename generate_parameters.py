@@ -126,7 +126,7 @@ def get_parameter_examples(subtask, tool_name, openai_client, milvus_client, rer
             data=[emb_text(subtask, openai_client)],
             anns_field="Subtask_dense",
             filter=f'Tool == "{tool_name}"',
-            limit=10,
+            limit=5,
             output_fields=["Subtask", "Tool", "Tool_description", "Parameters", "Reason"],
         )
 
@@ -188,44 +188,40 @@ def generate_parameters(subtask, tool_name, tool_params, examples, example_keys,
     else:
         tool_params_desc = "  (Tool parameter definitions not available — follow the reference example keys exactly)"
 
-    prompt = f"""Role: You are an expert GIS analyst. Fill in the parameter values for a QGIS tool to accomplish a specific subtask.
+    prompt = f"""Role: You are an expert GIS analyst. Fill in the parameter values for a QGIS tool to accomplish a specific subtask. Think carefully about each value — do NOT blindly copy the reference example.
 
-## 1. Tool Parameter Definitions
-The tool accepts these parameters. Each parameter's type and description tells you what kind of value it expects:
-{tool_params_desc}
-
-## 2. Task Context
+## 1. Task Context
 Overall Goal (provides thresholds, constraints, and domain knowledge):
 {original_task}
 
 Your Current Subtask (the specific operation you are parameterizing right now):
 {subtask}
 
-Use the Overall Goal to understand numeric thresholds and constraints. Use the Current Subtask to understand what this specific step needs to accomplish.
+## 2. Parameter Definitions
+These are the parameters this tool accepts. Your output MUST include ALL of these keys:
+{tool_params_desc}
 
 ## 3. Reference Example
-Study this example carefully. It shows the CORRECT parameter keys and structure for a similar subtask using the same tool:
+A similar subtask using the same tool, showing the expected key structure and value style:
 {examples_str}
 
-## 4. Step-by-Step Reasoning
-Think through these steps, then output ONLY the final JSON object:
+## 4. How to Reason About Each Parameter
+Before writing the JSON, think through these questions silently (do NOT output your thinking, only output the JSON):
 
-**Step A — Determine which parameter keys to output:**
-Look at the Reference Example. The keys it uses are the EXACT keys you must output. Do NOT add keys that aren't in the example, even if they appear in the Tool Parameter Definitions above. Do NOT omit any keys from the example.
+**For parameter key selection:** Which keys appear in the Reference Example? Are those keys sufficient for your subtask, or does your subtask require additional keys from the Parameter Definitions?
 
-**Step B — For each key, determine the value:**
-- **File path parameters** (types: source, sink, multilayer, rasterDestination): Write a descriptive placeholder like "Please input DEM raster layer path" that explains WHAT file is needed. Put ALL file paths inside square brackets [ ].
-- **Numeric parameters**: COPY the exact number from the Reference Example. Only change it if the Task Context EXPLICITLY assigns a different value to THIS specific parameter. Do NOT copy numbers from the Task Context into unrelated parameters.
-- **Expression parameters** (EXPRESSION, FORMULA): If the Reference Example's subtask matches your subtask, COPY the expression character-for-character. If your subtask requires different logic, construct the expression using thresholds from the Task Context, matching the expression STYLE of the example (field references like "band@1", logical operators like AND/OR).
-- **Enum/boolean parameters**: COPY the exact value from the Reference Example.
+**For file path parameters (source, sink, multilayer, rasterDestination):** What type of data does this subtask need? Write a descriptive placeholder like "Please input DEM raster layer path". Wrap file paths in square brackets [ ].
 
-**Step C — Self-check before output:**
-- Are ALL keys from the Reference Example present? If not, go back to Step B.
-- Did you add any extra keys not in the Reference Example? If yes, remove them.
-- Are all file paths inside square brackets [ ]?
+**For numeric parameters:** Does the Overall Goal explicitly assign a specific value to this parameter? If yes, use that value. If not, what value does the Reference Example use, and is it a reasonable default for your subtask? Do NOT blindly copy numbers — verify they make sense for your context.
+
+**For expression parameters (EXPRESSION, FORMULA):** What thresholds or logic does the Overall Goal describe? How do you translate that into QGIS expression syntax? Use double quotes for field names ("band@1"), UPPERCASE for logical operators (AND, OR, NOT). Study how the Reference Example writes expressions and follow the same style.
+
+**For enum/boolean parameters:** What does each option mean? Which option fits your subtask? Use the exact value as it appears in the Reference Example or Parameter Definitions.
+
+**Self-check:** Are you copying a value only because the example has it, or because it's the right value for THIS subtask? If the example's subtask is about landslide risk but yours is about solar potential, would the same parameter values still apply?
 
 ## 5. Output
-Output ONLY the valid JSON object (no explanations, no markdown):
+Output ONLY the valid JSON object (no explanations, no markdown, no thinking tags):
 {{"""
 
 
@@ -378,7 +374,7 @@ def main():
 
     tasks = [
         ("阿萨姆", "阿萨姆_flattened.json", "阿萨姆_ts_output.json"),
-        ("菲波", "菲波_flattened.json", "菲波_ts_output.json"),
+        # ("菲波", "菲波_flattened.json", "菲波_ts_output.json"),
     ]
     for name, flat, ts_out in tasks:
         process_task(name, flat, ts_out, tokenizer, model, openai_client, milvus_client, reranker, tool_map)
@@ -388,25 +384,43 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
-#  prompt = f"""Role: You are an expert GIS analyst. Generate parameter values for a QGIS tool based on the task description.
 
-# Original Task Context:
+# """Role: You are an expert GIS analyst. Fill in the parameter values for a QGIS tool to accomplish a specific subtask.
+
+# ## 1. Tool Parameter Definitions
+# The tool accepts these parameters. Each parameter's type and description tells you what kind of value it expects:
+# {tool_params_desc}
+
+# ## 2. Task Context
+# Overall Goal (provides thresholds, constraints, and domain knowledge):
 # {original_task}
 
-# Current Subtask: {subtask}
-# Selected Tool: {tool_name}
+# Your Current Subtask (the specific operation you are parameterizing right now):
+# {subtask}
 
-# Reference Example (output the SAME parameter keys in the SAME style):
+# Use the Overall Goal to understand numeric thresholds and constraints. Use the Current Subtask to understand what this specific step needs to accomplish.
+
+# ## 3. Reference Example
+# Study this example carefully. It shows the CORRECT parameter keys and structure for a similar subtask using the same tool:
 # {examples_str}
 
-# Instructions:
-# 1. Output EXACTLY the same parameter keys as the reference example — do NOT add or omit parameters
-# 2. For INPUT/OUTPUT: use placeholder text like "Please input DEM raster layer path" — describe WHAT file
-# 3. For EXPRESSION/FORMULA: construct accurate expressions using thresholds from the Original Task Context
-# 4. For numeric values: use values from the Original Task Context
-# 5. Match the reference example's JSON structure exactly (array format for paths, same value types)
-# 6. Output ONLY valid JSON with double quotes
+# ## 4. Step-by-Step Reasoning
+# Think through these steps, then output ONLY the final JSON object:
 
-# Output:
+# **Step A — Determine which parameter keys to output:**
+# Look at the Reference Example. The keys it uses are the EXACT keys you must output. Do NOT add keys that aren't in the example, even if they appear in the Tool Parameter Definitions above. Do NOT omit any keys from the example.
+
+# **Step B — For each key, determine the value:**
+# - **File path parameters** (types: source, sink, multilayer, rasterDestination): Write a descriptive placeholder like "Please input DEM raster layer path" that explains WHAT file is needed. Put ALL file paths inside square brackets [ ].
+# - **Numeric parameters**: COPY the exact number from the Reference Example. Only change it if the Task Context EXPLICITLY assigns a different value to THIS specific parameter. Do NOT copy numbers from the Task Context into unrelated parameters.
+# - **Expression parameters** (EXPRESSION, FORMULA): If the Reference Example's subtask matches your subtask, COPY the expression character-for-character. If your subtask requires different logic, construct the expression using thresholds from the Task Context, matching the expression STYLE of the example (field references like "band@1", logical operators like AND/OR).
+# - **Enum/boolean parameters**: COPY the exact value from the Reference Example.
+
+# **Step C — Self-check before output:**
+# - Are ALL keys from the Reference Example present? If not, go back to Step B.
+# - Did you add any extra keys not in the Reference Example? If yes, remove them.
+# - Are all file paths inside square brackets [ ]?
+
+# ## 5. Output
+# Output ONLY the valid JSON object (no explanations, no markdown):
 # {{"""

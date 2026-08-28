@@ -12583,7 +12583,7 @@
     {
       "id": "gdal:buffervectors",
       "displayName": "Buffer vectors",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm computes a buffer area for all the features in an input vector layer, using a fixed or dynamic distance.",
       "parameters": [
         {
           "name": "INPUT",
@@ -12637,7 +12637,7 @@
     {
       "id": "gdal:buildvirtualraster",
       "displayName": "Build virtual raster",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm builds a virtual raster (VRT) from a list of input raster datasets, allowing them to be treated as a single raster layer without merging the actual data.",
       "parameters": [
         {
           "name": "INPUT",
@@ -12728,7 +12728,7 @@
     {
       "id": "gdal:cliprasterbyextent",
       "displayName": "Clip raster by extent",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm clips a raster layer to a specified bounding box extent.",
       "parameters": [
         {
           "name": "INPUT",
@@ -12789,7 +12789,7 @@
     {
       "id": "gdal:cliprasterbymasklayer",
       "displayName": "Clip raster by mask layer",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm clips a raster layer using the features of a mask polygon layer, retaining only pixels that fall within the mask.",
       "parameters": [
         {
           "name": "INPUT",
@@ -12904,7 +12904,7 @@
     {
       "id": "gdal:clipvectorbyextent",
       "displayName": "Clip vector by extent",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm clips a vector layer to a specified bounding box extent.",
       "parameters": [
         {
           "name": "INPUT",
@@ -12934,7 +12934,7 @@
     {
       "id": "gdal:clipvectorbypolygon",
       "displayName": "Clip vector by mask layer",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm clips a vector layer using the features of a mask polygon layer.",
       "parameters": [
         {
           "name": "INPUT",
@@ -12964,7 +12964,7 @@
     {
       "id": "gdal:colorrelief",
       "displayName": "Color relief",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm creates a color relief raster from elevation data, applying a color ramp based on elevation values.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13024,7 +13024,7 @@
     {
       "id": "gdal:contour",
       "displayName": "Contour",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm generates contour lines from a raster digital elevation model (DEM).",
       "parameters": [
         {
           "name": "INPUT",
@@ -13096,7 +13096,7 @@
     {
       "id": "gdal:contour_polygon",
       "displayName": "Contour Polygons",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm generates contour polygons from a raster digital elevation model (DEM), creating filled polygons between contour intervals.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13204,7 +13204,7 @@
     {
       "id": "gdal:executesql",
       "displayName": "Execute SQL",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm executes a SQL query against a vector data source, allowing filtering, joining, and transformation of spatial data.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13240,7 +13240,7 @@
     {
       "id": "gdal:extractprojection",
       "displayName": "Extract projection",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm extracts the coordinate reference system (CRS) information from a layer and saves it as a .prj file.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13259,7 +13259,7 @@
     {
       "id": "gdal:fillnodata",
       "displayName": "Fill NoData",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm fills NoData areas in a raster by interpolating values from surrounding valid pixels.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13326,7 +13326,7 @@
     {
       "id": "gdal:gdal2tiles",
       "displayName": "gdal2tiles",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm generates map tiles (XYZ/TMS) from a raster layer for web map publishing.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13428,7 +13428,7 @@
     {
       "id": "gdal:gdal2xyz",
       "displayName": "gdal2xyz",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm converts a raster layer to an XYZ ASCII file containing pixel center coordinates and values.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13476,7 +13476,7 @@
     {
       "id": "gdal:gdalinfo",
       "displayName": "Raster information",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm returns basic information about a raster layer, including extent, resolution, band count, and coordinate system.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13524,7 +13524,7 @@
     {
       "id": "gdal:gridaverage",
       "displayName": "Grid (Moving average)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm interpolates a raster surface from point data using a moving average method.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13603,7 +13603,7 @@
     {
       "id": "gdal:griddatametrics",
       "displayName": "Grid (Data metrics)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm interpolates a raster surface from point data, computing various data metrics within the search window.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13688,7 +13688,7 @@
     {
       "id": "gdal:gridinversedistance",
       "displayName": "Grid (Inverse distance to a power)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm interpolates a raster surface from point data using Inverse Distance Weighted (IDW) interpolation.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13785,7 +13785,7 @@
     {
       "id": "gdal:gridinversedistancenearestneighbor",
       "displayName": "Grid (IDW with nearest neighbor searching)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm interpolates a raster surface from point data using IDW interpolation with nearest neighbor searching.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13870,7 +13870,7 @@
     {
       "id": "gdal:gridlinear",
       "displayName": "Grid (Linear)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm interpolates a raster surface from point data using linear interpolation.",
       "parameters": [
         {
           "name": "INPUT",
@@ -13931,7 +13931,7 @@
     {
       "id": "gdal:gridnearestneighbor",
       "displayName": "Grid (Nearest neighbor)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm interpolates a raster surface from point data using nearest neighbor interpolation.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14004,7 +14004,7 @@
     {
       "id": "gdal:importvectorintopostgisdatabaseavailableconnections",
       "displayName": "Export to PostgreSQL (available connections)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm exports a vector layer to a PostgreSQL/PostGIS database using an existing database connection.",
       "parameters": [
         {
           "name": "DATABASE",
@@ -14183,7 +14183,7 @@
     {
       "id": "gdal:importvectorintopostgisdatabasenewconnection",
       "displayName": "Export to PostgreSQL (new connection)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm exports a vector layer to a PostgreSQL/PostGIS database by creating a new database connection.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14394,7 +14394,7 @@
     {
       "id": "gdal:merge",
       "displayName": "Merge",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm merges multiple raster layers into a single raster, combining adjacent or overlapping tiles into one seamless output.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14461,7 +14461,7 @@
     {
       "id": "gdal:nearblack",
       "displayName": "Near black",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm sets pixels that are nearly black (or nearly white) to NoData, useful for removing collars and borders from raster data.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14510,7 +14510,7 @@
     {
       "id": "gdal:offsetcurve",
       "displayName": "Offset curve",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm creates offset curves from line features, generating new lines at a specified distance from the original lines.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14546,7 +14546,7 @@
     {
       "id": "gdal:ogrinfo",
       "displayName": "Vector information",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm returns metadata and information about a vector layer including feature count, geometry type, and field definitions.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14588,7 +14588,7 @@
     {
       "id": "gdal:ogrinfojson",
       "displayName": "Vector information (JSON)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm returns vector layer information in JSON format, including geometry type, feature count, and field definitions.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14630,7 +14630,7 @@
     {
       "id": "gdal:onesidebuffer",
       "displayName": "One side buffer",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm creates a buffer on only one side of line features at a specified distance.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14690,7 +14690,7 @@
     {
       "id": "gdal:overviews",
       "displayName": "Build overviews (pyramids)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm builds raster pyramids (overviews) to improve display performance when viewing large raster datasets at different scales.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14733,7 +14733,7 @@
     {
       "id": "gdal:pansharp",
       "displayName": "Pansharpening",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm performs pansharpening, fusing a high-resolution panchromatic image with lower-resolution multispectral imagery to create a high-resolution color image.",
       "parameters": [
         {
           "name": "SPECTRAL",
@@ -14782,7 +14782,7 @@
     {
       "id": "gdal:pcttorgb",
       "displayName": "PCT to RGB",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm converts a palette-based (indexed color) raster image to an RGB (three-band) raster.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14813,7 +14813,7 @@
     {
       "id": "gdal:pointsalonglines",
       "displayName": "Points along lines",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm creates points at regular distances along line geometries.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14849,7 +14849,7 @@
     {
       "id": "gdal:polygonize",
       "displayName": "Polygonize (raster to vector)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm converts a raster layer to a polygon vector layer, creating polygons from contiguous regions of similar pixel values.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14891,7 +14891,7 @@
     {
       "id": "gdal:proximity",
       "displayName": "Proximity (raster distance)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm generates a raster distance map, computing the Euclidean distance from each pixel to the nearest target pixel.",
       "parameters": [
         {
           "name": "INPUT",
@@ -14970,7 +14970,7 @@
     {
       "id": "gdal:rasterize",
       "displayName": "Rasterize (vector to raster)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm converts a vector layer to a raster, burning vector geometries into a raster grid.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15073,7 +15073,7 @@
     {
       "id": "gdal:rasterize_over",
       "displayName": "Rasterize (overwrite with attribute)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm rasterizes a vector layer, overwriting pixels with attribute values from the vector data.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15110,7 +15110,7 @@
     {
       "id": "gdal:rasterize_over_fixed_value",
       "displayName": "Rasterize (overwrite with fixed value)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm rasterizes a vector layer, overwriting pixels with a fixed constant value.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15189,7 +15189,7 @@
     {
       "id": "gdal:retile",
       "displayName": "Retile",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm retiles a set of raster tiles to a new tile grid, optionally resampling to a different resolution.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15290,7 +15290,7 @@
     {
       "id": "gdal:rgbtopct",
       "displayName": "RGB to PCT",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm converts an RGB raster image to a palette-based (indexed color) image using median cut or dithering algorithms.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15315,7 +15315,7 @@
     {
       "id": "gdal:roughness",
       "displayName": "Roughness",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm calculates the roughness of a Digital Elevation Model, measuring the difference between the maximum and minimum value in a neighborhood.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15358,7 +15358,7 @@
     {
       "id": "gdal:sieve",
       "displayName": "Sieve",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm removes small raster polygons by replacing them with the value of the largest neighboring polygon, useful for cleaning classification results.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15407,7 +15407,7 @@
     {
       "id": "gdal:tileindex",
       "displayName": "Tile index",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm creates a vector tile index containing the footprints of multiple raster files in a directory.",
       "parameters": [
         {
           "name": "LAYERS",
@@ -15461,7 +15461,7 @@
     {
       "id": "gdal:tpitopographicpositionindex",
       "displayName": "Topographic Position Index (TPI)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm calculates the Topographic Position Index (TPI), comparing the elevation of each cell to the mean elevation of its surrounding neighborhood.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15504,7 +15504,7 @@
     {
       "id": "gdal:translate",
       "displayName": "Translate (convert format)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm converts raster data between different formats, optionally applying scaling, resampling, and subsetting.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15565,7 +15565,7 @@
     {
       "id": "gdal:triterrainruggednessindex",
       "displayName": "Terrain Ruggedness Index (TRI)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm calculates the Terrain Ruggedness Index (TRI), measuring terrain heterogeneity by computing the difference between a central pixel and its neighbors.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15608,7 +15608,7 @@
     {
       "id": "gdal:viewshed",
       "displayName": "Viewshed",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm performs viewshed analysis, determining which areas are visible from a given observer point on a terrain surface.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15675,7 +15675,7 @@
     {
       "id": "gdal:warpreproject",
       "displayName": "Warp (reproject)",
-      "shortHelpString": "",
+      "shortHelpString": "This algorithm reprojects a raster layer to a different coordinate reference system (CRS), resampling pixel values to the new projection.",
       "parameters": [
         {
           "name": "INPUT",
@@ -15759,6 +15759,2193 @@
           "name": "OUTPUT",
           "description": "Reprojected",
           "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:executesql",
+      "displayName": "Execute SQL",
+      "shortHelpString": "Runs a simple or complex query with SQL syntax.\nInput data sources are identified with input1, input2, ..., inputN and a simple query will look like: SELECT * FROM input1\nThe result of the query will be added as a new layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT_DATASOURCES",
+          "description": "Input data sources (called input1, .., inputN in the query)",
+          "type": "multilayer",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_QUERY",
+          "description": "SQL query",
+          "type": "execute_sql",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_UID_FIELD",
+          "description": "Unique identifier field",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_GEOMETRY_FIELD",
+          "description": "Geometry field",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_GEOMETRY_TYPE",
+          "description": "Geometry type",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "INPUT_GEOMETRY_CRS",
+          "description": "CRS",
+          "type": "crs",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "SQL Output",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "3d:tessellate",
+      "displayName": "Tessellate",
+      "shortHelpString": "This algorithm tessellates a polygon geometry layer, dividing the geometries into triangular components.\n\nThe output layer consists of multipolygon geometries for each input feature, with each multipolygon consisting of multiple triangle component polygons.",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Tessellated",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "gdal:aspect",
+      "displayName": "Aspect",
+      "shortHelpString": "This algorithm calculates the aspect of the Digital Terrain Model in input.\n\nThe final aspect raster layer contains values from 0 to 360 that express the slope direction: starting from North (0°) and continuing clockwise.",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND",
+          "description": "Band number",
+          "type": "band",
+          "defaultValue": 1
+        },
+        {
+          "name": "TRIG_ANGLE",
+          "description": "Return trigonometric angle instead of azimuth",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "ZERO_FLAT",
+          "description": "Return 0 for flat instead of -9999",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "COMPUTE_EDGES",
+          "description": "Compute edges",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "ZEVENBERGEN",
+          "description": "Use Zevenbergen&Thorne formula instead of the Horn's one",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "CREATION_OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "EXTRA",
+          "description": "Additional command-line parameters",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Aspect",
+          "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "gdal:assignprojection",
+      "displayName": "Assign projection",
+      "shortHelpString": "This algorithm assigns a new projection to a vector layer. It creates a new layer with the exact same features and geometries as the input one, but assigned to a new CRS. E.g. the geometries are not reprojected, they are just assigned to a different CRS. This algorithm can be used to repair layers which have been assigned an incorrect projection.\n\nAttributes are not modified by this algorithm.",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "CRS",
+          "description": "Desired CRS",
+          "type": "crs",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "gdal:dissolve",
+      "displayName": "Dissolve",
+      "shortHelpString": "This algorithm takes a vector layer and combines their features into new features. One or more attributes can be specified to dissolve features belonging to the same class (having the same value for the specified attributes), alternatively all features can be dissolved in a single one.\n\nAll output geometries will be converted to multi geometries. In case the input is a polygon layer, common boundaries of adjacent polygons being dissolved will get erased.\n\nIf enabled, the optional \"Keep disjoint features separate\" setting will cause features and parts that do not overlap or touch to be exported as separate features (instead of parts of a single multipart feature).",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Dissolve field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "GEOMETRY",
+          "description": "Geometry column name",
+          "type": "string",
+          "defaultValue": "geometry"
+        },
+        {
+          "name": "EXPLODE_COLLECTIONS",
+          "description": "Produce one feature for each geometry in any kind of geometry collection in the source file",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "KEEP_ATTRIBUTES",
+          "description": "Keep input attributes",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "COUNT_FEATURES",
+          "description": "Count dissolved features",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "COMPUTE_AREA",
+          "description": "Compute area and perimeter of dissolved features",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "COMPUTE_STATISTICS",
+          "description": "Compute min/max/sum/mean for attribute",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "STATISTICS_ATTRIBUTE",
+          "description": "Numeric attribute to calculate statistics on",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Dissolved",
+          "type": "vectorDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "gdal:hillshade",
+      "displayName": "Hillshade",
+      "shortHelpString": "This algorithm calculates the hillshade of the Digital Terrain Model in input.\n\nThe shading of the layer is calculated according to the sun position (azimuth and elevation).",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND",
+          "description": "Band number",
+          "type": "band",
+          "defaultValue": 1
+        },
+        {
+          "name": "Z_FACTOR",
+          "description": "Z factor (vertical exaggeration)",
+          "type": "number",
+          "defaultValue": 1.0
+        },
+        {
+          "name": "SCALE",
+          "description": "Scale (ratio of vertical units to horizontal)",
+          "type": "number",
+          "defaultValue": 1.0
+        },
+        {
+          "name": "AZIMUTH",
+          "description": "Azimuth of the light",
+          "type": "number",
+          "defaultValue": 315.0
+        },
+        {
+          "name": "ALTITUDE",
+          "description": "Altitude of the light",
+          "type": "number",
+          "defaultValue": 45.0
+        },
+        {
+          "name": "COMPUTE_EDGES",
+          "description": "Compute edges",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "ZEVENBERGEN",
+          "description": "Use Zevenbergen&Thorne formula instead of the Horn's one",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "COMBINED",
+          "description": "Combined shading",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "MULTIDIRECTIONAL",
+          "description": "Multidirectional shading",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "CREATION_OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "EXTRA",
+          "description": "Additional command-line parameters",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Hillshade",
+          "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "gdal:rastercalculator",
+      "displayName": "Raster calculator",
+      "shortHelpString": "This algorithm performs algebraic operations using raster layers.",
+      "parameters": [
+        {
+          "name": "INPUT_A",
+          "description": "Input layer A",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND_A",
+          "description": "Number of raster band for A",
+          "type": "band",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_B",
+          "description": "Input layer B",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND_B",
+          "description": "Number of raster band for B",
+          "type": "band",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_C",
+          "description": "Input layer C",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND_C",
+          "description": "Number of raster band for C",
+          "type": "band",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_D",
+          "description": "Input layer D",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND_D",
+          "description": "Number of raster band for D",
+          "type": "band",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_E",
+          "description": "Input layer E",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND_E",
+          "description": "Number of raster band for E",
+          "type": "band",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_F",
+          "description": "Input layer F",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND_F",
+          "description": "Number of raster band for F",
+          "type": "band",
+          "defaultValue": null
+        },
+        {
+          "name": "FORMULA",
+          "description": "Calculation in gdalnumeric syntax using +-/* or any numpy array functions (i.e. logical_and())",
+          "type": "string",
+          "defaultValue": "A*2"
+        },
+        {
+          "name": "NO_DATA",
+          "description": "Set output NoData value",
+          "type": "number",
+          "defaultValue": null
+        },
+        {
+          "name": "EXTENT_OPT",
+          "description": "Handling of extent differences",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "PROJWIN",
+          "description": "Output extent",
+          "type": "extent",
+          "defaultValue": null
+        },
+        {
+          "name": "RTYPE",
+          "description": "Output raster type",
+          "type": "enum",
+          "defaultValue": 5
+        },
+        {
+          "name": "OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "CREATION_OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "EXTRA",
+          "description": "Additional command-line parameters",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Calculated",
+          "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:rastercalculator",
+      "displayName": "Raster calculator",
+      "shortHelpString": "This algorithm performs algebraic operations using raster layers.",
+      "parameters": [
+        {
+          "name": "EXPRESSION",
+          "description": "Expression",
+          "type": "raster_calc_expression",
+          "defaultValue": null
+        },
+        {
+          "name": "LAYERS",
+          "description": "Reference layer(s) (used for automated extent, cellsize, and CRS)",
+          "type": "multilayer",
+          "defaultValue": null
+        },
+        {
+          "name": "CELLSIZE",
+          "description": "Cell size (use 0 or empty to set it automatically)",
+          "type": "number",
+          "defaultValue": 0.0
+        },
+        {
+          "name": "EXTENT",
+          "description": "Output extent",
+          "type": "extent",
+          "defaultValue": null
+        },
+        {
+          "name": "CRS",
+          "description": "Output CRS",
+          "type": "crs",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Output",
+          "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "gdal:slope",
+      "displayName": "Slope",
+      "shortHelpString": "This algorithm calculates the angle of inclination of the terrain from an input raster layer. The slope is expressed in degrees.",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND",
+          "description": "Band number",
+          "type": "band",
+          "defaultValue": 1
+        },
+        {
+          "name": "SCALE",
+          "description": "Ratio of vertical units to horizontal",
+          "type": "number",
+          "defaultValue": 1.0
+        },
+        {
+          "name": "AS_PERCENT",
+          "description": "Express slope as percent instead of degrees",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "COMPUTE_EDGES",
+          "description": "Compute edges",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "ZEVENBERGEN",
+          "description": "Use Zevenbergen&Thorne formula instead of the Horn's one",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "CREATION_OPTIONS",
+          "description": "Additional creation options",
+          "type": "string",
+          "defaultValue": ""
+        },
+        {
+          "name": "EXTRA",
+          "description": "Additional command-line parameters",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Slope",
+          "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:advancedpythonfieldcalculator",
+      "displayName": "Advanced Python field calculator",
+      "shortHelpString": "This algorithm adds a new attribute to a vector layer, with values resulting from applying an expression to each feature. The expression is defined as a Python function.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD_NAME",
+          "description": "Result field name",
+          "type": "string",
+          "defaultValue": "NewField"
+        },
+        {
+          "name": "FIELD_TYPE",
+          "description": "Field type",
+          "type": "enum",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD_LENGTH",
+          "description": "Field length",
+          "type": "number",
+          "defaultValue": 10
+        },
+        {
+          "name": "FIELD_PRECISION",
+          "description": "Field precision",
+          "type": "number",
+          "defaultValue": 3
+        },
+        {
+          "name": "GLOBAL",
+          "description": "Global expression",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "FORMULA",
+          "description": "Formula",
+          "type": "string",
+          "defaultValue": "value = "
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Calculated",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:barplot",
+      "displayName": "Bar plot",
+      "shortHelpString": "This algorithm creates a bar plot from a category and a layer field.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "NAME_FIELD",
+          "description": "Category name field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "VALUE_FIELD",
+          "description": "Value field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Bar plot",
+          "type": "fileDestination",
+          "defaultValue": null
+        },
+        {
+          "name": "TITLE",
+          "description": "Title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "XAXIS_TITLE",
+          "description": "X-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "YAXIS_TITLE",
+          "description": "Y-axis title",
+          "type": "string",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:boxplot",
+      "displayName": "Box plot",
+      "shortHelpString": "This algorithm creates a box plot from a category and a layer field.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "NAME_FIELD",
+          "description": "Category name field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "VALUE_FIELD",
+          "description": "Value field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "MSD",
+          "description": "Additional Statistic Lines",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "TITLE",
+          "description": "Title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "XAXIS_TITLE",
+          "description": "X-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "YAXIS_TITLE",
+          "description": "Y-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Box plot",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:distancematrix",
+      "displayName": "Distance matrix",
+      "shortHelpString": "This algorithm creates a table containing a distance matrix, with distances between all the points in a points layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input point layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_FIELD",
+          "description": "Input unique ID field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "TARGET",
+          "description": "Target point layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "TARGET_FIELD",
+          "description": "Target unique ID field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "MATRIX_TYPE",
+          "description": "Output matrix type",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "NEAREST_POINTS",
+          "description": "Use only the nearest (k) target points",
+          "type": "number",
+          "defaultValue": 0
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Distance matrix",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:distancetonearesthublinetohub",
+      "displayName": "Distance to nearest hub (line to hub)",
+      "shortHelpString": "Given an origin and a destination layers, this algorithm computes the distance between origin features and their closest destination one. Distance calculations are based on the features center.\nThe resulting layer contains lines linking each origin point with its nearest destination feature.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Source points layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "HUBS",
+          "description": "Destination hubs layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Hub layer name attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "UNIT",
+          "description": "Measurement unit",
+          "type": "enum",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Hub distance",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:distancetonearesthubpoints",
+      "displayName": "Distance to nearest hub (points)",
+      "shortHelpString": "Given an origin and a destination layers, this algorithm computes the distance between origin features and their closest destination one. Distance calculations are based on the features center.\nThe resulting layer contains origin features center point with an additional field indicating the identifier of the nearest destination feature and the distance to it.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Source points layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "HUBS",
+          "description": "Destination hubs layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Hub layer name attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "UNIT",
+          "description": "Measurement unit",
+          "type": "enum",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Hub distance",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:eliminateselectedpolygons",
+      "displayName": "Eliminate selected polygons",
+      "shortHelpString": "This algorithm combines selected polygons of the input layer with certain adjacent polygons by erasing their common boundary. The adjacent polygon can be either the one with the largest or smallest area or the one sharing the largest common boundary with the polygon to be eliminated. Eliminate is normally used to get rid of sliver polygons, i.e. tiny polygons that are a result of polygon intersection processes where boundaries of the inputs are similar but not identical.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "vector",
+          "defaultValue": null
+        },
+        {
+          "name": "MODE",
+          "description": "Merge selection with the neighbouring polygon with the",
+          "type": "enum",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Eliminated",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:generatepointspixelcentroidsalongline",
+      "displayName": "Generate points (pixel centroids) along line",
+      "shortHelpString": "This algorithm generates a point vector layer from an input raster and line layer. The points correspond to the pixel centroids that intersect the line layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT_RASTER",
+          "description": "Raster layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "INPUT_VECTOR",
+          "description": "Vector layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Points along lines",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:heatmapkerneldensityestimation",
+      "displayName": "Heatmap (Kernel Density Estimation)",
+      "shortHelpString": "Creates a density (heatmap) raster of an input point vector layer using kernel density estimation. Heatmaps allow easy identification of hotspots and clustering of points.\nThe density is calculated based on the number of points in a location, with larger numbers of clustered points resulting in larger values.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Point layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "RADIUS",
+          "description": "Radius",
+          "type": "distance",
+          "defaultValue": 100.0
+        },
+        {
+          "name": "RADIUS_FIELD",
+          "description": "Radius from field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "PIXEL_SIZE",
+          "description": "Output raster size",
+          "type": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "name": "WEIGHT_FIELD",
+          "description": "Weight from field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "KERNEL",
+          "description": "Kernel shape",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "DECAY",
+          "description": "Decay ratio (Triangular kernels only)",
+          "type": "number",
+          "defaultValue": 0.0
+        },
+        {
+          "name": "OUTPUT_VALUE",
+          "description": "Output value scaling",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Heatmap",
+          "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:hypsometriccurves",
+      "displayName": "Hypsometric curves",
+      "shortHelpString": "This algorithm computes hypsometric curves  for an input Digital Elevation Model. Curves are produced as table files in an output folder specified by the user.\n",
+      "parameters": [
+        {
+          "name": "INPUT_DEM",
+          "description": "DEM to analyze",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BOUNDARY_LAYER",
+          "description": "Boundary layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "STEP",
+          "description": "Step",
+          "type": "number",
+          "defaultValue": 100.0
+        },
+        {
+          "name": "USE_PERCENTAGE",
+          "description": "Use % of area instead of absolute value",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "OUTPUT_DIRECTORY",
+          "description": "Hypsometric curves",
+          "type": "folderDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:idwinterpolation",
+      "displayName": "IDW interpolation",
+      "shortHelpString": "Generates an Inverse Distance Weighted (IDW) interpolation of a point vector layer.\nSample points are weighted during interpolation such that the influence of one point relative to another declines with distance from the unknown point you want to create.\n",
+      "parameters": [
+        {
+          "name": "INTERPOLATION_DATA",
+          "description": "Input layer(s)",
+          "type": "idw_interpolation_data",
+          "defaultValue": null
+        },
+        {
+          "name": "DISTANCE_COEFFICIENT",
+          "description": "Distance coefficient P",
+          "type": "number",
+          "defaultValue": 2.0
+        },
+        {
+          "name": "EXTENT",
+          "description": "Extent",
+          "type": "extent",
+          "defaultValue": null
+        },
+        {
+          "name": "PIXEL_SIZE",
+          "description": "Output raster size",
+          "type": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "name": "COLUMNS",
+          "description": "Number of columns",
+          "type": "number",
+          "defaultValue": null
+        },
+        {
+          "name": "ROWS",
+          "description": "Number of rows",
+          "type": "number",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Interpolated",
+          "type": "rasterDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:importintospatialite",
+      "displayName": "Export to SpatiaLite",
+      "shortHelpString": "This algorithm imports a vector layer into a SpatiaLite database, creating a new table.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Layer to import",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "DATABASE",
+          "description": "File database",
+          "type": "vector",
+          "defaultValue": null
+        },
+        {
+          "name": "TABLENAME",
+          "description": "Table to import to (leave blank to use layer name)",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "PRIMARY_KEY",
+          "description": "Primary key field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "GEOMETRY_COLUMN",
+          "description": "Geometry column",
+          "type": "string",
+          "defaultValue": "geom"
+        },
+        {
+          "name": "ENCODING",
+          "description": "Encoding",
+          "type": "string",
+          "defaultValue": "UTF-8"
+        },
+        {
+          "name": "OVERWRITE",
+          "description": "Overwrite",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "CREATEINDEX",
+          "description": "Create spatial index",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "LOWERCASE_NAMES",
+          "description": "Convert field names to lowercase",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "DROP_STRING_LENGTH",
+          "description": "Drop length constraints on character fields",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "FORCE_SINGLEPART",
+          "description": "Create single-part geometries instead of multi-part",
+          "type": "boolean",
+          "defaultValue": false
+        }
+      ]
+    },
+    {
+      "id": "qgis:knearestconcavehull",
+      "displayName": "Concave hull (k-nearest neighbor)",
+      "shortHelpString": "This algorithm generates a concave hull polygon from a set of points. If the input layer is a line or polygon layer, it will use the nodes.\nThe number of neighbours to consider determines the concaveness of the output polygon. A lower number will result in a concave hull that follows the points very closely, while a higher number will have a smoother shape. The minimum number of neighbour points to consider is 3. A value equal to or greater than the number of points will result in a convex hull.\nIf a field is selected, the algorithm will group the features in the input layer using unique values in that field and generate individual polygons in the output layer for each group.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "KNEIGHBORS",
+          "description": "Number of neighboring points to consider (a lower number is more concave, a higher number is smoother)",
+          "type": "number",
+          "defaultValue": 3
+        },
+        {
+          "name": "FIELD",
+          "description": "Field (set if creating concave hulls by class)",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Concave hull",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:linestopolygons",
+      "displayName": "Lines to polygons",
+      "shortHelpString": "This algorithm generates a polygon layer using as polygon rings the lines from an input line layer.\nThe attribute table of the output layer is the same as the one from of the input line layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Polygons",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:listuniquevalues",
+      "displayName": "List unique values",
+      "shortHelpString": "This algorithm generates a report with information about the unique values found in a given attribute (or attributes) of a vector layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELDS",
+          "description": "Target field(s)",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Unique values",
+          "type": "sink",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT_HTML_FILE",
+          "description": "HTML report",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:meanandstandarddeviationplot",
+      "displayName": "Mean and standard deviation plot",
+      "shortHelpString": "This algorithm creates a box plot with mean and standard deviation values.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input table",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "NAME_FIELD",
+          "description": "Category name field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "VALUE_FIELD",
+          "description": "Value field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Plot",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:minimumboundinggeometry",
+      "displayName": "Minimum bounding geometry",
+      "shortHelpString": "This algorithm creates geometries which enclose the features from an input layer.\nNumerous enclosing geometry types are supported, including bounding boxes (envelopes), oriented rectangles, circles and convex hulls.\nOptionally, the features can be grouped by a field. If set, this causes the output layer to contain one feature per grouped value with a minimal geometry covering just the features with matching values.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Field (optional, set if features should be grouped by class)",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "TYPE",
+          "description": "Geometry type",
+          "type": "enum",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Bounding geometry",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:pointsdisplacement",
+      "displayName": "Points displacement",
+      "shortHelpString": "Offsets nearby point features by moving nearby points by a preset amount to minimize overlapping features.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "PROXIMITY",
+          "description": "Minimum distance to other points",
+          "type": "distance",
+          "defaultValue": 1.0
+        },
+        {
+          "name": "DISTANCE",
+          "description": "Displacement distance",
+          "type": "distance",
+          "defaultValue": 1.0
+        },
+        {
+          "name": "HORIZONTAL",
+          "description": "Horizontal distribution for two point case",
+          "type": "boolean",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Displaced",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:polarplot",
+      "displayName": "Polar plot",
+      "shortHelpString": "This algorithm generates a polar plot based on the value of an input vector layer.\nTwo fields must be entered as parameters: one that define the category (to group features) and another one with the variable to plot (this has to be a numeric one)\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "NAME_FIELD",
+          "description": "Category name field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "VALUE_FIELD",
+          "description": "Value field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Polar plot",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:postgisexecuteandloadsql",
+      "displayName": "PostgreSQL execute and load SQL",
+      "shortHelpString": "This algorithm performs a SQL database query on a PostGIS database connected to QGIS and loads the query results as a new layer.\n",
+      "parameters": [
+        {
+          "name": "DATABASE",
+          "description": "Database (connection name)",
+          "type": "providerconnection",
+          "defaultValue": null
+        },
+        {
+          "name": "SQL",
+          "description": "SQL query",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "ID_FIELD",
+          "description": "Unique ID field name",
+          "type": "string",
+          "defaultValue": "id"
+        },
+        {
+          "name": "GEOMETRY_FIELD",
+          "description": "Geometry field name",
+          "type": "string",
+          "defaultValue": "geom"
+        }
+      ]
+    },
+    {
+      "id": "qgis:randomextractwithinsubsets",
+      "displayName": "Random extract within subsets",
+      "shortHelpString": "This algorithm takes a vector layer and generates a new one that contains only a subset of the features in the input layer.\nThe subset is defined randomly, using a percentage or count value to define the total number of features in the subset.\nThe percentage/count value is not applied to the whole layer, but instead to each category. Categories are defined according to a given attribute, which is also specified as an input parameter for the algorithm.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "ID field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "METHOD",
+          "description": "Method",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "NUMBER",
+          "description": "Number/percentage of selected features",
+          "type": "number",
+          "defaultValue": 10
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Extracted (random stratified)",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:randompointsalongline",
+      "displayName": "Random points along line",
+      "shortHelpString": "This algorithm creates a point layer with a given \"Number of points\" placed on the lines of the \"Input layer\".\nThe location of each point is determined by randomly selecting a feature, then a segment of the line geometry of that feature, and finally a random position on that segment. A minimum distance between the points can be specified (Euclidean distance).\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "POINTS_NUMBER",
+          "description": "Number of points",
+          "type": "number",
+          "defaultValue": 1
+        },
+        {
+          "name": "MIN_DISTANCE",
+          "description": "Minimum distance between points",
+          "type": "distance",
+          "defaultValue": 0
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Random points",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:randompointsinlayerbounds",
+      "displayName": "Random points in layer bounds",
+      "shortHelpString": "This algorithm creates a new point layer with a given number of random points, all of them within the extent of a given layer. A distance factor can be specified, to avoid points being too close to each other.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "POINTS_NUMBER",
+          "description": "Number of points",
+          "type": "number",
+          "defaultValue": 1
+        },
+        {
+          "name": "MIN_DISTANCE",
+          "description": "Minimum distance between points",
+          "type": "distance",
+          "defaultValue": 0
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Random points",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:randompointsinsidepolygons",
+      "displayName": "Random points inside polygons",
+      "shortHelpString": "This algorithm creates a new point layer with random points inside the polygons of a given layer.\nThe number of points in each polygon can be defined as a fixed count or as a density value. The count/density value could also be taken from an attribute or an expression specified using the \"Data defined override\" functionality, so it can be different for each polygon in the input layer.\nA minimum distance can be specified, to avoid points being too close to each other.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "STRATEGY",
+          "description": "Sampling strategy",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "VALUE",
+          "description": "Point count or density",
+          "type": "number",
+          "defaultValue": 1
+        },
+        {
+          "name": "EXPRESSION",
+          "description": "Expression",
+          "type": "expression",
+          "defaultValue": null
+        },
+        {
+          "name": "MIN_DISTANCE",
+          "description": "Minimum distance between points",
+          "type": "distance",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Random points",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:randomselection",
+      "displayName": "Random selection",
+      "shortHelpString": "This algorithm takes a vector layer and selects a subset of its features. No new layer is generated by this algorithm.\nThe subset is defined randomly, using a percentage or count value to define the total number of features in the subset.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "vector",
+          "defaultValue": null
+        },
+        {
+          "name": "METHOD",
+          "description": "Method",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "NUMBER",
+          "description": "Number/percentage of selected features",
+          "type": "number",
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "id": "qgis:randomselectionwithinsubsets",
+      "displayName": "Random selection within subsets",
+      "shortHelpString": "This algorithm takes a vector layer and selects a subset of its features. No new layer is generated by this algorithm.\nThe subset is defined randomly, using a percentage or count value to define the total number of features in the subset.\nThe percentage/count value is not applied to the whole layer, but instead to each category. Categories are defined according to a given attribute, which is also specified as an input parameter for the algorithm.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "vector",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "ID field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "METHOD",
+          "description": "Method",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "NUMBER",
+          "description": "Number/percentage of selected features",
+          "type": "number",
+          "defaultValue": 10
+        }
+      ]
+    },
+    {
+      "id": "qgis:rasterlayerhistogram",
+      "displayName": "Raster layer histogram",
+      "shortHelpString": "This algorithm generates a histogram with the values of a raster layer.\nThe raster layer must have a single band.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "BAND",
+          "description": "Band number",
+          "type": "band",
+          "defaultValue": 1
+        },
+        {
+          "name": "BINS",
+          "description": "number of bins",
+          "type": "number",
+          "defaultValue": 10
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Histogram",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:rectanglesovalsdiamondsvariable",
+      "displayName": "Rectangles, ovals, diamonds (variable)",
+      "shortHelpString": "This algorithm creates rectangle, oval or diamond-shaped polygons from input points with variable width, height and rotation defined by attribute fields.",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "SHAPE",
+          "description": "Buffer shape",
+          "type": "enum",
+          "defaultValue": null
+        },
+        {
+          "name": "WIDTH",
+          "description": "Width field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "HEIGHT",
+          "description": "Height field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "ROTATION",
+          "description": "Rotation field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "SEGMENTS",
+          "description": "Number of segments",
+          "type": "number",
+          "defaultValue": 36
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Output",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:regularpoints",
+      "displayName": "Regular points",
+      "shortHelpString": "This algorithm creates a point layer with a given number of regular points, all of them within a given extent.\n",
+      "parameters": [
+        {
+          "name": "EXTENT",
+          "description": "Input extent",
+          "type": "extent",
+          "defaultValue": null
+        },
+        {
+          "name": "SPACING",
+          "description": "Point spacing/count",
+          "type": "distance",
+          "defaultValue": 100
+        },
+        {
+          "name": "INSET",
+          "description": "Initial inset from corner (LH side)",
+          "type": "distance",
+          "defaultValue": 0.0
+        },
+        {
+          "name": "RANDOMIZE",
+          "description": "Apply random offset to point spacing",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "IS_SPACING",
+          "description": "Use point spacing",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "name": "CRS",
+          "description": "Output layer CRS",
+          "type": "crs",
+          "defaultValue": "ProjectCrs"
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Regular points",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:relief",
+      "displayName": "Relief",
+      "shortHelpString": "This algorithm creates a shaded relief layer from digital elevation data.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Elevation layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "Z_FACTOR",
+          "description": "Z factor",
+          "type": "number",
+          "defaultValue": 1.0
+        },
+        {
+          "name": "AUTO_COLORS",
+          "description": "Generate relief classes automatically",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "COLORS",
+          "description": "Relief colors",
+          "type": "relief_colors",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Relief",
+          "type": "rasterDestination",
+          "defaultValue": null
+        },
+        {
+          "name": "FREQUENCY_DISTRIBUTION",
+          "description": "Frequency distribution",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:scatter3dplot",
+      "displayName": "Vector layer scatterplot 3D",
+      "shortHelpString": "This algorithm creates a 3D scatter plot for a vector layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "XFIELD",
+          "description": "X attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "YFIELD",
+          "description": "Y attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "ZFIELD",
+          "description": "Z attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "TITLE",
+          "description": "Title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "XAXIS_TITLE",
+          "description": "X-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "YAXIS_TITLE",
+          "description": "Y-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "ZAXIS_TITLE",
+          "description": "Z-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Scatterplot 3D",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:selectbyattribute",
+      "displayName": "Select by attribute",
+      "shortHelpString": "This algorithm creates a selection in a vector layer. The criteria for selected features is defined based on the values of an attribute from the input layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "vector",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Selection attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OPERATOR",
+          "description": "Operator",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "VALUE",
+          "description": "Value",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "METHOD",
+          "description": "Modify current selection by",
+          "type": "enum",
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "id": "qgis:selectbyexpression",
+      "displayName": "Select by expression",
+      "shortHelpString": "This algorithm creates a selection in a vector layer. The criteria for selecting features is based on a QGIS expression.\nFor help with QGIS expression functions, see the inbuilt help for specific functions which is available in the expression builder.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "vector",
+          "defaultValue": null
+        },
+        {
+          "name": "EXPRESSION",
+          "description": "Expression",
+          "type": "expression",
+          "defaultValue": null
+        },
+        {
+          "name": "METHOD",
+          "description": "Modify current selection by",
+          "type": "enum",
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "id": "qgis:setstyleforrasterlayer",
+      "displayName": "Set style for raster layer",
+      "shortHelpString": "This algorithm sets the style of a raster layer. The style must be defined in a QML file.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Raster layer",
+          "type": "raster",
+          "defaultValue": null
+        },
+        {
+          "name": "STYLE",
+          "description": "Style file",
+          "type": "file",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:setstyleforvectorlayer",
+      "displayName": "Set style for vector layer",
+      "shortHelpString": "This algorithm sets the style of a vector layer. The style must be defined in a QML file.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Vector layer",
+          "type": "vector",
+          "defaultValue": null
+        },
+        {
+          "name": "STYLE",
+          "description": "Style file",
+          "type": "file",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:statisticsbycategories",
+      "displayName": "Statistics by categories",
+      "shortHelpString": "This algorithm calculates statistics of fields depending on a parent class.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input vector layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "VALUES_FIELD_NAME",
+          "description": "Field to calculate statistics on (if empty, only count is calculated)",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "CATEGORIES_FIELD_NAME",
+          "description": "Field(s) with categories",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Statistics by category",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:texttofloat",
+      "displayName": "Text to float",
+      "shortHelpString": "This algorithm modifies the type of a given attribute in a vector layer, converting a text attribute containing numeric strings into a numeric attribute.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Text attribute to convert to float",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Float from text",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:tininterpolation",
+      "displayName": "TIN interpolation",
+      "shortHelpString": "Generates a Triangulated Irregular Network (TIN) interpolation of a point vector layer.\nWith the TIN method you can create a surface formed by triangles of nearest neighbor points. To do this, circumcircles around selected sample points are created and their intersections are connected to a network of non overlapping and as compact as possible triangles. The resulting surfaces are not smooth.\nThe algorithm creates both the raster layer of the interpolated values and the vector line layer with the triangulation boundaries.\n",
+      "parameters": [
+        {
+          "name": "INTERPOLATION_DATA",
+          "description": "Input layer(s)",
+          "type": "idw_interpolation_data",
+          "defaultValue": null
+        },
+        {
+          "name": "METHOD",
+          "description": "Interpolation method",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "EXTENT",
+          "description": "Extent",
+          "type": "extent",
+          "defaultValue": null
+        },
+        {
+          "name": "PIXEL_SIZE",
+          "description": "Output raster size",
+          "type": "number",
+          "defaultValue": 0.1
+        },
+        {
+          "name": "COLUMNS",
+          "description": "Number of columns",
+          "type": "number",
+          "defaultValue": null
+        },
+        {
+          "name": "ROWS",
+          "description": "Number of rows",
+          "type": "number",
+          "defaultValue": null
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Interpolated",
+          "type": "rasterDestination",
+          "defaultValue": null
+        },
+        {
+          "name": "TRIANGULATION",
+          "description": "Triangulation",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:topologicalcoloring",
+      "displayName": "Topological coloring",
+      "shortHelpString": "This algorithm assigns a color index to polygon features in such a way that no adjacent polygons share the same color index, whilst minimizing the number of colors required.\nAn optional minimum distance between features assigned the same color can be set to prevent nearby (but non-touching) features from being assigned equal colors.\nThe algorithm allows choice of method to use when assigning colors. The default method attempts to assign colors so that the count of features assigned to each individual color index is balanced.\nThe 'by assigned area' mode instead assigns colors so that the total area of features assigned to each color is balanced. This mode can be useful to help avoid large features resulting in one of the colors appearing more dominant on a colored map.\nThe 'by distance between colors' mode will assign colors in order to maximize the distance between features of the same color. This mode helps to create a more uniform distribution of colors across a map.\nA minimum number of colors can be specified if desired. The color index is saved to a new attribute named color_id.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "MIN_COLORS",
+          "description": "Minimum number of colors",
+          "type": "number",
+          "defaultValue": 4
+        },
+        {
+          "name": "MIN_DISTANCE",
+          "description": "Minimum distance between features",
+          "type": "distance",
+          "defaultValue": 0.0
+        },
+        {
+          "name": "BALANCE",
+          "description": "Balance color assignment",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Colored",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:variabledistancebuffer",
+      "displayName": "Variable distance buffer",
+      "shortHelpString": "This algorithm computes a buffer area for all the features in an input layer. The size of the buffer for a given feature is defined by an attribute, so it allows different features to have different buffer sizes.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Distance field",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "SEGMENTS",
+          "description": "Segments",
+          "type": "number",
+          "defaultValue": 5
+        },
+        {
+          "name": "DISSOLVE",
+          "description": "Dissolve result",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "END_CAP_STYLE",
+          "description": "End cap style",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "JOIN_STYLE",
+          "description": "Join style",
+          "type": "enum",
+          "defaultValue": 0
+        },
+        {
+          "name": "MITER_LIMIT",
+          "description": "Miter limit",
+          "type": "number",
+          "defaultValue": 2
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Buffer",
+          "type": "sink",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:vectorlayerhistogram",
+      "displayName": "Vector layer histogram",
+      "shortHelpString": "This algorithm generates a histogram with the values of the attribute of a vector layer.\nThe attribute to use for computing the histogram must be a numeric attribute.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "FIELD",
+          "description": "Attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "BINS",
+          "description": "number of bins",
+          "type": "number",
+          "defaultValue": 10
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Histogram",
+          "type": "fileDestination",
+          "defaultValue": null
+        }
+      ]
+    },
+    {
+      "id": "qgis:vectorlayerscatterplot",
+      "displayName": "Vector layer scatterplot",
+      "shortHelpString": "This algorithm creates a simple X - Y scatter plot for a vector layer.\n",
+      "parameters": [
+        {
+          "name": "INPUT",
+          "description": "Input layer",
+          "type": "source",
+          "defaultValue": null
+        },
+        {
+          "name": "XFIELD",
+          "description": "X attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "YFIELD",
+          "description": "Y attribute",
+          "type": "field",
+          "defaultValue": null
+        },
+        {
+          "name": "HOVERTEXT",
+          "description": "Hover text",
+          "type": "expression",
+          "defaultValue": null
+        },
+        {
+          "name": "TITLE",
+          "description": "Title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "XAXIS_TITLE",
+          "description": "X-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "YAXIS_TITLE",
+          "description": "Y-axis title",
+          "type": "string",
+          "defaultValue": null
+        },
+        {
+          "name": "XAXIS_LOG",
+          "description": "Use logarithmic scale for x-axis",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "YAXIS_LOG",
+          "description": "Use logarithmic scale for y-axis",
+          "type": "boolean",
+          "defaultValue": false
+        },
+        {
+          "name": "OUTPUT",
+          "description": "Scatterplot",
+          "type": "fileDestination",
           "defaultValue": null
         }
       ]

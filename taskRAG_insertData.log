@@ -389,3 +389,59 @@
 2026-06-13 13:07:13,808 - INFO - 成功插入数: 3
 2026-06-13 13:07:13,808 - INFO - 失败文档数: 0
 2026-06-13 13:07:13,808 - INFO - 失败批次数: 0
+2026-06-17 13:14:59,039 - INFO - 正在初始化客户端连接...
+2026-06-17 13:14:59,070 - INFO - OpenAI客户端初始化成功
+2026-06-17 13:14:59,194 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-17 13:14:59,195 - INFO - 成功读取JSON文件，包含 2 个文档
+2026-06-17 13:14:59,207 - INFO - 开始处理 2 个文档...
+2026-06-17 13:15:00,440 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 13:15:00,903 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 13:15:02,452 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 13:15:02,475 - ERROR - 文档 1 的Task字段无效
+2026-06-17 13:15:02,476 - INFO - 开始批量插入 1 个文档...
+2026-06-17 13:15:03,026 - INFO - 批次 1: 成功插入 1 个文档
+2026-06-17 13:15:03,027 - INFO - === 批量插入完成 ===
+2026-06-17 13:15:03,027 - INFO - 总文档数: 2
+2026-06-17 13:15:03,027 - INFO - 处理文档数: 1
+2026-06-17 13:15:03,027 - INFO - 成功插入数: 1
+2026-06-17 13:15:03,027 - INFO - 失败文档数: 1
+2026-06-17 13:15:03,028 - INFO - 失败批次数: 0
+2026-06-17 13:15:14,224 - INFO - 正在初始化客户端连接...
+2026-06-17 13:15:14,255 - INFO - OpenAI客户端初始化成功
+2026-06-17 13:15:14,312 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-17 13:15:14,312 - INFO - 成功读取JSON文件，包含 2 个文档
+2026-06-17 13:15:14,322 - INFO - 开始处理 2 个文档...
+2026-06-17 13:15:16,125 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 13:15:16,832 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 13:15:18,406 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 13:15:18,409 - ERROR - 文档 1 的Task字段无效
+2026-06-17 13:15:18,410 - INFO - 开始批量插入 1 个文档...
+2026-06-17 13:15:18,677 - INFO - 批次 1: 成功插入 1 个文档
+2026-06-17 13:15:18,679 - INFO - === 批量插入完成 ===
+2026-06-17 13:15:18,679 - INFO - 总文档数: 2
+2026-06-17 13:15:18,679 - INFO - 处理文档数: 1
+2026-06-17 13:15:18,679 - INFO - 成功插入数: 1
+2026-06-17 13:15:18,679 - INFO - 失败文档数: 1
+2026-06-17 13:15:18,679 - INFO - 失败批次数: 0
+2026-06-18 12:57:54,123 - INFO - 正在初始化客户端连接...
+2026-06-18 12:57:54,154 - INFO - OpenAI客户端初始化成功
+2026-06-18 12:57:54,244 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-18 12:57:54,244 - INFO - 成功读取JSON文件，包含 3 个文档
+2026-06-18 12:57:54,250 - INFO - 开始处理 3 个文档...
+2026-06-18 12:57:55,320 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:55,766 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:56,253 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:56,838 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:57,428 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:57,940 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:58,675 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:59,164 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:59,642 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-18 12:57:59,661 - INFO - 开始批量插入 3 个文档...
+2026-06-18 12:58:00,364 - INFO - 批次 1: 成功插入 3 个文档
+2026-06-18 12:58:00,365 - INFO - === 批量插入完成 ===
+2026-06-18 12:58:00,365 - INFO - 总文档数: 3
+2026-06-18 12:58:00,365 - INFO - 处理文档数: 3
+2026-06-18 12:58:00,365 - INFO - 成功插入数: 3
+2026-06-18 12:58:00,365 - INFO - 失败文档数: 0
+2026-06-18 12:58:00,365 - INFO - 失败批次数: 0

@@ -13,22 +13,16 @@
       ]
     },
     "Generated_Parameters": {
-      "LAYERS": [
-        "path/to/input_raster.tif"
-      ],
-      "EXPRESSION": "atan(atan(sqrt(pow(x, 2) + pow(y, 2))) * 57.29577951308232) > 9 AND atan(atan(sqrt(pow(x, 2) + pow(y, 2))) * 57.29577951308232) < 30",
-      "EXTENT": "path/to/output_extent.shp",
-      "CELL_SIZE": "",
+      "CELL_SIZE": 10,
       "CRS": "EPSG:4326",
-      "CREATION_OPTIONS": "COMPRESS=LZW",
-      "OUTPUT": [
-        "path/to/calculated_raster.tif"
-      ]
+      "EXPRESSION": "band@1 > 9 AND band@1 < 30",
+      "LAYERS": "[Please input DEM raster layer path]",
+      "OUTPUT": "[Please input output raster path]"
     },
     "Ground_Truth_Reason": "Expression filters areas with slope values between 9 and 30 degrees using logical AND operator. LAYERS specifies slope raster as input, output is a binary raster representing suitable areas meeting the slope criteria."
   },
   {
-    "Subtask": "Filter for areas with a slope facing east.",
+    "Subtask": "Filter for areas with a slope facing east（45°-135°）.",
     "Tool": "Raster calculator",
     "Tool_Description": "The Raster calculator in QGIS is a powerful tool used for performing advanced mathematical operations on raster data layers. It allows users to combine multiple raster layers and apply various mathematical functions to extract new information or create a new output raster layer. This tool is commonly used for data analysis, surface modeling, and image processing tasks. It provides a way to automate and streamline raster operations, making it easier to process large datasets and perform complex calculations.",
     "Ground_Truth_Parameters": {
@@ -41,15 +35,12 @@
       ]
     },
     "Generated_Parameters": {
-      "LAYERS": "path/to/input_raster.tif",
-      "EXPRESSION": "atan(0.017453292519943295 * atan((tan(radians($slope)))) * -1) >= 90",
-      "EXTENT": "path/to/output_extent.shp",
       "CELL_SIZE": "",
       "CRS": "EPSG:4326",
-      "CREATION_OPTIONS": "TYPE=Float32;COMPRESS=LZW",
-      "OUTPUT": [
-        "path/to/calculated_raster.tif"
-      ]
+      "EXPRESSION": "band@1 >= 45 AND band@1 <= 135",
+      "EXTENT": "[Please input DEM raster layer path]",
+      "LAYERS": "[Please input DEM raster layer path]",
+      "OUTPUT": "[Please input DEM raster layer path]"
     },
     "Ground_Truth_Reason": "Filters east-facing slopes with aspect values between 45-135 degrees (where 90 degrees is due east). This range covers northeast to southeast orientations, optimal for solar radiation exposure in the Northern Hemisphere."
   },
@@ -67,8 +58,12 @@
       ]
     },
     "Generated_Parameters": {
-      "parse_error": "Invalid JSON format",
-      "raw_text": "{..}"
+      "CELL_SIZE": "",
+      "CRS": "EPSG:4326",
+      "EXPRESSION": "\"band@1\" > 1000",
+      "EXTENT": "[Please input DEM raster layer path]",
+      "LAYERS": "[Please input DEM raster layer path]",
+      "OUTPUT": "[Please input output raster path]"
     },
     "Ground_Truth_Reason": "Filters areas with annual rainfall exceeding 1000mm. This threshold is commonly used to identify regions with sufficient precipitation for agricultural or ecological applications, outputting a binary raster representing areas meeting the rainfall criteria."
   },
@@ -86,8 +81,9 @@
       ]
     },
     "Generated_Parameters": {
-      "parse_error": "Invalid JSON format",
-      "raw_text": "{..}"
+      "INPUT": "[Please input DEM raster layer path]",
+      "OUTPUT": "[Please input aspect raster layer path]",
+      "Z_FACTOR": 1
     },
     "Ground_Truth_Reason": "Calculates aspect to determine slope orientation. Z_FACTOR=1 assumes horizontal and vertical units are the same. Output raster values range from 0-360 degrees, measured clockwise from north. Analyzing aspect helps identify south-facing slopes (Northern Hemisphere) to optimize solar panel placement for maximum sun exposure."
   },
@@ -109,13 +105,11 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT_DEM": "path/to/elevation_dem.tif",
-      "BOUNDARY_LAYER": "path/to/agricultural_land_boundary.shp",
-      "STEP": 100.0,
-      "USE_PERCENTAGE": false,
-      "OUTPUT_DIRECTORY": [
-        "path/to/hypsometric_curves"
-      ]
+      "BOUNDARY_LAYER": "[Please input boundary layer path]",
+      "INPUT_DEM": "[Please input DEM raster layer path]",
+      "OUTPUT_DIRECTORY": "[Please input output directory path]",
+      "STEP": 1000,
+      "USE_PERCENTAGE": false
     },
     "Ground_Truth_Reason": "STEP=100 sets 100-meter elevation intervals for statistical analysis, providing suitable resolution for agricultural zoning. USE_PERCENTAGE=true displays area distribution as percentages for each elevation band, facilitating comparative analysis of relative proportions across different elevation zones."
   },
@@ -133,12 +127,9 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_layer.tif",
-      "Z_FACTOR": 0.7,
-      "OUTPUT": [
-        "path/to/ruggedness_index_output.tif"
-      ],
-      "EXPRESSION": "(sqrt((pow(gradient_x, 2) + pow(gradient_y, 2))) > 10)"
+      "INPUT": "[Please input DEM raster layer path]",
+      "OUTPUT": "[Please input output path for ruggedness raster]",
+      "Z_FACTOR": 1
     },
     "Ground_Truth_Reason": "Calculates terrain ruggedness index by analyzing elevation variance within 3×3 moving windows to quantify terrain complexity. Z_FACTOR=1 ensures accurate terrain heterogeneity measurements. Higher values indicate fragmented terrain, suggesting urban development would require extensive land leveling and infrastructure investment, increasing construction costs."
   },
@@ -158,19 +149,14 @@
       ]
     },
     "Generated_Parameters": {
-      "LAYERS": [
-        "soil_type.tif",
-        "pH_level.tif",
-        "drainage.tif"
-      ],
-      "EXPRESSION": "(soil_type == 1) OR (soil_type == 2) AND (pH_level >= 6.0) AND (drainage < 10)",
-      "EXTENT": "-122.0 -45.0 -121.0 -44.0",
-      "CELL_SIZE": "",
+      "CELL_SIZE": 10,
       "CRS": "EPSG:4326",
-      "CREATION_OPTIONS": "COMPRESS=LZW",
-      "OUTPUT": [
-        "suitable_soil_conditions.tif"
-      ]
+      "LAYERS": [
+        "[soil_type_raster.tif]",
+        "[pH_level_raster.tif]",
+        "[drainage_raster.tif]"
+      ],
+      "OUTPUT": "[suitable_soil_conditions.tif]"
     },
     "Ground_Truth_Reason": "Multi-criteria overlay analysis for wheat cultivation suitability. Expression parameters: soil_type=2 represents loam soil (ideal texture for wheat root development and water retention), pH range 6.0-7.5 (optimal for wheat nutrient uptake - slightly acidic to neutral), drainage=2 represents well-drained soil (prevents waterlogging which inhibits wheat growth). AND operators ensure all conditions are simultaneously met. These values can be adjusted for other crops: e.g., blueberries require pH 4.5-5.5 (acidic), rice prefers poorly-drained soil (drainage=1)."
   },
@@ -192,13 +178,11 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT_DEM": "path/to/elevation_dem.tif",
-      "BOUNDARY_LAYER": "path/to/boundary.shp",
-      "STEP": 100.0,
-      "USE_PERCENTAGE": false,
-      "OUTPUT_DIRECTORY": [
-        "path/to/hypsometric_curves"
-      ]
+      "BOUNDARY_LAYER": "[Please input boundary layer path]",
+      "INPUT_DEM": "[Please input DEM raster layer path]",
+      "OUTPUT_DIRECTORY": "[Please input output directory path]",
+      "STEP": 1000,
+      "USE_PERCENTAGE": false
     },
     "Ground_Truth_Reason": "STEP=50 sets 50-meter elevation intervals, providing finer resolution for hydrogeological analysis. Elevation distribution curves reveal watershed morphological characteristics such as gentle plateaus and steep mountains, which significantly influence groundwater recharge and runoff properties."
   },
@@ -216,11 +200,9 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_data.tif",
-      "Z_FACTOR": 1,
-      "OUTPUT": [
-        "path/to/slope_output.tif"
-      ]
+      "INPUT": "[Please input DEM raster layer path]",
+      "OUTPUT": "[Slope raster layer path]",
+      "Z_FACTOR": 1
     },
     "Ground_Truth_Reason": "Calculates slope gradients to assess terrain steepness along railway routes. Z_FACTOR=1 assumes consistent horizontal/vertical units. Output in degrees identifies steep sections requiring special engineering measures (tunnels, viaducts), optimizing construction costs and operational safety."
   },
@@ -240,13 +222,11 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_layer.tif",
-      "Z_FACTOR": 0.8,
       "AZIMUTH": 315,
+      "INPUT": "[Please input DEM raster layer path]",
+      "OUTPUT": "[Hillshade output path]",
       "V_ANGLE": 30,
-      "OUTPUT": [
-        "path/to/hillshade_output.tif"
-      ]
+      "Z_FACTOR": 1
     },
     "Ground_Truth_Reason": "Generates hillshade to visualize terrain relief. Z_FACTOR=1 maintains natural vertical proportions, AZIMUTH=300° (NW illumination) and V_ANGLE=40° (vertical angle) simulate natural lighting effects, creating 3D-like visualization that helps public intuitively understand watershed topographic features."
   },
@@ -271,15 +251,21 @@
       ]
     },
     "Generated_Parameters": {
-      "parse_error": "Invalid JSON format",
-      "raw_text": "{..}"
+      "BAND": 1,
+      "CREATE_OPTIONS": "",
+      "FILTER_MODIFICATION": "None",
+      "INPUT": "[Please input DEM raster layer path]",
+      "OUTPUT_GROUND": "[Ground classification output path]",
+      "OUTPUT_NONGROUND": "[Non-ground classification output path]",
+      "RADIUS": 5,
+      "STANDARD_DEVIATION": 1.0,
+      "TERRAIN_SLOPE": 10
     },
     "Ground_Truth_Reason": "Slope-based DTM filtering separates ground points from non-ground points in LiDAR point clouds using Vosselman (2000) algorithm. RADIUS=5 pixels defines kernel size, TERRAIN_SLOPE=30% sets maximum expected terrain gradient for urban areas, FILTER_MODIFICATION=0 applies standard filter, STANDARD_DEVIATION=0.1 sets tolerance. This method assumes terrain changes are relatively gradual, while buildings and vegetation create steep slope changes, enabling feature classification."
   },
   {
     "Subtask": "Produce a visually enhanced relief map for a geological survey report highlighting fault lines and geological structures.",
     "Tool": "Relief",
-    "Tool_Description": "Generate a shaded relief map from DEM to highlight terrain features visually.",
     "Ground_Truth_Parameters": {
       "INPUT": [
         "Please input DEM raster layer path"
@@ -291,17 +277,8 @@
       ]
     },
     "Generated_Parameters": {
-      "INPUT": "path/to/elevation_data.tif",
-      "Z_FACTOR": 10.0,
-      "AUTO_COLORS": true,
-      "COLORS": "#FF0000 #00FF00 #0000FF",
-      "OUTPUT": [
-        "path/to/output_relief_map.tif"
-      ],
-      "FREQUENCY_DISTRIBUTION": [
-        "path/to/frequency_distribution.txt"
-      ]
+      "error": "Tool not found in library"
     },
-    "Ground_Truth_Reason": "Generates relief map for geological survey report visualization. Z_FACTOR=1 maintains natural vertical proportions. AUTO_COLORS=true automatically creates color schemes based on elevation classification, enhancing terrain features to help identify fault lines and geological structures."
+    "Examples_Used": []
   }
 ]

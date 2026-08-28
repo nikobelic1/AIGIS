@@ -346,8 +346,7 @@ if __name__ == "__main__":
         openai_api_key="sk-5ETFYf2Kqak97BwHEjfrcu4aj8LGQrovGmtaRGVn27AKuDsf"
     )
 
-    # 指定你的数据文件路径
-    file_path = "../data/toolCorpus_with_content.json"  # 假设是工具相关数据
+    file_path = "../data/subtask_tool_matched.json"  
 
     # 读取JSON文件
     json_data = read_json_file(file_path)

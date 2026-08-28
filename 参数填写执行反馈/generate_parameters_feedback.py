@@ -36,6 +36,8 @@ import sys
 import os
 import gc
 import re
+import tempfile
+import subprocess
 import torch
 from typing import Dict, List, Tuple, Optional, Any
 
@@ -53,7 +55,6 @@ from qgis_executor import (
 )
 from feedback_builder import (
     build_initial_prompt, build_feedback_prompt,
-    build_user_modification_prompt,
     format_params_for_display, format_error_for_display,
 )
 
@@ -282,24 +283,17 @@ def ask_user_confirmation(
     params: Dict,
     attempt: int,
     skip_user_confirm: bool = False,
-) -> Tuple[bool, Optional[str]]:
+) -> Tuple[bool, bool]:
     """
     Present generated parameters to the user for confirmation.
 
-    Args:
-        subtask: Current subtask description.
-        tool_name: Selected tool name.
-        params: Generated parameters JSON.
-        attempt: Current attempt number (0 = initial, 1+ = retry).
-        skip_user_confirm: If True, auto-approve without asking.
-
     Returns:
-        Tuple of (approved, user_feedback):
-          - approved: True if user confirms, False if user wants modification.
-          - user_feedback: User's modification text (None if approved).
+        Tuple of (approved, edit_requested):
+          - approved: True = execute, False = don't execute
+          - edit_requested: True = user wants to edit params via editor
     """
     if skip_user_confirm:
-        return True, None
+        return True, False
 
     print("\n" + "=" * 60)
     if attempt == 0:
@@ -312,18 +306,14 @@ def ask_user_confirmation(
     print("=" * 60)
 
     while True:
-        choice = input("\n[Y] Confirm & Execute  [M] Modify  [S] Skip this task\n> ").strip().lower()
+        choice = input("\n[Y] Confirm & Execute  [M] Edit in editor  [S] Skip this task\n> ").strip().lower()
         if choice in ("y", "yes", ""):
-            return True, None
+            return True, False
         elif choice in ("m", "modify"):
-            feedback = input("Please describe the modification needed:\n> ").strip()
-            if feedback:
-                return False, feedback
-            else:
-                print("Modification description cannot be empty. Please try again.")
+            return False, True
         elif choice in ("s", "skip"):
             print("Skipping this task.")
-            return False, "__SKIP__"
+            return False, False
         else:
             print("Invalid choice. Enter Y (confirm), M (modify), or S (skip).")
 
@@ -432,11 +422,12 @@ def process_subtask_with_feedback(
         print(f"  Generated keys: {list(current_params.keys())}")
 
         # --- User confirmation ---
-        approved, user_feedback = ask_user_confirmation(
+        approved, edit_requested = ask_user_confirmation(
             subtask, resolved_name, current_params, attempt, skip_user_confirm
         )
 
-        if user_feedback == "__SKIP__":
+        if not approved and not edit_requested:
+            # User chose to skip
             return {
                 "id": task_id,
                 "subtask": subtask,
@@ -450,24 +441,22 @@ def process_subtask_with_feedback(
                 "skipped": True,
             }
 
-        if not approved and user_feedback:
-            # User requested modifications → regenerate with user feedback
-            print(f"  User modification: {user_feedback[:80]}...")
-            mod_prompt = build_user_modification_prompt(
-                subtask, resolved_name, tool_params, examples, example_keys, original_task,
-                current_params, user_feedback,
-            )
-            current_params = generate_parameters_from_prompt(mod_prompt, tokenizer, model)
-            if "error" in current_params:
-                print(f"  Modification generation failed.")
-                continue
-            print(f"  Modified keys: {list(current_params.keys())}")
-            # Re-confirm after modification
-            approved2, _ = ask_user_confirmation(
-                subtask, resolved_name, current_params, attempt, skip_user_confirm
-            )
-            if not approved2:
-                continue
+        if edit_requested:
+            # User chose to edit parameters directly via text editor
+            editor = os.environ.get("EDITOR", "vim")
+            with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False, encoding="utf-8") as tmp:
+                json.dump(current_params, tmp, indent=2, ensure_ascii=False)
+                tmp_path = tmp.name
+            subprocess.run([editor, tmp_path])
+            try:
+                with open(tmp_path, "r", encoding="utf-8") as f:
+                    current_params = json.load(f)
+                print(f"  Edited keys: {list(current_params.keys())}")
+            except json.JSONDecodeError as e:
+                print(f"  Invalid JSON ({e}), keeping original parameters.")
+            os.unlink(tmp_path)
+            # Re-confirm after editing
+            continue
 
         # --- Prepare parameters for execution ---
         exec_params = prepare_params_for_execution(current_params, work_dir)

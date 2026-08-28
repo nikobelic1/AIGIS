@@ -1,7 +1,12 @@
- [ 
+[
   {
     "Task": "Raster terrain and climate analysis: identify cells satisfying slope, aspect, and rainfall criteria.",
     "SubTasks": "1. Compute slope from DEM \n 2. Extract cells with gradient between 15% and 60% \n 3. Compute aspect from DEM(IMPORTANT) \n 4. Extract east-facing cells between 45 and 135 degrees \n 5. Reclassify rainfall raster to extract cells greater than 1000 mm \n 6. Combine the three binary rasters using AND logic \n",
     "Content": "Task: Raster terrain and climate analysis. SubTasks: 1. Compute slope and extract 15%-60% 2. Compute aspect and extract 45-135 degrees 3. Reclassify rainfall >1000mm 4. Combine with AND logic"
+  },
+  {
+    "Task": "In the Assam region of India, identify suitable land for development based on three vector constraint factors: roads, water bodies (provided as separate polygon and polyline layers), and protected regions. All vector layers should first be rasterized at 15-meter resolution, then NoData areas filled to zero. The two water rasters should be merged into a unified water layer. Proximity distance should be computed for roads and water, capped at 5000 meters. Distance rasters should be reclassified: roads — within 1000m scores 100, 1000–2000m scores 50, beyond 2000m scores 10; water — beyond 2000m scores 100, 1000–2000m scores 50, within 1000m scores 10. Roads and water carry equal weight in the final overlay. Protected regions must be excluded by converting them to a binary mask that zeroes out protected cells. Final suitability scores range from 0 to 100.",
+    "SubTasks": "1. Vector rasterization: convert constraint layers to binary rasters \n 2. Raster preprocessing: fill NoData and merge layers \n 3. Distance analysis: compute Euclidean distance to nearest features \n 4. Suitability reclassification and weighted overlay with constraint mask \n",
+    "Content": "Task: Land suitability analysis in Assam. SubTasks: 1. Vector rasterization 2. Raster preprocessing 3. Distance analysis 4. Suitability reclassification and weighted overlay. Roads: near preferred (1000m optimal / 2000m medium). Water: far preferred (2000m+ optimal / 1000m+ medium). Protected areas: fully excluded."
   }
- ]
+]

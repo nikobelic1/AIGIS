@@ -19231,3 +19231,334 @@
 2026-06-02 19:30:54,267 - INFO - failed_documents: []
 2026-06-02 19:30:54,267 - INFO - success: True
 2026-06-02 19:30:54,267 - INFO - 🎉 所有文档插入成功！
+2026-06-17 12:49:20,033 - INFO - 正在初始化客户端连接...
+2026-06-17 12:49:20,380 - INFO - OpenAI客户端初始化成功
+2026-06-17 12:49:30,509 - ERROR - 客户端初始化失败: <MilvusException: (code=2, message=Fail connecting to server on localhost:19530, illegal connection params or server unavailable)>
+2026-06-17 12:49:41,479 - INFO - 正在初始化客户端连接...
+2026-06-17 12:49:41,509 - INFO - OpenAI客户端初始化成功
+2026-06-17 12:49:41,545 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-17 12:49:41,545 - INFO - 成功读取JSON文件，包含 15 个文档
+2026-06-17 12:49:41,551 - INFO - 开始处理 4 个文档...
+2026-06-17 12:49:42,404 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 401 Unauthorized"
+2026-06-17 12:49:42,405 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 401 - {'error': {'message': '无效的令牌 (request id: 202606171249422993493094nHenniP)', 'type': 'new_api_error'}}
+2026-06-17 12:49:42,405 - INFO - 等待 1.14 秒后重试...
+2026-06-17 12:49:43,798 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 401 Unauthorized"
+2026-06-17 12:49:43,799 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 401 - {'error': {'message': '无效的令牌 (request id: 20260617124943688399091Fg9t2BoY)', 'type': 'new_api_error'}}
+2026-06-17 12:49:43,799 - INFO - 等待 2.92 秒后重试...
+2026-06-17 12:49:46,947 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 401 Unauthorized"
+2026-06-17 12:49:46,948 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 401 - {'error': {'message': '无效的令牌 (request id: 20260617124946842905556lASZJRjb)', 'type': 'new_api_error'}}
+2026-06-17 12:49:46,948 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:49:47,403 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 401 Unauthorized"
+2026-06-17 12:49:47,404 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 401 - {'error': {'message': '无效的令牌 (request id: 20260617124947224554258i6Sa1saC)', 'type': 'new_api_error'}}
+2026-06-17 12:49:47,404 - INFO - 等待 1.97 秒后重试...
+2026-06-17 12:49:49,594 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 401 Unauthorized"
+2026-06-17 12:49:49,596 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 401 - {'error': {'message': '无效的令牌 (request id: 20260617124949494966101OKqiZKYH)', 'type': 'new_api_error'}}
+2026-06-17 12:49:49,596 - INFO - 等待 2.22 秒后重试...
+2026-06-17 12:49:52,035 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:52,036 - INFO - Retrying request to /embeddings in 0.474673 seconds
+2026-06-17 12:49:52,729 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:52,731 - INFO - Retrying request to /embeddings in 0.934122 seconds
+2026-06-17 12:49:53,889 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:53,892 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617124953789392289GBUX4vzC)', 'type': 'new_api_error'}}
+2026-06-17 12:49:53,892 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:49:54,113 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:54,114 - INFO - Retrying request to /embeddings in 0.459285 seconds
+2026-06-17 12:49:54,791 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:54,792 - INFO - Retrying request to /embeddings in 0.942328 seconds
+2026-06-17 12:49:55,968 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:55,969 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 202606171249558598367091PvmwXYx)', 'type': 'new_api_error'}}
+2026-06-17 12:49:55,970 - INFO - 等待 1.06 秒后重试...
+2026-06-17 12:49:57,248 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:57,249 - INFO - Retrying request to /embeddings in 0.470217 seconds
+2026-06-17 12:49:57,942 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:57,942 - INFO - Retrying request to /embeddings in 0.982575 seconds
+2026-06-17 12:49:59,170 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:49:59,171 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 2026061712495966789956OqhwVfZ0)', 'type': 'new_api_error'}}
+2026-06-17 12:49:59,172 - INFO - 等待 2.05 秒后重试...
+2026-06-17 12:50:02,106 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:02,107 - INFO - Retrying request to /embeddings in 0.420389 seconds
+2026-06-17 12:50:02,745 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:02,745 - INFO - Retrying request to /embeddings in 0.909117 seconds
+2026-06-17 12:50:03,873 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:03,874 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125003773329724f4y8SOG3)', 'type': 'new_api_error'}}
+2026-06-17 12:50:03,874 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:50:04,093 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:04,094 - INFO - Retrying request to /embeddings in 0.417771 seconds
+2026-06-17 12:50:04,732 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:04,733 - INFO - Retrying request to /embeddings in 0.887275 seconds
+2026-06-17 12:50:05,840 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:05,841 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125005740520436Iq9sUqZ3)', 'type': 'new_api_error'}}
+2026-06-17 12:50:05,841 - INFO - 等待 1.42 秒后重试...
+2026-06-17 12:50:07,478 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:07,479 - INFO - Retrying request to /embeddings in 0.384342 seconds
+2026-06-17 12:50:08,083 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:08,084 - INFO - Retrying request to /embeddings in 0.756654 seconds
+2026-06-17 12:50:09,072 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:09,073 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125008972455739SwOYdm0w)', 'type': 'new_api_error'}}
+2026-06-17 12:50:09,074 - INFO - 等待 2.14 秒后重试...
+2026-06-17 12:50:11,435 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:11,436 - INFO - Retrying request to /embeddings in 0.430053 seconds
+2026-06-17 12:50:12,105 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:12,105 - INFO - Retrying request to /embeddings in 0.936706 seconds
+2026-06-17 12:50:13,307 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:13,308 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125013208237426SsgnxZpU)', 'type': 'new_api_error'}}
+2026-06-17 12:50:13,309 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:50:13,540 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:13,541 - INFO - Retrying request to /embeddings in 0.496543 seconds
+2026-06-17 12:50:14,280 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:14,281 - INFO - Retrying request to /embeddings in 0.885191 seconds
+2026-06-17 12:50:15,389 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:15,390 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125015285142291foJoxTy1)', 'type': 'new_api_error'}}
+2026-06-17 12:50:15,390 - INFO - 等待 1.08 秒后重试...
+2026-06-17 12:50:16,695 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:16,696 - INFO - Retrying request to /embeddings in 0.387345 seconds
+2026-06-17 12:50:17,301 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:17,302 - INFO - Retrying request to /embeddings in 0.928628 seconds
+2026-06-17 12:50:18,460 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:18,461 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125018359354177ajwtzU31)', 'type': 'new_api_error'}}
+2026-06-17 12:50:18,461 - INFO - 等待 2.38 秒后重试...
+2026-06-17 12:50:21,074 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:21,075 - INFO - Retrying request to /embeddings in 0.475083 seconds
+2026-06-17 12:50:21,784 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:21,785 - INFO - Retrying request to /embeddings in 0.901760 seconds
+2026-06-17 12:50:22,906 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:22,907 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125022807005753K7mVg7QL)', 'type': 'new_api_error'}}
+2026-06-17 12:50:22,907 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:50:23,138 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:23,138 - INFO - Retrying request to /embeddings in 0.389377 seconds
+2026-06-17 12:50:23,750 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:23,751 - INFO - Retrying request to /embeddings in 0.958831 seconds
+2026-06-17 12:50:24,973 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:24,974 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 202606171250248735888515GBrQVdB)', 'type': 'new_api_error'}}
+2026-06-17 12:50:24,974 - INFO - 等待 1.07 秒后重试...
+2026-06-17 12:50:26,261 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:26,262 - INFO - Retrying request to /embeddings in 0.487072 seconds
+2026-06-17 12:50:26,968 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:26,969 - INFO - Retrying request to /embeddings in 0.936852 seconds
+2026-06-17 12:50:28,127 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:28,128 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 2026061712502827539589xQcxpYry)', 'type': 'new_api_error'}}
+2026-06-17 12:50:28,128 - INFO - 等待 2.69 秒后重试...
+2026-06-17 12:50:31,043 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:31,044 - INFO - Retrying request to /embeddings in 0.452442 seconds
+2026-06-17 12:50:31,740 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:31,741 - INFO - Retrying request to /embeddings in 0.983165 seconds
+2026-06-17 12:50:32,946 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:32,948 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125032847402904VzCzKwWc)', 'type': 'new_api_error'}}
+2026-06-17 12:50:32,948 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:50:33,195 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:33,196 - INFO - Retrying request to /embeddings in 0.393086 seconds
+2026-06-17 12:50:33,827 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:33,828 - INFO - Retrying request to /embeddings in 0.842864 seconds
+2026-06-17 12:50:34,889 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:34,890 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125034790125007nGdpGdhG)', 'type': 'new_api_error'}}
+2026-06-17 12:50:34,891 - INFO - 等待 1.28 秒后重试...
+2026-06-17 12:50:36,487 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:36,488 - INFO - Retrying request to /embeddings in 0.454579 seconds
+2026-06-17 12:50:37,170 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:37,170 - INFO - Retrying request to /embeddings in 0.833670 seconds
+2026-06-17 12:50:38,221 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:38,222 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 202606171250381224469192gIgIice)', 'type': 'new_api_error'}}
+2026-06-17 12:50:38,223 - INFO - 等待 2.86 秒后重试...
+2026-06-17 12:50:41,309 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:41,310 - INFO - Retrying request to /embeddings in 0.488882 seconds
+2026-06-17 12:50:42,028 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:42,028 - INFO - Retrying request to /embeddings in 0.899047 seconds
+2026-06-17 12:50:43,172 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:43,173 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 2026061712504372526684G9Nt3O50)', 'type': 'new_api_error'}}
+2026-06-17 12:50:43,173 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:50:43,407 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:43,407 - INFO - Retrying request to /embeddings in 0.407098 seconds
+2026-06-17 12:50:44,034 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:44,035 - INFO - Retrying request to /embeddings in 0.924249 seconds
+2026-06-17 12:50:45,187 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:45,188 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 2026061712504587613831J9yDBgsH)', 'type': 'new_api_error'}}
+2026-06-17 12:50:45,188 - INFO - 等待 1.40 秒后重试...
+2026-06-17 12:50:46,821 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:46,821 - INFO - Retrying request to /embeddings in 0.485784 seconds
+2026-06-17 12:50:47,545 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:47,546 - INFO - Retrying request to /embeddings in 0.803875 seconds
+2026-06-17 12:50:48,589 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:48,590 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125048489712575qwSDYVPC)', 'type': 'new_api_error'}}
+2026-06-17 12:50:48,590 - INFO - 等待 2.71 秒后重试...
+2026-06-17 12:50:51,659 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:51,660 - INFO - Retrying request to /embeddings in 0.398685 seconds
+2026-06-17 12:50:52,296 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:52,297 - INFO - Retrying request to /embeddings in 0.817301 seconds
+2026-06-17 12:50:53,331 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:53,332 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125053231979552Ri890Cgb)', 'type': 'new_api_error'}}
+2026-06-17 12:50:53,332 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:50:54,681 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:54,682 - INFO - Retrying request to /embeddings in 0.413556 seconds
+2026-06-17 12:50:56,077 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:56,078 - INFO - Retrying request to /embeddings in 0.752345 seconds
+2026-06-17 12:50:57,094 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:57,095 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125056994408540T96TOgWB)', 'type': 'new_api_error'}}
+2026-06-17 12:50:57,095 - INFO - 等待 1.68 秒后重试...
+2026-06-17 12:50:58,990 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:58,991 - INFO - Retrying request to /embeddings in 0.445679 seconds
+2026-06-17 12:50:59,669 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:50:59,670 - INFO - Retrying request to /embeddings in 0.916719 seconds
+2026-06-17 12:51:00,806 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:00,807 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125100706744663xdnV6x4F)', 'type': 'new_api_error'}}
+2026-06-17 12:51:00,807 - INFO - 等待 2.29 秒后重试...
+2026-06-17 12:51:03,316 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:03,317 - INFO - Retrying request to /embeddings in 0.476983 seconds
+2026-06-17 12:51:04,025 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:04,026 - INFO - Retrying request to /embeddings in 0.987016 seconds
+2026-06-17 12:51:05,230 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:05,231 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125105130439588G6dQr9Aq)', 'type': 'new_api_error'}}
+2026-06-17 12:51:05,231 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:51:05,454 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:05,455 - INFO - Retrying request to /embeddings in 0.420316 seconds
+2026-06-17 12:51:06,843 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:06,843 - INFO - Retrying request to /embeddings in 0.808424 seconds
+2026-06-17 12:51:07,900 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:07,900 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125107796694486nG1YonzR)', 'type': 'new_api_error'}}
+2026-06-17 12:51:07,900 - INFO - 等待 1.59 秒后重试...
+2026-06-17 12:51:09,731 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:09,732 - INFO - Retrying request to /embeddings in 0.481609 seconds
+2026-06-17 12:51:10,440 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:10,441 - INFO - Retrying request to /embeddings in 0.996287 seconds
+2026-06-17 12:51:11,674 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:11,675 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 202606171251115754605236o5H3bn7)', 'type': 'new_api_error'}}
+2026-06-17 12:51:11,676 - INFO - 等待 2.11 秒后重试...
+2026-06-17 12:51:14,169 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:14,170 - INFO - Retrying request to /embeddings in 0.403533 seconds
+2026-06-17 12:51:14,818 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:14,818 - INFO - Retrying request to /embeddings in 0.940864 seconds
+2026-06-17 12:51:15,989 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:15,990 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125115889078266mmMr4T2a)', 'type': 'new_api_error'}}
+2026-06-17 12:51:15,990 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:51:16,237 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:16,238 - INFO - Retrying request to /embeddings in 0.388315 seconds
+2026-06-17 12:51:16,856 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:16,856 - INFO - Retrying request to /embeddings in 0.753056 seconds
+2026-06-17 12:51:17,850 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:17,851 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125117751181812IYeuejMg)', 'type': 'new_api_error'}}
+2026-06-17 12:51:17,852 - INFO - 等待 1.89 秒后重试...
+2026-06-17 12:51:19,960 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:19,961 - INFO - Retrying request to /embeddings in 0.422955 seconds
+2026-06-17 12:51:20,610 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:20,610 - INFO - Retrying request to /embeddings in 0.894742 seconds
+2026-06-17 12:51:21,749 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:21,750 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125121650119930XglT2k97)', 'type': 'new_api_error'}}
+2026-06-17 12:51:21,751 - INFO - 等待 2.54 秒后重试...
+2026-06-17 12:51:24,521 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:24,522 - INFO - Retrying request to /embeddings in 0.433671 seconds
+2026-06-17 12:51:25,193 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:25,193 - INFO - Retrying request to /embeddings in 0.958130 seconds
+2026-06-17 12:51:26,381 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:26,382 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125126281551115kiSWZyX1)', 'type': 'new_api_error'}}
+2026-06-17 12:51:26,382 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:51:26,621 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:26,622 - INFO - Retrying request to /embeddings in 0.461581 seconds
+2026-06-17 12:51:27,333 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:27,334 - INFO - Retrying request to /embeddings in 0.832014 seconds
+2026-06-17 12:51:28,397 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:28,398 - WARNING - 生成嵌入向量失败 (尝试 1/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125128296830516s4onaddf)', 'type': 'new_api_error'}}
+2026-06-17 12:51:28,398 - INFO - 等待 1.99 秒后重试...
+2026-06-17 12:51:30,692 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:30,693 - INFO - Retrying request to /embeddings in 0.403737 seconds
+2026-06-17 12:51:31,332 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:31,333 - INFO - Retrying request to /embeddings in 0.953768 seconds
+2026-06-17 12:51:32,520 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:32,521 - WARNING - 生成嵌入向量失败 (尝试 2/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 202606171251324203611683Jn6tTs8)', 'type': 'new_api_error'}}
+2026-06-17 12:51:32,521 - INFO - 等待 2.91 秒后重试...
+2026-06-17 12:51:35,665 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:35,666 - INFO - Retrying request to /embeddings in 0.467367 seconds
+2026-06-17 12:51:36,399 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:36,400 - INFO - Retrying request to /embeddings in 0.951815 seconds
+2026-06-17 12:51:37,595 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 429 Too Many Requests"
+2026-06-17 12:51:37,596 - WARNING - 生成嵌入向量失败 (尝试 3/3): Error code: 429 - {'error': {'message': '您多次使用无效令牌，请等待 120 秒后再试 (request id: 20260617125137496449120RuCNmX2q)', 'type': 'new_api_error'}}
+2026-06-17 12:51:37,596 - ERROR - 生成嵌入向量最终失败，返回随机向量
+2026-06-17 12:51:37,597 - INFO - 开始批量插入 4 个文档...
+2026-06-17 12:51:38,099 - INFO - 批次 1: 成功插入 4 个文档
+2026-06-17 12:51:38,100 - INFO - === 批量插入完成 ===
+2026-06-17 12:51:38,100 - INFO - 总文档数: 4
+2026-06-17 12:51:38,101 - INFO - 处理文档数: 4
+2026-06-17 12:51:38,101 - INFO - 成功插入数: 4
+2026-06-17 12:51:38,101 - INFO - 失败文档数: 0
+2026-06-17 12:51:38,101 - INFO - 失败批次数: 0
+2026-06-17 12:54:10,683 - INFO - 正在初始化客户端连接...
+2026-06-17 12:54:10,713 - INFO - OpenAI客户端初始化成功
+2026-06-17 12:54:10,762 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-17 12:54:10,763 - INFO - 成功读取JSON文件，包含 15 个文档
+2026-06-17 12:54:10,773 - INFO - 开始处理 4 个文档...
+2026-06-17 12:54:12,772 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:13,655 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:14,546 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:15,460 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:16,634 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:17,144 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:17,723 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:18,434 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:19,166 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:19,728 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:20,596 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:21,924 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:54:21,927 - INFO - 开始批量插入 4 个文档...
+2026-06-17 12:54:22,241 - INFO - 批次 1: 成功插入 4 个文档
+2026-06-17 12:54:22,242 - INFO - === 批量插入完成 ===
+2026-06-17 12:54:22,242 - INFO - 总文档数: 4
+2026-06-17 12:54:22,243 - INFO - 处理文档数: 4
+2026-06-17 12:54:22,243 - INFO - 成功插入数: 4
+2026-06-17 12:54:22,243 - INFO - 失败文档数: 0
+2026-06-17 12:54:22,243 - INFO - 失败批次数: 0
+2026-06-17 12:55:59,185 - INFO - 正在初始化客户端连接...
+2026-06-17 12:55:59,215 - INFO - OpenAI客户端初始化成功
+2026-06-17 12:55:59,261 - INFO - Milvus客户端初始化成功，当前集合数量: 1
+2026-06-17 12:55:59,261 - INFO - 成功读取JSON文件，包含 15 个文档
+2026-06-17 12:56:02,548 - INFO - 开始处理 15 个文档...
+2026-06-17 12:56:04,102 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:04,862 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:05,317 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:05,851 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:06,521 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:07,149 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:07,611 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:08,306 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:08,860 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:09,362 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:09,874 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:10,490 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:11,051 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:11,736 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:12,252 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:12,866 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:13,514 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:14,000 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:14,479 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:15,024 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:15,665 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:16,176 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:16,703 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:17,405 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:17,877 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:18,377 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:18,879 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:19,569 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:20,213 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:20,813 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:21,350 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:22,008 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:22,699 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:23,258 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:23,863 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:24,471 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:25,517 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:26,159 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:26,788 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:27,534 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:28,045 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:28,744 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:29,347 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:30,182 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:30,738 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
+2026-06-17 12:56:30,740 - INFO - 开始批量插入 15 个文档...
+2026-06-17 12:56:31,083 - INFO - 批次 1: 成功插入 15 个文档
+2026-06-17 12:56:31,085 - INFO - === 批量插入完成 ===
+2026-06-17 12:56:31,085 - INFO - 总文档数: 15
+2026-06-17 12:56:31,085 - INFO - 处理文档数: 15
+2026-06-17 12:56:31,085 - INFO - 成功插入数: 15
+2026-06-17 12:56:31,085 - INFO - 失败文档数: 0
+2026-06-17 12:56:31,085 - INFO - 失败批次数: 0

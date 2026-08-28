@@ -1,0 +1,94 @@
+{
+  "original_task": "In the Cape Peninsula region of South Africa, suitable habitat patches are being screened for a rare fynbos plant. This species is constrained by topographic, climatic, and spatial environmental factors. Topographically, the species requires east-facing slopes with aspect between 45° and 135° and slope gradients between 15% and 60%, derived from a digital elevation model. Climatically, annual rainfall must exceed 1000 mm. These terrain and climate criteria are combined to produce a binary suitability raster, which is subsequently converted to vector polygons for spatial analysis. Spatially, suitable patches must be located within rural land-use zones, and a 250-meter exclusion buffer must be applied around village edges to eliminate areas too close to settlements. Finally, each remaining continuous suitable patch must have an area of no less than 6000 m².",
+  "level1_subtasks": [
+    {
+      "id": 1,
+      "description": "Raster terrain and climate analysis to identify cells meeting slope, aspect, and rainfall criteria"
+    },
+    {
+      "id": 2,
+      "description": "Convert suitability raster to vector polygons for spatial analysis"
+    },
+    {
+      "id": 3,
+      "description": "Buffer and exclude settlement-adjacent zones"
+    },
+    {
+      "id": 4,
+      "description": "Intersect suitable patches with pre-processed Rural land-use zone"
+    },
+    {
+      "id": 5,
+      "description": "Calculate area for each remaining habitat patch"
+    },
+    {
+      "id": 6,
+      "description": "Filter patches with area no less than 6000 m²"
+    }
+  ],
+  "level2_subtasks": {
+    "1": [
+      {
+        "id": 1,
+        "description": "Compute slope from DEM"
+      },
+      {
+        "id": 2,
+        "description": "Extract cells with gradient between 15% and 60%"
+      },
+      {
+        "id": 3,
+        "description": "Compute aspect from DEM"
+      },
+      {
+        "id": 4,
+        "description": "Extract east-facing cells between 45 and 135 degrees"
+      },
+      {
+        "id": 5,
+        "description": "Reclassify rainfall raster to extract cells greater than 1000 mm"
+      },
+      {
+        "id": 6,
+        "description": "Combine the three binary rasters using AND logic"
+      }
+    ],
+    "2": [
+      {
+        "id": 1,
+        "description": "Convert the suitability raster to vector polygons"
+      },
+      {
+        "id": 2,
+        "description": "Extract polygons with suitable value equal to 1"
+      },
+      {
+        "id": 3,
+        "description": "Fix invalid geometries in the extracted polygons"
+      }
+    ]
+  },
+  "decomposable_tasks": [
+    {
+      "task_id": "1",
+      "description": "Raster terrain and climate analysis to identify cells meeting slope, aspect, and rainfall criteria",
+      "reason": "Fallback: ambiguous but RAG=0.96≥0.8",
+      "rag_relevance": 0.9626,
+      "rag_based": true
+    },
+    {
+      "task_id": "2",
+      "description": "Convert suitability raster to vector polygons for spatial analysis",
+      "reason": "Model indicates decomposition needed (RAG=0.97)",
+      "rag_relevance": 0.9727,
+      "rag_based": true
+    }
+  ],
+  "stats": {
+    "total_level1_tasks": 6,
+    "total_level2_flagged": 2,
+    "total_level2_steps": 9,
+    "rag_threshold": 0.6
+  },
+  "timestamp": "2026-06-18T12:52:32.496889"
+}
