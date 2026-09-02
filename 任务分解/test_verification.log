@@ -1,47 +1,0 @@
-2026-01-28 20:28:58,917 - INFO - 🚀 Starting LangGraph multi-agent task decomposition system
-2026-01-28 20:28:58,918 - INFO - 📝 Original task: Extract terrain slope and aspect
-2026-01-28 20:28:58,918 - INFO - 📦 Loading local fine-tuned model...
-2026-01-28 20:28:59,295 - INFO - Layer 2 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,298 - INFO - Layer 4 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,300 - INFO - Layer 6 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,301 - INFO - Layer 8 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,303 - INFO - Layer 10 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,305 - INFO - Layer 12 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,307 - INFO - Layer 14 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,309 - INFO - Layer 16 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,311 - INFO - Layer 18 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,313 - INFO - Layer 20 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,315 - INFO - Layer 22 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,316 - INFO - Layer 24 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,318 - INFO - Layer 26 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,320 - INFO - Layer 28 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,322 - INFO - Layer 30 is using dense attention since it is divisible by 2
-2026-01-28 20:28:59,325 - INFO - Layer 32 is using dense attention since it is divisible by 2
-/mnt/data/wzy/conda_envs/AIGIS/lib/python3.11/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
-  warnings.warn(
-
-================================================================================
-📝 Task Description:
-================================================================================
-Extract terrain slope and aspect
-================================================================================
-
-🚀 Starting task decomposition...
-⏰ Start time: 2026-01-28 20:28:58
---------------------------------------------------------------------------------
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.45s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.31s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.18it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.02s/it]
-2026-01-28 20:29:05,117 - INFO - ✅ Local model loaded successfully!
-2026-01-28 20:29:05,122 - INFO - ================================================================================
-2026-01-28 20:29:05,122 - INFO - 👔 Supervisor: Coordinating multi-agent workflow
-2026-01-28 20:29:05,122 - INFO - ================================================================================
-2026-01-28 20:29:05,122 - INFO - 📍 Current state: next_agent = level1_decomposer
-2026-01-28 20:29:05,123 - INFO - ================================================================================
-2026-01-28 20:29:05,123 - INFO - 🤖 Agent 1: Level-1 Task Decomposition (Evaluator-Optimizer)
-2026-01-28 20:29:05,123 - INFO - ================================================================================
-2026-01-28 20:29:05,123 - INFO - 📚 Calling RAG tool to retrieve task examples...
-2026-01-28 20:29:06,416 - INFO - HTTP Request: POST https://yunwu.ai/v1/embeddings "HTTP/1.1 200 OK"
-2026-01-28 20:29:06,489 - INFO - ✅ RAG task retrieval succeeded: 722 characters
-2026-01-28 20:29:06,489 - INFO - 🔄 Using local model for level-1 task decomposition...
-2026-01-28 20:29:06,647 - INFO - 📊 Token length: 356
-/home/wzy/.cache/huggingface/modules/transformers_modules/Phi-3-small-128k-instruct/triton_flash_blocksparse_attn.py:88: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
-  x = [xi.to_sparse_csr() for xi in x]
